@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7 (2026-11-28)
+- The Color themes instructions no longer give example theme names.
+
 ## 1.6 (2026-11-27)
 - Settings now has a Read aloud voice picker with a Test voice button. It lists the voices on your device, English first. A small Voice link next to every Read aloud button (Notes, Flashcards, Quiz) opens it.
 - Flashcards: Previous is now on the card, on the left. On the right, Next shows on the question side. When the card is flipped, Got it (green) goes to the next card, and Review again (red) flips the card back to the question with a reminder to read it once more with the correct answer in your head. Tap the middle of the card to flip it back to the question. Both sides of the card now use the page background color, so the card follows your theme. The card border is blue on the question side and purple on the answer side. Shuffle deck and Read aloud stay below the card.
