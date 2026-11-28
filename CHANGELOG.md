@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.7 (2026-11-28)
+- More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
 - The Color themes instructions no longer give example theme names.
 
 ## 1.6 (2026-11-27)

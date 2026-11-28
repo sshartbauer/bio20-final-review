@@ -564,6 +564,10 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 :root[data-theme="dark"],:root[data-theme="amoled"]{--go:#7DDBA6;--go-ink:#06180F;--no:#FF9C8A;--no-ink:#2A0905}
 :root[data-theme="hc"]{--go:#5CFFA8;--go-ink:#000;--no:#FF8A7A;--no-ink:#000}
 :root[data-theme="lowstim"]{--go:#3F7A5E;--go-ink:#FFFFFF;--no:#9A5A4C;--no-ink:#FFFFFF}
+/* more room between the left frame edge and the text on the How to use cards */
+.panel.gp{padding-left:28px}
+.panel.gp>h3{margin-left:-28px;padding-left:28px}
+@media (max-width:600px){.panel.gp{padding-left:20px}.panel.gp>h3{margin-left:-20px;padding-left:20px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -2286,6 +2290,7 @@ document.addEventListener("change",e=>{if(e.target.closest("#ptDlg"))ptSync()});
 const REPO="https://github.com/sshartbauer/bio20-final-review";
 const CHANGELOG=[
  {v:"1.7",date:"2026-11-28",items:[
+  "More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.",
   "The Color themes instructions no longer give example theme names."
  ]},
  {v:"1.6",date:"2026-11-27",items:[
