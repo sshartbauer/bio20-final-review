@@ -20,7 +20,7 @@
     var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
     document.title=cfg.title;
     $("ttl").textContent=cfg.title;
-    var back=$("back");back.href=cfg.back||"./";
+    var back=$("back");back.href=cfg.back||"./";try{var rr=JSON.parse(localStorage.getItem("bio20-ret")||"null");if(rr&&rr.h&&Date.now()-rr.t<432e5)back.href=(cfg.back||"./")+rr.h}catch(e){}
     /* controls */
     var ctl=$("ctl");
     var IC={prev:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 5h3v14H6zM20 5v14L10 12z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5v14l10-7z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>',loop:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h10M14 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H7M10 21l-3-3 3-3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',pause:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>'};

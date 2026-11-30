@@ -5,7 +5,8 @@
 - All animations share one player: icon buttons for Back, Play or Pause, Loop, Next and speed (Slow, Normal, Fast, Continuous), numbered step ovals, and a bulleted caption beside the diagram that follows the slide wording. The caption border flashes green when a new step starts. Anything that is not on the slides or the exam is marked Extra. Cellular respiration collects the CO2 in a box, and the parts of mitosis and meiosis are labeled, with labels that move with the pieces.
 - Nothing plays until you press Play, and nothing repeats unless you turn Loop on. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a yellow Motion is off button lets you turn motion on for that page. The animations also work offline after the first visit.
 - The About section now explains how this site was made and who it is dedicated to.
-- The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches). K+ fades to purple during hyperpolarization.
+- The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches).
+- Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from. K+ fades to purple during hyperpolarization.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.

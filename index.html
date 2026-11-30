@@ -1462,7 +1462,9 @@ function go(t,keep){
 }
 function render(){if(G&&(G.step<0||G.step>2))return renderGuidedPage();({guide:renderGuide,notes:renderNotes,cards:renderCards,quiz:renderQuiz,diagrams:renderDiagrams,drills:renderDrills,progress:renderProgress,print:renderPrint})[cur]()}
 
-document.addEventListener("click",e=>{const a=e.target.closest(".animpill");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();let w=null,fr=false;try{fr=window.top!==window.self}catch(x){fr=true}if(!fr){try{w=window.open(a.href,"_blank")}catch(x){}}if(w){try{w.opener=null}catch(x){}}else{location.href=a.href}});
+function saveRet(e){const a=e.target.closest(".animpill");if(!a)return;try{const d=a.closest("details.topic");localStorage.setItem("bio20-ret",JSON.stringify({h:location.hash,id:d?d.id:"",y:Math.round(scrollY),t:Date.now()}))}catch(x){}}
+document.addEventListener("mousedown",saveRet);document.addEventListener("auxclick",saveRet);
+document.addEventListener("click",e=>{const a=e.target.closest(".animpill");if(a)saveRet(e);if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();let w=null,fr=false;try{fr=window.top!==window.self}catch(x){fr=true}if(!fr){try{w=window.open(a.href,"_blank")}catch(x){}}if(w){try{w.opener=null}catch(x){}}else{location.href=a.href}});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
 function renderGuide(){
   P.seen=1;save();
@@ -2317,7 +2319,8 @@ const CHANGELOG=[
   "All animations share one player: icon buttons for Back, Play or Pause, Loop, Next and speed (Slow, Normal, Fast, Continuous), numbered step ovals, and a bulleted caption beside the diagram that follows the slide wording. The caption border flashes green when a new step starts. Anything that is not on the slides or the exam is marked Extra. Cellular respiration collects the CO2 in a box, and the parts of mitosis and meiosis are labeled, with labels that move with the pieces.",
   "Nothing plays until you press Play, and nothing repeats unless you turn Loop on. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a yellow Motion is off button lets you turn motion on for that page. The animations also work offline after the first visit.",
   "The About section now explains how this site was made and who it is dedicated to.",
-  "The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches). K+ fades to purple during hyperpolarization."
+  "The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches). K+ fades to purple during hyperpolarization.",
+  "Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[
@@ -2589,6 +2592,7 @@ $("#btnLog").onclick=openAbout;
 $("#about").addEventListener("click",e=>{if(e.target.id==="about"||e.target.id==="aclose"){$("#about").hidden=true;$("#btnLog").focus()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#about").hidden){$("#about").hidden=true;$("#btnLog").focus()}});
 const h0=location.hash.slice(1);go(TABS.some(t=>t[0]===h0)?h0:"guide",true);
+try{const r=JSON.parse(localStorage.getItem("bio20-ret")||"null");if(r&&h0&&r.h==="#"+h0&&Date.now()-r.t<432e5){localStorage.removeItem("bio20-ret");setTimeout(()=>{const d=r.id&&document.getElementById(r.id);if(d){d.open=true;d.scrollIntoView({block:"start"})}else scrollTo(0,r.y||0)},60)}}catch(e){}
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(!b)return;

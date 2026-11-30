@@ -260,14 +260,15 @@ function astSVG(x,y,a){
 }
 function labSVG(s,mode){
   const L=[];const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-  const add=(t,ax,ay,dx,dy,al)=>{if(al<.05)return;L.push([t,ax,ay,dx,dy,al])};
+  const add=(t,ax,ay,dx,dy,al,ex)=>{if(al<.05)return;L.push([t,ax,ay,dx,dy,al,ex])};
+  const top=(c,i)=>{const e1=[c[0]+Math.sin(rad(c[2]))*L1[i]*.9,c[1]-Math.cos(rad(c[2]))*L1[i]*.9],e2=[c[0]+Math.sin(rad(c[3]))*L2[i]*.9,c[1]-Math.cos(rad(c[3]))*L2[i]*.9];return e1[1]<e2[1]?e1:e2};
   const E0=s.E[0], mei=mode==='meiosis', p=s.p;
   add('Cell membrane',E0[0]-.707*E0[2],E0[1]-.707*E0[3],-55,-38,1);
-  const U=s.U; if(U[0][4]>.05)add('Nucleus',U[0][0]+.707*U[0][2],U[0][1]+.707*U[0][3],62,48,U[0][4]);
-  else if(U[1][4]>.05)add('Nucleus',U[1][0]-.707*U[1][2],U[1][1]+.707*U[1][3],-40,46,U[1][4]);
+  const U=s.U; if(U[0][4]>.05)add('Nucleus',U[0][0]+.707*U[0][2],U[0][1]+.707*U[0][3],62,48,Math.min(1,U[0][4]*3));
+  else if(U[1][4]>.05)add('Nucleus',U[1][0]-.707*U[1][2],U[1][1]+.707*U[1][3],-40,46,Math.min(1,U[1][4]*3));
   const P0=s.P[0]; add('Centrosome',P0[0],P0[1],0,-38,P0[2]);
   let bk=0,bv=0;s.S.forEach((v,k)=>{if(v>bv){bv=v;bk=k}});
-  if(bv>.55&&!(mei&&((p>2.5&&p<4.5)||p>=6.6))){const pr=[[0,1],[0,2],[1,3]][bk],A=s.P[pr[0]],B=s.P[pr[1]],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)||1,off=-3*len*.085,cx=mx+(-dy/len)*off,cy=my+(dx/len)*off,t=.25;
+  if(bv>.55&&!(mei&&((p>2.5&&p<4.5)||p>=6.6))){const pr=[[0,1],[0,2],[1,3]][bk],A=s.P[pr[0]],B=s.P[pr[1]],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)||1,off=-3*len*.085,cx=mx+(-dy/len)*off,cy=my+(dx/len)*off,sep=Math.hypot(s.C[0][0]-s.C[1][0],s.C[0][1]-s.C[1][1]),u=cl((sep/len-.25)/.3,0,1),t=.25+.25*u*u*(3-2*u);
     add('Spindle fibers',(1-t)*(1-t)*A[0]+2*t*(1-t)*cx+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*cy+t*t*B[1],0,-34,bv);}
   const c0=s.C[0],c1=s.C[1],c2=s.C[2],c3=s.C[3];
   const apart=Math.hypot(c0[0]-c1[0],c0[1]-c1[1])>28, cond=c0[4];
@@ -277,15 +278,20 @@ function labSVG(s,mode){
     const m=[4,5,6,7].reduce((q,k)=>[q[0]+s.C[k][0]/4,q[1]+s.C[k][1]/4],[0,0]);
     add('Tetrad',m[0],m[1],85,52,al);
   }else if(!apart&&cond>.5){
-    add('Sister chromatids',c0[0],c0[1],95,-22,1);
+    const ta=top(c0,0),tb=top(c1,1);add('Sister chromatids',(ta[0]+tb[0])/2,(ta[1]+tb[1])/2,-12,-62,1,{pts:[ta,tb]});
     if(!mei)add('Centromere',c2[0],c2[1],70,14,1);
   }else if(!apart){add('Doubled chromosome',c0[0],c0[1],-85,62,1-cond*2>0?1:0)}
   else add('Chromosome',c0[0],c0[1],70,-50,1);
+  if(!apart&&cond>.5&&!(mei&&p>=.8&&p<=2.7)){const q0=s.C[4],q1=s.C[5];
+    if(q0&&q1&&Math.hypot(q0[0]-q1[0],q0[1]-q1[1])<28){const cx=(q0[0]+q1[0])/2,cy=(q0[1]+q1[1])/2,R=Math.max(L1[4],L2[4])+10;
+      add('Chromosome',cx-.707*R,cy+.707*R,-34,46,1,{ring:[cx,cy,R]})}}
   let o='';
-  L.forEach(([t,ax,ay,dx,dy,al])=>{
+  L.forEach(([t,ax,ay,dx,dy,al,ex])=>{
     const hw=t.length*4.7,lx=cl(ax+dx,hw+8,892-hw),ly=cl(ay+dy,22,548);
-    const ey=dy<0?ly+5:ly-15;
-    o+=`<g opacity="${r1(Math.min(1,al)*100)/100}"><line x1="${r1(ax)}" y1="${r1(ay)}" x2="${r1(lx)}" y2="${r1(ey)}" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="${r1(ax)}" cy="${r1(ay)}" r="3.4" fill="${C.ink}" stroke="#fff" stroke-width="1.2"/><text x="${r1(lx)}" y="${r1(ly)}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;
+    const ey=dy<0?ly+5:ly-15,pts=ex&&ex.pts?ex.pts:[[ax,ay]];
+    let ln='',dt='';pts.forEach(q=>{ln+=`<line x1="${r1(q[0])}" y1="${r1(q[1])}" x2="${r1(lx)}" y2="${r1(ey)}" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/>`;dt+=`<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="3.4" fill="${C.ink}" stroke="#fff" stroke-width="1.2"/>`});
+    const rg=ex&&ex.ring?`<circle cx="${r1(ex.ring[0])}" cy="${r1(ex.ring[1])}" r="${r1(ex.ring[2])}" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-dasharray="7 5"/>`:'';
+    o+=`<g opacity="${r1(Math.min(1,al)*100)/100}">${rg}${ln}${dt}<text x="${r1(lx)}" y="${r1(ly)}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;
   });
   o+=astSVG(352,70,s.K[0])+astSVG(782,350,s.K[1]);
   return o;
