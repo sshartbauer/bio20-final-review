@@ -663,6 +663,7 @@ const TOPICS = [
  {f:"Figure: catabolism example is glycogen to glucose, breakdown releases energy (ATP for muscle contraction and neuron function, GTP for protein synthesis and cell signaling). Anabolism example is amino acids to a polypeptide (protein), a synthesis that takes up energy."}
 ]},
 {id:"s1-dogma", set:1, name:"Transcription and translation: the flow of information", slides:"9", notes:[
+ {anim:["transcription-translation","Transcription to translation"]},
  "The flow of genetic information is summarized as <b>DNA → RNA → protein</b>.",
  "Each gene along a DNA molecule directs synthesis of a messenger RNA (mRNA).",
  "  DNA is <b>transcribed</b> into RNA.",
@@ -670,6 +671,7 @@ const TOPICS = [
  "  RNA is <b>translated</b> into amino acids at the ribosome."
 ]},
 {id:"s1-genes", set:1, name:"Genes, gene expression, template strand", slides:"10 to 11", notes:[
+ {anim:["transcription-translation","Transcription to translation"]},
  "<b>Gene</b>: a region of DNA that contains information to make a functional molecule, typically a protein or RNA.",
  "<b>Gene expression</b>: a gene is said to be expressed when the information in the gene is turned into a function.",
  "<b>Transcription</b>: synthesis of mRNA from DNA.",
@@ -678,11 +680,13 @@ const TOPICS = [
  "<b>Non-template (coding) strand</b>: the DNA strand that is not transcribed into mRNA."
 ]},
 {id:"s1-rnapol", set:1, name:"Three RNA polymerases in eukaryotes", slides:"12", notes:[
+ {anim:["transcription-translation","Transcription to translation"]},
  "<b>RNA polymerase I</b>: ribosomal RNA (rRNA) genes.",
  "<b>RNA polymerase II</b>: protein-coding genes (messenger RNA or mRNA).",
  "<b>RNA polymerase III</b>: transfer RNA (tRNA) genes."
 ]},
 {id:"s1-trna", set:1, name:"tRNA, ribosomes, codons and anticodons", slides:"13 to 15", notes:[
+ {anim:["transcription-translation","Transcription to translation"]},
  "Translation in eukaryotes requires <b>transfer RNA (tRNA)</b>. tRNAs are RNA molecules that carry amino acids.",
  "Ribosomes couple the tRNA anticodon to the mRNA codon.",
  "  Ribosomal RNAs (rRNAs) and proteins make up the large and small subunits.",
@@ -701,6 +705,7 @@ const TOPICS = [
  "<b>Quaternary</b>: more than one polypeptide chain, caused by amino acid R-group interactions."
 ]},
 {id:"s1-dest", set:1, name:"Protein destinations and ribosome populations", slides:"17 to 18", notes:[
+ {anim:["protein-destinations","Protein destinations"]},
  "Three locations where proteins can end up: <b>inside the cell</b> (cytosol), <b>secreted</b> from the cell, or in a <b>membrane</b>.",
  "Ribosomes carry out protein synthesis. Two populations in the cell:",
  "  <b>Free ribosomes</b> in the cytosol: synthesize proteins that function in the cytosol (the solution inside the cell).",
@@ -708,6 +713,7 @@ const TOPICS = [
  {f:"Figure: inside-the-cell proteins come from free ribosomes. Secreted and membrane proteins come from ribosomes on the ER, travel by vesicle to the Golgi apparatus, then by vesicle to the plasma membrane."}
 ]},
 {id:"s1-insglu", set:1, name:"Secreted proteins: insulin and glucagon", slides:"19", notes:[
+ {anim:["protein-destinations","Protein destinations"]},
  "The pancreas synthesizes two important cell signaling molecules.",
  "<b>Insulin</b>: a protein synthesized by beta cells of the pancreas.",
  "  Lowers blood glucose.",
@@ -717,6 +723,7 @@ const TOPICS = [
  "  Causes cellular release of glucose into the blood stream."
 ]},
 {id:"s1-endo", set:1, name:"Endomembrane system", slides:"20 to 21", notes:[
+ {anim:["protein-destinations","Protein destinations"]},
  "<b>Rough ER</b>",
  "  Continuous with the nuclear envelope.",
  "  Studded with ribosomes.",
@@ -733,6 +740,7 @@ const TOPICS = [
  "  Sorts and repackages proteins for the new destination: secreted proteins or plasma membrane proteins."
 ]},
 {id:"s1-mut", set:1, name:"Point mutations: silent, missense, nonsense", slides:"22 to 24", notes:[
+ {anim:["point-mutations","Point mutations"]},
  "Mutations are nucleotide changes in the DNA of a cell.",
  "<b>Nucleotide-pair substitution</b>: replaces one nucleotide and its partner with another pair of nucleotides.",
  "  In the <b>promoter</b>: gene expression is affected.",
@@ -859,6 +867,7 @@ const TOPICS = [
 ]},
 {id:"s2-etc", set:2, name:"Electron transport chain", slides:"13 to 14", notes:[
  {anim:["cellular-respiration","Cellular respiration"]},
+ {anim:["electron-transport-chain","ETC and ATP synthase"]},
  "The ETC consists of proteins embedded in the <b>mitochondrial inner membrane</b>.",
  "  NADH and FADH<sub>2</sub> pass e<sup>-</sup> to the ETC, where they are transferred in a series of redox reactions, each releasing a small amount of energy.",
  "  The energy yielded is used to <b>pump H<sup>+</sup> into the intermembrane space</b>.",
@@ -870,6 +879,7 @@ const TOPICS = [
 ]},
 {id:"s2-atps", set:2, name:"ATP synthase and oxidative phosphorylation", slides:"15 to 16", notes:[
  {anim:["cellular-respiration","Cellular respiration"]},
+ {anim:["electron-transport-chain","ETC and ATP synthase"]},
  "ATP synthase catalyzes phosphorylation of ADP to ATP in the presence of O<sub>2</sub>. This is termed <b>oxidative phosphorylation</b>.",
  "H<sup>+</sup> flows down its concentration gradient through ATP synthase to drive ADP phosphorylation to ATP.",
  "The high [H<sup>+</sup>] in the <b>intermembrane space</b> flows through ATP synthase into the <b>matrix</b>.",
@@ -932,6 +942,7 @@ const TOPICS = [
  {f:"Figure: thylakoids stack into grana. The thylakoid lumen is the same space as the thylakoid space."}
 ]},
 {id:"s2-light", set:2, name:"Light reactions: photosystems, ETC, ATP synthase", slides:"24 to 26", notes:[
+ {anim:["light-reactions","Light reactions"]},
  "<b>Membrane organization</b>: PSII (photosystem 2), PSI (photosystem 1), the ETC, and ATP synthase are all in the <b>thylakoid membrane</b>.",
  "Electrons pass from <b>PSII → ETC → PSI → NADP<sup>+</sup></b>.",
  "  As electrons move through the ETC, energy is extracted. That energy is used to pump H<sup>+</sup> into the thylakoid space.",
@@ -943,6 +954,7 @@ const TOPICS = [
  "  <b>Photosystem I</b>: e<sup>-</sup> supplied by the ETC. Light energizes electrons. e<sup>-</sup> and H<sup>+</sup> combine with NADP<sup>+</sup> to become NADPH."
 ]},
 {id:"s2-calvin", set:2, name:"Calvin cycle and G3P", slides:"27", notes:[
+ {anim:["calvin-cycle","Calvin cycle"]},
  "ATP and NADPH are used to reduce CO<sub>2</sub> to G3P in three steps.",
  "<b>1. CO<sub>2</sub> fixation</b>",
  "  3 CO<sub>2</sub> are fixed (attached) to 3 RuBP by <b>rubisco</b> (enzyme).",
@@ -2321,7 +2333,8 @@ const CHANGELOG=[
   "The About section now explains how this site was made and who it is dedicated to.",
   "The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches). K+ fades to purple during hyperpolarization.",
   "Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from.",
-  "Animation players have a speed menu: reverse at 0.25x, then 0.25x to 2x in steps of 0.25, or Continuous. The caption box has more space above and below the bullets."
+  "Animation players have a speed menu: reverse at 0.25x, then 0.25x to 2x in steps of 0.25, or Continuous. The caption box has more space above and below the bullets.",
+  "Six new animations: Transcription to translation (slide 24 example, with the ribosome moving along the mRNA), Point mutations (silent, missense, nonsense), ETC and ATP synthase, Light reactions, Calvin cycle, and Protein destinations (free versus bound ribosomes, insulin secretion). Captions follow the slide wording."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[

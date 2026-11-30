@@ -8,6 +8,7 @@
 - The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches).
 - Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from.
 - Animation players have a speed menu: reverse at 0.25x, then 0.25x to 2x in steps of 0.25, or Continuous. The caption box has more space above and below the bullets. K+ fades to purple during hyperpolarization.
+- Six new animations: Transcription to translation (slide 24 example, with the ribosome moving along the mRNA), Point mutations (silent, missense, nonsense), ETC and ATP synthase, Light reactions, Calvin cycle, and Protein destinations (free versus bound ribosomes, insulin secretion). Captions follow the slide wording.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.

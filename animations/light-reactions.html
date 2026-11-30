@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light reactions</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+.m{transition:transform calc(1.2s*var(--spd)) ease-in-out,opacity calc(.5s*var(--spd)) ease}
+.nt .m{transition:none!important}
+:root[data-motion="reduce"] .m{transition-duration:.01s!important}
+svg text{font-family:Carlito,Calibri,sans-serif}
+.lab{font-size:15px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.sm{font-size:13px;fill:#111;font-weight:700}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Light reactions</h1>
+  <div class="stage">
+  <svg id="svg" viewBox="0 0 900 560" role="img" aria-label="Animation of the light reactions in the thylakoid membrane. Light energizes electrons in photosystem II, water is split, electrons move through the electron transport chain and photosystem I to make NADPH, and H+ flowing through ATP synthase makes ATP."></svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script src="scene.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},mk=Scene.mk,svg=$("svg");
+
+var defs=mk("defs",{},svg);
+var pat=mk("pattern",{id:"lip",width:22,height:70,patternUnits:"userSpaceOnUse"},defs);
+mk("circle",{cx:11,cy:9,r:6,fill:"#a9b8d1"},pat);mk("line",{x1:8.5,y1:15,x2:8.5,y2:33,stroke:"#a9b8d1","stroke-width":2},pat);mk("line",{x1:13.5,y1:15,x2:13.5,y2:33,stroke:"#a9b8d1","stroke-width":2},pat);
+mk("circle",{cx:11,cy:61,r:6,fill:"#a9b8d1"},pat);mk("line",{x1:8.5,y1:55,x2:8.5,y2:37,stroke:"#a9b8d1","stroke-width":2},pat);mk("line",{x1:13.5,y1:55,x2:13.5,y2:37,stroke:"#a9b8d1","stroke-width":2},pat);
+mk("rect",{x:0,y:0,width:900,height:200,fill:"#e4f3e1"},svg);mk("rect",{x:0,y:270,width:900,height:290,fill:"#f1f5e6"},svg);
+mk("rect",{x:0,y:200,width:900,height:70,fill:"#cfe0cf"},svg);mk("rect",{x:0,y:200,width:900,height:70,fill:"url(#lip)"},svg);
+mk("line",{x1:0,y1:200,x2:900,y2:200,stroke:"#1f2937","stroke-width":2},svg);mk("line",{x1:0,y1:270,x2:900,y2:270,stroke:"#1f2937","stroke-width":2},svg);
+Scene.txt(svg,890,28,"THYLAKOID SPACE","lab","end");Scene.txt(svg,890,546,"STROMA","lab","end");Scene.txt(svg,892,242,"Thylakoid membrane","lab","end").setAttribute("font-size","13");
+function cx(x,lab,fill){mk("rect",{x:x-36,y:182,width:72,height:106,rx:16,fill:fill,stroke:"#334155","stroke-width":2.5},svg);var t=Scene.txt(svg,x,244,lab,"lab","middle");t.setAttribute("font-size","22");t.setAttribute("dominant-baseline","central");t.setAttribute("y",235)}
+cx(130,"PSII","#b9dba0");cx(300,"ETC","#f3d5a0");cx(470,"PSI","#b6c9ee");
+mk("rect",{x:675,y:186,width:50,height:96,rx:10,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2.5},svg);mk("rect",{x:694,y:282,width:12,height:16,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2},svg);
+mk("circle",{cx:700,cy:326,r:36,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2.5},svg);
+mk("line",{id:"rot",class:"m",x1:0,y1:0,x2:0,y2:-26,stroke:"#1b5f57","stroke-width":5,"stroke-linecap":"round"},svg);
+Scene.txt(svg,742,330,"ATP synthase","lab","start");
+function arrows(id,x){var g=mk("g",{id:id,class:"m"},svg);[-24,0,24].forEach(function(o,k){mk("path",{d:"M"+o+","+(k%2?52:40)+" L"+o+",150 M"+(o-10)+",136 L"+o+",152 L"+(o+10)+",136",fill:"none",stroke:"#f2b705","stroke-width":6,"stroke-linecap":"round","stroke-linejoin":"round"},g)});Scene.txt(g,0,26,"Light","lab","middle");return g}
+arrows("l2");arrows("l1");
+function car(id,x,y,lab,fill,w){var g=mk("g",{id:id,class:"m"},svg);mk("rect",{x:-w/2,y:-17,width:w,height:34,rx:9,fill:fill,stroke:"#334155","stroke-width":2.5},g);var t=Scene.txt(g,0,0,lab,"sm","middle");t.id=id+"t";t.setAttribute("dominant-baseline","central");return g}
+function ion(id,lab,fill,stroke,r){var g=mk("g",{id:id,class:"m"},svg);mk("circle",{r:r,fill:fill,stroke:stroke,"stroke-width":2},g);var t=Scene.txt(g,0,0,lab,"","middle");t.setAttribute("dominant-baseline","central");t.setAttribute("font-size",r>12?"13":"11");t.setAttribute("font-weight","700");return g}
+var init={rot:{x:700,y:326},l2:{x:130,y:0,o:0},l1:{x:470,y:0,o:0}};
+car("wat",70,115,"H₂O","#bfe3f7",64);init.wat={x:70,y:115,o:1};
+ion("o2","½O₂","#f2a6a0","#7f1d1d",19);init.o2={x:100,y:125,o:0};
+for(var i=0;i<4;i++){ion("h"+i,"H⁺","#f4a261","#9a4f12",13)}
+init.h0={x:190,y:122,o:0};init.h1={x:215,y:148,o:0};init.h2={x:285,y:335,o:1};init.h3={x:320,y:345,o:1};
+for(i=0;i<2;i++){ion("e"+i,"e⁻","#ffd166","#5c4400",11);init["e"+i]={x:120+i*20,y:236,o:0}}
+car("nadp",545,400,"NADP⁺","#d9c5f2",78);init.nadp={x:545,y:400};
+ion("hs","H⁺","#f4a261","#9a4f12",13);init.hs={x:500,y:330,o:1};
+car("adp",640,455,"ADP","#e8d7a5",56);ion("pi","Pi","#ffd166","#5c4400",15);car("atp",700,326,"ATP","#ffd166",56);
+init.adp={x:640,y:455,o:0};init.pi={x:688,y:455,o:0};init.atp={x:700,y:326,o:0};
+car("cal",760,500,"to the Calvin cycle","#e5e7eb",150);init.cal={x:760,y:500,o:0};
+var S=[
+{t:"The light reactions: membrane organization",c:["Photosystem II (PSII), photosystem I (PSI), the electron transport chain (ETC), and ATP synthase are all in the thylakoid membrane."],s:{}},
+{t:"Photosystem II",c:["Light energizes electrons in PSII.","The electrons are supplied by hydrolysis (splitting water).","O₂ is released as a byproduct."],x:"Extra: splitting water also releases H⁺ into the thylakoid space.",s:{l2:{o:1,d:0},e0:{o:1,d:.5},e1:{o:1,d:.6},wat:{o:0,d:.8},o2:{x:70,y:115,o:1,d:1.1},h0:{o:1,d:1},h1:{o:1,d:1.1}}},
+{t:"The electron transport chain",c:["Electrons move from PSII to the ETC.","Redox reactions slowly release energy from the electrons.","The energy is used to pump H⁺ into the thylakoid space."],s:{l2:{o:0},e0:{x:290,d:0},e1:{x:310,d:.1},o2:{y:36,o:0,d:.2},h2:{x:280,y:140,d:.7},h3:{x:325,y:125,d:.9}}},
+{t:"Photosystem I",c:["Electrons are supplied by the ETC.","Light energizes the electrons in PSI."],s:{l1:{o:1,d:.3},e0:{x:460,d:0},e1:{x:480,d:.1}}},
+{t:"NADPH forms",c:["Electrons and H⁺ combine with NADP⁺ to become NADPH.","NADP⁺ accepts electrons to produce NADPH."],s:{l1:{o:0},e0:{x:535,y:392,d:0},e1:{x:555,y:392,d:.1},hs:{x:545,y:392,d:.2},nadpt:{txt:"NADPH",d:0}}},
+{t:"A proton gradient builds",c:["H⁺ has been added to the thylakoid space by splitting water and by the ETC.","[H⁺] is high in the thylakoid space and low in the stroma."],s:{e0:{o:0,d:.8},e1:{o:0,d:.8},hs:{o:0,d:.8},h0:{x:688,y:126,d:0},h1:{x:714,y:126,d:.1},h2:{x:688,y:156,d:.2},h3:{x:714,y:156,d:.3}}},
+{t:"ATP synthase makes ATP",c:["H⁺ flows from the thylakoid space to the stroma through ATP synthase.","The flow phosphorylates ADP to ATP."],s:{h0:{x:682,y:356,d:0},h1:{x:718,y:356,d:.15},h2:{x:682,y:390,d:.3},h3:{x:718,y:390,d:.45},rot:{r:360,d:0},adp:{o:1,d:.6},pi:{o:1,d:.7}}},
+{t:"Products of the light reactions",c:["ATP and NADPH are the energy carriers made by the light reactions.","O₂ is released as a byproduct.","ATP and NADPH are used in the Calvin cycle to reduce CO₂ to G3P."],s:{adp:{x:688,y:326,o:0,d:0},pi:{x:712,y:326,o:0,d:0},atp:{x:700,y:440,o:1,d:1},cal:{o:1,d:1.4}}}
+];
+Scene.run({title:"Light reactions",steps:S.map(function(s){return {t:s.t,c:s.c,x:s.x,ms:6500,s:s.s}}),init:init,svg:svg});
+
+})();
+</script>
+</body>
+</html>

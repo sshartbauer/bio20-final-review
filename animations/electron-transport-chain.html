@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electron transport chain and ATP synthase</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+.m{transition:transform calc(1.2s*var(--spd)) ease-in-out,opacity calc(.5s*var(--spd)) ease}
+.nt .m{transition:none!important}
+:root[data-motion="reduce"] .m{transition-duration:.01s!important}
+svg text{font-family:Carlito,Calibri,sans-serif}
+.lab{font-size:15px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.sm{font-size:13px;fill:#111;font-weight:700}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Electron transport chain and ATP synthase</h1>
+  <div class="stage">
+  <svg id="svg" viewBox="0 0 900 560" role="img" aria-label="Animation of the electron transport chain in the mitochondrial inner membrane. NADH and FADH2 pass electrons through complexes I to IV, H+ is pumped into the intermembrane space, oxygen accepts the electrons to make water, and H+ flows through ATP synthase to make ATP."></svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script src="scene.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},mk=Scene.mk,svg=$("svg");
+
+var NS="http://www.w3.org/2000/svg";
+var defs=mk("defs",{},svg);
+var pat=mk("pattern",{id:"lip",width:22,height:70,patternUnits:"userSpaceOnUse"},defs);
+mk("circle",{cx:11,cy:9,r:6,fill:"#a9b8d1"},pat);mk("line",{x1:8.5,y1:15,x2:8.5,y2:33,stroke:"#a9b8d1","stroke-width":2},pat);mk("line",{x1:13.5,y1:15,x2:13.5,y2:33,stroke:"#a9b8d1","stroke-width":2},pat);
+mk("circle",{cx:11,cy:61,r:6,fill:"#a9b8d1"},pat);mk("line",{x1:8.5,y1:55,x2:8.5,y2:37,stroke:"#a9b8d1","stroke-width":2},pat);mk("line",{x1:13.5,y1:55,x2:13.5,y2:37,stroke:"#a9b8d1","stroke-width":2},pat);
+mk("rect",{x:0,y:0,width:900,height:200,fill:"#e9f2fc"},svg);mk("rect",{x:0,y:270,width:900,height:290,fill:"#fdf1e1"},svg);
+mk("rect",{x:0,y:200,width:900,height:70,fill:"#d9e0ec"},svg);mk("rect",{x:0,y:200,width:900,height:70,fill:"url(#lip)"},svg);
+mk("line",{x1:0,y1:200,x2:900,y2:200,stroke:"#1f2937","stroke-width":2},svg);mk("line",{x1:0,y1:270,x2:900,y2:270,stroke:"#1f2937","stroke-width":2},svg);
+Scene.txt(svg,14,28,"INTERMEMBRANE SPACE","lab","start");Scene.txt(svg,14,546,"MATRIX","lab","start");Scene.txt(svg,892,242,"Inner membrane","lab","end").setAttribute("font-size","13");
+function cx(x,lab,fill){mk("rect",{x:x-36,y:182,width:72,height:106,rx:16,fill:fill,stroke:"#334155","stroke-width":2.5},svg);Scene.txt(svg,x,244,lab,"lab","middle").setAttribute("font-size","24")}
+cx(120,"I","#b6c9ee");cx(235,"II","#cfe3b5");cx(410,"III","#f3d5a0");cx(570,"IV","#e9b5b5");
+/* ATP synthase */
+mk("rect",{x:735,y:186,width:50,height:96,rx:10,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2.5},svg);
+mk("rect",{x:754,y:282,width:12,height:16,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2},svg);
+mk("circle",{cx:760,cy:326,r:36,fill:"#c9e4de",stroke:"#1b5f57","stroke-width":2.5},svg);
+mk("line",{id:"rot",class:"m",x1:0,y1:0,x2:0,y2:-26,stroke:"#1b5f57","stroke-width":5,"stroke-linecap":"round"},svg);
+Scene.txt(svg,802,330,"ATP synthase","lab","start");
+/* Q and cyt c */
+var Q=mk("g",{id:"Q"},svg);mk("circle",{cx:322,cy:236,r:17,fill:"#e5e7eb",stroke:"#334155","stroke-width":2.5},Q);Scene.txt(Q,322,236,"Q","lab","middle").setAttribute("dominant-baseline","central");
+var CC=mk("g",{id:"CC"},svg);mk("circle",{cx:490,cy:152,r:24,fill:"#bfe7e1",stroke:"#1b5f57","stroke-width":2.5},CC);Scene.txt(CC,490,152,"cyt c","sm","middle").setAttribute("dominant-baseline","central");
+/* carriers */
+function car(id,x,y,lab,fill,w){var g=mk("g",{id:id,class:"m"},svg);mk("rect",{x:-w/2,y:-17,width:w,height:34,rx:9,fill:fill,stroke:"#334155","stroke-width":2.5},g);var t=Scene.txt(g,0,0,lab,"sm","middle");t.id=id+"t";t.setAttribute("dominant-baseline","central");return g}
+car("nadh",70,395,"NADH","#d9c5f2",78);car("fadh",235,395,"FADH₂","#f6c5d9",78);
+/* H+ and e- */
+function ion(id,lab,fill,stroke,r,fc){var g=mk("g",{id:id,class:"m"},svg);mk("circle",{r:r,fill:fill,stroke:stroke,"stroke-width":2},g);var t=Scene.txt(g,0,0,lab,"","middle");t.setAttribute("dominant-baseline","central");t.setAttribute("font-size",r>12?"13":"11");t.setAttribute("font-weight","700");t.setAttribute("fill",fc||"#111");return g}
+var HS=[[95,330],[150,322],[385,330],[435,322],[545,330],[600,322]],HP=[[95,122],[150,142],[385,122],[435,142],[545,122],[600,142]];
+var init={nadh:{x:70,y:395},fadh:{x:235,y:395},rot:{x:760,y:326}};
+for(var i=0;i<6;i++){ion("h"+i,"H⁺","#f4a261","#9a4f12",13);init["h"+i]={x:HS[i][0],y:HS[i][1]}}
+for(i=0;i<4;i++){ion("e"+i,"e⁻","#ffd166","#5c4400",11);init["e"+i]={x:(i<2?70:235)+(i%2?10:-10),y:i<2?365:365,o:0}}
+ion("o2","½O₂","#f2a6a0","#7f1d1d",19);init.o2={x:575,y:430};
+ion("hw0","H⁺","#f4a261","#9a4f12",13);ion("hw1","H⁺","#f4a261","#9a4f12",13);init.hw0={x:520,y:350,o:0};init.hw1={x:625,y:350,o:0};
+car("h2o",575,470,"H₂O","#bfe3f7",64);init.h2o={x:575,y:470,o:0};
+car("adp",690,455,"ADP","#e8d7a5",56);ion("pi","Pi","#ffd166","#5c4400",15);car("atp",760,326,"ATP","#ffd166",56);
+init.adp={x:690,y:455,o:0};init.pi={x:740,y:455,o:0};init.atp={x:760,y:326,o:0};
+var hi=mk("g",{id:"hi",class:"m"},svg),lo=mk("g",{id:"lo",class:"m"},svg);Scene.txt(hi,0,0,"High [H⁺]","lab","middle");Scene.txt(lo,0,0,"Low [H⁺]","lab","middle");init.hi={x:330,y:70,o:0};init.lo={x:330,y:470,o:0};
+function E(a,b,c,d){return {e0:{x:a[0]-9,y:a[1],o:1,d:0},e1:{x:a[0]+9,y:a[1],o:1,d:.12}}}
+function pump(ks,d){var o={};ks.forEach(function(k,n){o["h"+k]={x:HP[k][0],y:HP[k][1],d:(d||0)+n*.25}});return o}
+var S=[
+{t:"The electron transport chain",c:["The ETC consists of proteins embedded in the mitochondrial inner membrane.","Complexes I to IV, with Q and cytochrome c moving electrons between them, pass electrons in a series of redox reactions.","ATP synthase is also in the inner membrane."],s:{}},
+{t:"NADH gives up its electrons at complex I",c:["NADH passes e⁻ to the ETC.","NAD⁺ can accept 2 e⁻. NADH is carrying 2 e⁻.","Each redox reaction releases a small amount of energy. The energy is used to pump H⁺ into the intermembrane space."],x:"Extra: NADH becomes NAD⁺ when it gives up its electrons.",s:Object.assign({nadht:{txt:"NAD⁺"},e0:{x:111,y:236,o:1,d:.6},e1:{x:129,y:236,o:1,d:.7}},pump([0,1],1.4))},
+{t:"FADH₂ gives up its electrons at complex II",c:["FAD can accept 2 e⁻. FADH₂ is carrying 2 e⁻.","FADH₂ passes its electrons to the ETC at complex II."],x:"Extra: the slide abbreviates FADH₂ as FADH.",s:{fadht:{txt:"FAD"},e2:{x:226,y:236,o:1,d:.6},e3:{x:244,y:236,o:1,d:.7}}},
+{t:"Electrons move through Q to complex III",c:["Electrons are transferred in a series of redox reactions, each releasing a small amount of energy.","The energy yielded is used to pump H⁺ into the intermembrane space."],s:Object.assign({e0:{x:401,y:236,d:0},e1:{x:419,y:236,d:.1},e2:{x:401,y:250,o:1,d:.2},e3:{x:419,y:250,o:1,d:.3}},pump([2,3],1.1))},
+{t:"Cytochrome c carries electrons to complex IV",c:["Electrons continue through the chain.","The energy is used to pump H⁺ into the intermembrane space."],s:Object.assign({e0:{x:561,y:236,d:0},e1:{x:579,y:236,d:.1},e2:{x:561,y:250,d:.2},e3:{x:579,y:250,d:.3}},pump([4,5],1.1))},
+{t:"Oxygen is the final electron acceptor",c:["Oxygen captures 2 e⁻ and 2 H⁺ to form H₂O."],x:"Extra: the other pair of electrons is handled the same way.",s:{e0:{x:565,y:410,o:1,d:0},e1:{x:585,y:410,o:1,d:.1},e2:{x:565,y:410,o:0,d:.2},e3:{x:585,y:410,o:0,d:.2},hw0:{x:545,y:430,o:1,d:.2},hw1:{x:605,y:430,o:1,d:.3},o2:{o:0,d:1.4},e0:{o:0,d:1.4},e1:{o:0,d:1.4},hw0:{o:0,d:1.4},hw1:{o:0,d:1.4},h2o:{o:1,d:1.5}}},
+{t:"A proton gradient builds",c:["H⁺ is pumped into the intermembrane space, so [H⁺] is high there and low in the matrix."],x:"Extra: this stored energy is used by ATP synthase in the next step.",s:{h0:{x:748,y:126,d:0},h1:{x:775,y:126,d:.1},h2:{x:748,y:156,d:.2},h3:{x:775,y:156,d:.3},h4:{x:560,y:130,d:0},h5:{x:620,y:150,d:0},hi:{x:330,y:90,o:1},lo:{x:330,y:470,o:1}}},
+{t:"H⁺ flows through ATP synthase",c:["H⁺ flows down its concentration gradient through ATP synthase, from the intermembrane space into the matrix.","The energy from H⁺ flowing through ATP synthase is used to phosphorylate ADP to ATP."],s:{h0:{x:742,y:356,d:0},h1:{x:778,y:356,d:.15},h2:{x:742,y:390,d:.3},h3:{x:778,y:390,d:.45},rot:{r:360,d:0},adp:{o:1,d:.6},pi:{o:1,d:.7}}},
+{t:"ADP is phosphorylated to ATP",c:["ATP synthase catalyzes phosphorylation of ADP to ATP in the presence of O₂. This is oxidative phosphorylation.","Oxygen is used to build the H⁺ gradient, so adding a phosphate to ADP is called oxidative phosphorylation."],s:{adp:{x:748,y:326,o:0,d:0},pi:{x:772,y:326,o:0,d:0},atp:{y:326,o:1,d:.9},hi:{o:0},lo:{o:0}}}
+];
+S[8].s.atp={x:760,y:440,o:1,d:1};
+Scene.run({title:"Electron transport chain and ATP synthase",steps:S.map(function(s){return {t:s.t,c:s.c,x:s.x,ms:6500,s:s.s}}),init:init,svg:svg});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point mutations</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+.m{transition:transform calc(1.2s*var(--spd)) ease-in-out,opacity calc(.5s*var(--spd)) ease}
+.nt .m{transition:none!important}
+:root[data-motion="reduce"] .m{transition-duration:.01s!important}
+svg text{font-family:Carlito,Calibri,sans-serif}
+.lab{font-size:15px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.sm{font-size:13px;fill:#111;font-weight:700}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Point mutations</h1>
+  <div class="stage">
+  <svg id="svg" viewBox="0 0 900 430" role="img" aria-label="Animation of point mutations. A gene map shows a mutation in the promoter, an intron, and an exon. In the exon, one base change in the template strand produces a silent, missense, or nonsense mutation in the mRNA and the amino acid sequence."></svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script src="scene.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},mk=Scene.mk,svg=$("svg");
+
+var TPL="GGGACATTTCCCATC".split(""),COD="CCCTGTAAAGGGTAG".split(""),MR="CCCUGUAAAGGGUAG".split("");
+var AA=["Pro","Cys","Lys","Gly","Stop"],AAF=["#f6c9a0","#f3dd9a","#bfe0b0","#bcd4f2","#f2a6a0"];
+function pos(g,x,y){g.setAttribute("transform","translate("+x+","+y+")")}
+var i,LX=function(k){return 150+40*k};
+mk("rect",{x:0,y:0,width:900,height:560,fill:"#f8fafc"},svg);
+/* gene map */
+[[150,250,"#f4a261","Promoter"],[250,450,"#8fd3c9","Exon"],[450,560,"#d7dbe2","Intron"],[560,750,"#8fd3c9","Exon"]].forEach(function(s){mk("rect",{x:s[0],y:20,width:s[1]-s[0],height:34,fill:s[2],stroke:"#334155","stroke-width":2},svg);Scene.txt(svg,(s[0]+s[1])/2,43,s[3],"sm","middle")});
+Scene.txt(svg,20,43,"Gene","lab","start");
+var mkr=mk("g",{id:"mkr",class:"m"},svg);mk("polygon",{points:"0,0 -11,18 11,18",fill:"#c0392b",stroke:"#7f1d1d","stroke-width":2},mkr);Scene.txt(mkr,16,16,"Mutation","lab","start");
+/* row labels */
+[[110,"Coding strand"],[146,"Template strand"],[210,"mRNA"],[290,"Amino acids"]].forEach(function(r){Scene.txt(svg,20,r[0]+5,r[1],"sm","start")});
+Scene.txt(svg,LX(0)-28,110+5,"5′","sm","middle");Scene.txt(svg,LX(14)+28,110+5,"3′","sm","middle");Scene.txt(svg,LX(0)-28,146+5,"3′","sm","middle");Scene.txt(svg,LX(14)+28,146+5,"5′","sm","middle");Scene.txt(svg,LX(0)-28,215,"5′","sm","middle");Scene.txt(svg,LX(14)+28,215,"3′","sm","middle");
+function letter(rowY,ch,k,pre){var g=mk("g",{},svg);pos(g,LX(k),rowY);var r=mk("rect",{id:pre+k+"r",x:-17,y:-15,width:34,height:30,rx:6,fill:Scene.col[ch],stroke:"#475569","stroke-width":1.5},g);var t=Scene.txt(g,0,0,ch,"","middle");t.id=pre+k+"t";t.setAttribute("dominant-baseline","central");t.setAttribute("font-size","18");t.setAttribute("font-weight","700");return g}
+for(i=0;i<15;i++){letter(110,COD[i],i,"c");letter(146,TPL[i],i,"t");letter(210,MR[i],i,"m")}
+for(i=0;i<5;i++){mk("rect",{x:LX(3*i)-19,y:187,width:118,height:46,rx:9,fill:"none",stroke:"#64748b","stroke-width":2},svg)}
+for(i=0;i<5;i++){var g=mk("g",{id:"ab"+i,class:"m"},svg);mk("rect",{id:"abr"+i,x:-52,y:-20,width:104,height:40,rx:10,fill:AAF[i],stroke:"#334155","stroke-width":2},g);var tx=Scene.txt(g,0,0,AA[i],"","middle");tx.id="abt"+i;tx.setAttribute("dominant-baseline","central");tx.setAttribute("font-size","18");tx.setAttribute("font-weight","700")}
+mk("rect",{id:"hl",class:"m",x:LX(5)-23,y:92,width:46,height:136,rx:8,fill:"none",stroke:"#c0392b","stroke-width":3.5,"stroke-dasharray":"7 4"},svg);
+var bn=mk("g",{id:"ban",class:"m"},svg);var bt=Scene.txt(bn,0,0,"Reference sequence","","middle");bt.id="bant";bt.setAttribute("font-size","26");bt.setAttribute("font-weight","700");
+var init={mkr:{x:200,y:60,o:0},hl:{o:0},ban:{x:450,y:350,o:1}};
+for(i=0;i<5;i++)init["ab"+i]={x:LX(3*i+1),y:290};
+function ab(k){return {}}
+var S=[
+{t:"The reference sequence",c:["Mutations are nucleotide changes in the DNA of a cell.","Here the DNA is transcribed into mRNA, and the mRNA is translated into amino acids: Pro-Cys-Lys-Gly-Stop."],x:"Extra: this is the practice sequence on slide 24. The mutated base is the A in the template strand.",s:{}},
+{t:"A change in the promoter",c:["A nucleotide-pair substitution replaces one nucleotide and its partner with another pair of nucleotides.","In the promoter: gene expression is affected."],s:{mkr:{x:200,y:62,o:1},ban:{x:450,y:350},bant:{txt:"Gene expression is affected"}}},
+{t:"A change in an intron",c:["In an intron: gene expression and protein sequence are unaffected."],s:{mkr:{x:505,y:62,o:1},bant:{txt:"No effect on expression or protein sequence"}}},
+{t:"A change in an exon",c:["In an exon: the amino acid sequence may be affected.","There are three outcomes: silent, missense, and nonsense."],s:{mkr:{x:350,y:62,o:1},hl:{o:1},bant:{txt:"The amino acid sequence may change"}}},
+{t:"Silent mutation",c:["Silent mutations code for the same amino acid."],x:"Extra: A to G in the template changes the mRNA codon UGU to UGC. Both code for Cys.",s:{t5t:{txt:"G"},t5r:{fill:"#c2d8f5"},c5t:{txt:"C"},c5r:{fill:"#f6e6a8"},m5t:{txt:"C"},m5r:{fill:"#f6e6a8"},bant:{txt:"Silent: same amino acid (Cys)"}}},
+{t:"Missense mutation",c:["Missense mutations code for an incorrect amino acid."],x:"Extra: A to C in the template changes the mRNA codon to UGG, which codes for Trp instead of Cys.",s:{t5t:{txt:"C"},t5r:{fill:"#f6e6a8"},c5t:{txt:"G"},c5r:{fill:"#c2d8f5"},m5t:{txt:"G"},m5r:{fill:"#c2d8f5"},abt1:{txt:"Trp"},abr1:{fill:"#f2b6e0"},bant:{txt:"Missense: a different amino acid (Trp)"}}},
+{t:"Nonsense mutation",c:["Nonsense mutations change an amino acid codon into a stop codon.","Most lead to a nonfunctional protein."],x:"Extra: A to T in the template changes the mRNA codon to UGA, a stop codon. The protein ends after Pro.",s:{t5t:{txt:"T"},t5r:{fill:"#f4c4c4"},c5t:{txt:"A"},c5r:{fill:"#bfe3bf"},m5t:{txt:"A"},m5r:{fill:"#bfe3bf"},abt1:{txt:"Stop"},abr1:{fill:"#f2a6a0"},ab2:{o:.15},ab3:{o:.15},ab4:{o:.15},bant:{txt:"Nonsense: stop codon, so the protein is cut short"}}}
+];
+Scene.run({title:"Point mutations",steps:S.map(function(s){return {t:s.t,c:s.c,x:s.x,ms:6500,s:s.s}}),init:init,svg:svg});
+
+})();
+</script>
+</body>
+</html>
