@@ -351,6 +351,7 @@ table.mini .aa{padding:0 6px}
 .plist{padding-left:20px}.plist li{margin:8px 0}
 .tab[data-t=print]{border-style:dashed}
 @media (max-width:899px){.tab[data-t=print]{grid-column:1/-1}}
+.aachg{background:#f4a3a3;color:#000;border:2px solid #d32f2f;padding:0 5px;border-radius:5px}
 .hl{background:#ffd84d;color:#000;padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .contact li{padding-left:0}.contact li::before{content:none}
 
@@ -753,8 +754,8 @@ const TOPICS = [
  {html:`<table class="mini"><thead><tr><th>Template DNA</th><th>mRNA</th><th>a.a. sequence</th><th>Result</th></tr></thead><tbody>
  <tr><td>5'-CTACCCTTTACAGGG-3'</td><td>5'-CCCUGUAAAGGGUAG-3'</td><td>Pro-Cys-Lys-Gly-Stop</td><td>reference</td></tr>
  <tr><td>5'-CTACCCTTT<b>G</b>CAGGG-3'</td><td>5'-CCCUG<b>C</b>AAAGGGUAG-3'</td><td>Pro-Cys-Lys-Gly-Stop</td><td>silent</td></tr>
- <tr><td>5'-CTACCCTTT<b>C</b>CAGGG-3'</td><td>5'-CCCUG<b>G</b>AAAGGGUAG-3'</td><td>Pro-<b>Trp</b>-Lys-Gly-Stop</td><td>missense</td></tr>
- <tr><td>5'-CTACCCTTT<b>T</b>CAGGG-3'</td><td>5'-CCCUG<b>A</b>AAAGGGUAG-3'</td><td>Pro-<b>Stop</b></td><td>nonsense</td></tr></tbody></table>`},
+ <tr><td>5'-CTACCCTTT<b>C</b>CAGGG-3'</td><td>5'-CCCUG<b>G</b>AAAGGGUAG-3'</td><td>Pro-<b class="aachg">Trp</b>-Lys-Gly-Stop</td><td>missense</td></tr>
+ <tr><td>5'-CTACCCTTT<b>T</b>CAGGG-3'</td><td>5'-CCCUG<b>A</b>AAAGGGUAG-3'</td><td>Pro-<b class="aachg">Stop</b></td><td>nonsense</td></tr></tbody></table>`},
  {f:"The mRNA is complementary and antiparallel to the template, so it reads 5' to 3' as the reverse complement of the template."}
 ]},
 {id:"s1-cycle", set:1, name:"Human life cycle", slides:"25", notes:[
