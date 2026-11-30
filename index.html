@@ -2313,10 +2313,12 @@ document.addEventListener("change",e=>{if(e.target.closest("#ptDlg"))ptSync()});
 const REPO="https://github.com/sshartbauer/bio20-final-review";
 const CHANGELOG=[
  {v:"1.8",date:"2026-11-30",items:[
-  "New animations. Each concept has a Watch the animation button in the notes that opens the animation in a new tab: Na+/K+ pump (notes on the pump), Cellular respiration (stages, ETC and ATP synthase notes), Action potential from the cell body through the axon and synapse to the postsynaptic dendrite (action potential and synapse notes), and Mitosis and Meiosis (life cycle notes, marked extra because the slides do not cover the stages).",
-  "All animations share one player: Back, Play or Pause, Next, a speed menu with a Continuous option that plays straight through with short captions, numbered steps, captions that follow the slide wording, and a text version of every step. Anything that is not on the slides is marked Extra. Each page fits on one screen with no scrolling. They follow your theme and text size, and they stop moving if you turn motion off.",
-  "Nothing plays until you press Play. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a button at the top lets you turn motion on for that page. The animations also work offline after the first visit."
+  "New animations. Each topic with an animation has an orange Animations box at the top right of its notes, with one button per animation: Na+/K+ pump, Cellular respiration (stages, ETC and ATP synthase notes), Action potential (cell body, axon, axon terminal and synapse, to the postsynaptic dendrite), and Mitosis and Meiosis (marked extra, because the slides only say that the zygote grows by mitosis and gametes are made by meiosis). They open in a new tab.",
+  "All animations share one player: icon buttons for Back, Play or Pause, Loop, Next and speed (Slow, Normal, Fast, Continuous), numbered step ovals, and a bulleted caption beside the diagram that follows the slide wording. The caption border flashes green when a new step starts. Anything that is not on the slides or the exam is marked Extra. Cellular respiration collects the CO2 in a box, and the parts of mitosis and meiosis are labeled, with labels that move with the pieces.",
+  "Nothing plays until you press Play, and nothing repeats unless you turn Loop on. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a yellow Motion is off button lets you turn motion on for that page. The animations also work offline after the first visit.",
+  "The About section now explains how this site was made and who it is dedicated to."
  ]},
+
  {v:"1.7",date:"2026-11-28",items:[
   "More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.",
   "The Color themes instructions no longer give example theme names."
@@ -2573,6 +2575,8 @@ document.addEventListener("click",e=>{if(e.target.closest("#mbMenu"))scrollTo({t
 /* ===== footer: about, changelog, report an error ===== */
 const CONTACT=`<p><b class="hl">Do you have a question or a suggestion? Did you find a mistake, or does something look wrong?</b> Contact me, in order of preference. If it is about a mistake, please tell me which tab and item it was. If you just want to tell me about your experience using this site, I would love to hear that too!</p><ol class="steps contact"><li>Send me a message through Canvas. My name is spelled <button class="btn sm" data-rv="name">Show my name</button></li><li>Send me an email outside of Canvas: <button class="btn sm" data-rv="mail">Show my email</button></li></ol>`;
 const ABOUT=`<p>A free study tool for the BIOSC-020 final exam, shared with permission of Prof. Shane. Content follows the typed text of the two final exam study guide slide sets. Figures on the slides are supplemental.</p>
+<p>I made this tool using Claude, a paid AI service from Anthropic PBC. Using AI to make tools like this is simple to do -- AI creates a great scaffolding from which to build. The "build" part is making it look good, and making it functional on top of making it something students will <em>want</em> to use. That whole process involves research and testing what works for different learners, and takes time. This task was done by me personally.</p>
+<p>I built it with great love and respect for my professor and classmates in BIOSC-020 at Los Medanos College in Fall 2026. It is dedicated to those students I learned along side in a class that marked the beginning of my future as a researcher.</p>
 ${CONTACT}
 <h3>Changelog</h3>${CHANGELOG.map(c=>`<p><b>Version ${c.v}</b> <span class="muted">${c.date}</span></p><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul>`).join("")}
 <p class="small muted">Fonts: Carlito (SIL Open Font License). Progress and settings are stored only in your browser.</p>`;

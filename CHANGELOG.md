@@ -1,9 +1,10 @@
 # Changelog
 
 ## 1.8 (2026-11-30)
-- New animations. Each concept has a Watch the animation button in the notes that opens the animation in a new tab: Na+/K+ pump (notes on the pump), Cellular respiration (stages, ETC and ATP synthase notes), Action potential from the cell body through the axon and synapse to the postsynaptic dendrite (action potential and synapse notes), and Mitosis and Meiosis (life cycle notes, marked extra because the slides do not cover the stages).
-- All animations share one player: Back, Play or Pause, Next, a speed menu with a Continuous option that plays straight through with short captions, numbered steps, captions that follow the slide wording, and a text version of every step. Anything that is not on the slides is marked Extra. Each page fits on one screen with no scrolling. They follow your theme and text size, and they stop moving if you turn motion off.
-- Nothing plays until you press Play. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a button at the top lets you turn motion on for that page. The animations also work offline after the first visit.
+- New animations. Each topic with an animation has an orange Animations box at the top right of its notes, with one button per animation: Na+/K+ pump, Cellular respiration (stages, ETC and ATP synthase notes), Action potential (cell body, axon, axon terminal and synapse, to the postsynaptic dendrite), and Mitosis and Meiosis (marked extra, because the slides only say that the zygote grows by mitosis and gametes are made by meiosis). They open in a new tab.
+- All animations share one player: icon buttons for Back, Play or Pause, Loop, Next and speed (Slow, Normal, Fast, Continuous), numbered step ovals, and a bulleted caption beside the diagram that follows the slide wording. The caption border flashes green when a new step starts. Anything that is not on the slides or the exam is marked Extra. Cellular respiration collects the CO2 in a box, and the parts of mitosis and meiosis are labeled, with labels that move with the pieces.
+- Nothing plays until you press Play, and nothing repeats unless you turn Loop on. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a yellow Motion is off button lets you turn motion on for that page. The animations also work offline after the first visit.
+- The About section now explains how this site was made and who it is dedicated to.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
