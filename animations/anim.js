@@ -8,10 +8,10 @@
   if(SET.theme&&SET.theme!=="auto")h.setAttribute("data-theme",SET.theme);
   if(SET.size)h.setAttribute("data-size",SET.size);
   var reduced=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||SET.motion==="reduce"||SET.theme==="lowstim";
-  var SPEEDS=[["Slow",1.6],["Normal",1],["Fast",.6]];
+  var SPEEDS=[["Slow",1.6],["Normal",1],["Fast",.6],["Continuous",1]];
   function $(id){return document.getElementById(id)}
   function el(tag,attrs,txt){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
-  window.Anim={reduced:reduced,speed:1,
+  window.Anim={reduced:reduced,speed:1,cont:false,
   start:function(cfg){
     var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
     document.title=cfg.title;
@@ -20,7 +20,7 @@
     /* controls */
     var ctl=$("ctl");
     var bPrev=el("button",{type:"button",id:"prev"},"Back"),bPlay=el("button",{type:"button",id:"play"},"Play"),bNext=el("button",{type:"button",id:"next"},"Next");
-    var sel=el("select",{id:"spd","aria-label":"Speed"});
+    var sel=el("select",{id:"spd","aria-label":"Speed. Continuous plays straight through with short captions."});
     SPEEDS.forEach(function(s,i){var o=el("option",{value:s[1]},s[0]);if(i===1)o.selected=true;sel.appendChild(o)});
     [bPrev,bPlay,bNext,sel].forEach(function(b){ctl.appendChild(b)});
     var dots=$("dots"),dotEls=[];
@@ -40,17 +40,17 @@
     cap.addEventListener("click",function(){cap.setAttribute("data-pos",cap.getAttribute("data-pos")==="top"?"bottom":"top")});
     function setText(i){
       $("t").textContent=(i+1)+" of "+S.length+": "+S[i].t;
-      var c=$("c");c.textContent=S[i].c;
-      if(S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
+      var c=$("c");c.textContent=Anim.cont?"":S[i].c;
+      if(!Anim.cont&&S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
     }
     function show(i,instant){
       clearTimeout(ft);clearTimeout(ot);
-      if(instant||reduced){setText(i);cap.style.opacity=1}
+      if(instant||reduced||Anim.cont){setText(i);cap.style.opacity=1}
       else{cap.style.opacity=0;ft=setTimeout(function(){setText(i);cap.style.opacity=1},380)}
       cfg.apply(i,!!instant)
     }
-    function delay(i){return (S[i].ms||5200)*Anim.speed}
-    function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else wrap()},delay(cur))}
+    function delay(i){if(Anim.cont)return S[i].cms||Math.min(S[i].ms||5200,2600);return (S[i].ms||5200)*Anim.speed}
+    function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&!Anim.cont&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else wrap()},delay(cur))}
     function go(i){hideStart();clearTimeout(timer);timer=null;wrapping=false;cur=i;show(i,false);mark();schedule()}
     function wrap(){wrapping=true;var st=document.querySelector(".stage");st.style.transition="opacity .4s";st.style.opacity=0;
       setTimeout(function(){if(!wrapping)return;cur=0;show(0,true);mark();st.style.opacity=1;wrapping=false;schedule()},reduced?20:450)}
@@ -59,7 +59,7 @@
     bPlay.addEventListener("click",function(){playing?pause():play()});
     bNext.addEventListener("click",function(){pause();if(cur<S.length-1)go(cur+1);else go(0)});
     bPrev.addEventListener("click",function(){pause();if(cur>0)go(cur-1)});
-    sel.addEventListener("change",function(){Anim.speed=+sel.value;h.style.setProperty("--spd",String(Anim.speed));if(cfg.onSpeed)cfg.onSpeed(Anim.speed);if(playing)schedule()});
+    sel.addEventListener("change",function(){Anim.cont=sel.options[sel.selectedIndex].text==="Continuous";Anim.speed=+sel.value;setText(cur);cap.style.opacity=1;h.style.setProperty("--spd",String(Anim.speed));if(cfg.onSpeed)cfg.onSpeed(Anim.speed);if(playing)schedule()});
     document.addEventListener("keydown",function(e){
       if(e.target&&/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
       if(e.key==="ArrowRight"){e.preventDefault();bNext.click()}else if(e.key==="ArrowLeft"){e.preventDefault();bPrev.click()}

@@ -2,8 +2,8 @@
 
 ## 1.8 (2026-11-30)
 - New animations. Each concept has a Watch the animation button in the notes that opens the animation in a new tab: Na+/K+ pump (notes on the pump), Cellular respiration (stages, ETC and ATP synthase notes), Action potential from the cell body through the axon and synapse to the postsynaptic dendrite (action potential and synapse notes), and Mitosis and Meiosis (life cycle notes, marked extra because the slides do not cover the stages).
-- All animations share one player: Back, Play or Pause, Next, a speed menu, numbered steps, captions that follow the slide wording, and a text version of every step. Anything that is not on the slides is marked Extra. Each page fits on one screen with no scrolling. They follow your theme and text size, and they stop moving if you turn motion off.
-- The animations also work offline after the first visit.
+- All animations share one player: Back, Play or Pause, Next, a speed menu with a Continuous option that plays straight through with short captions, numbered steps, captions that follow the slide wording, and a text version of every step. Anything that is not on the slides is marked Extra. Each page fits on one screen with no scrolling. They follow your theme and text size, and they stop moving if you turn motion off.
+- Nothing plays until you press Play. The animations also work offline after the first visit.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.

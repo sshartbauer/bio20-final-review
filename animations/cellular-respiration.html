@@ -522,7 +522,7 @@ var STEPS=[
  {t:'Electron transport chain and ATP synthase',c:CP[4][0]+'. '+CP[4][1]+'. '+CP[4][2],x:EX},
  {t:'Summary',c:CP[5][0]+'. '+CP[5][1]}
 ];
-STEPS.forEach(function(s,i){var e=ST[i+2]!=null?ST[i+2]:total;s.ms=i<4?Math.max(3000,(e-ST[i+1])*1000):9000});
+STEPS.forEach(function(s,i){var e=ST[i+2]!=null?ST[i+2]:total;s.ms=i<4?Math.max(3000,(e-ST[i+1])*1000):9000;s.cms=s.ms});
 Anim.start({title:'Cellular respiration',back:'../',steps:STEPS,
   onPlay:function(p){playing=p},
   apply:function(i,inst){
