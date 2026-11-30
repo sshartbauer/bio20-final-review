@@ -60,3 +60,5 @@ details li{margin:0 0 8px}
 .mnote{flex:0 0 auto;margin:0;font-size:.78em;line-height:1.3;color:var(--muted)}
 @media (min-width:900px){.lcol .mnote{order:2}}
 @media (max-width:899px){.body .mnote{order:0}.body .stage{order:1}}
+.ctl button[aria-pressed="true"]{background:var(--acc);color:#000}
+@media (max-width:480px){.ctl button,.ctl select{width:32px;min-height:32px}.ctl button svg{width:17px;height:17px}}

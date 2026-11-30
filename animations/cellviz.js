@@ -191,7 +191,7 @@ function stateAt(frames,p){
   const n=frames.length; p=Math.max(0,Math.min(n-1,p));
   const i=Math.min(n-2,Math.floor(p)), u=ease(p-i), a=frames[i], b=frames[i+1];
   const s={}; ['E','N','U','P','S','C','K'].forEach(k=>{s[k]=lerp(a[k],b[k],u);});
-  s.fp=u<.5?a.fp:b.fp; return s;
+  s.fp=u<.5?a.fp:b.fp; s.p=p; return s;
 }
 function cellsSVG(s){
   let u='',f='';
@@ -258,28 +258,40 @@ function astSVG(x,y,a){
     o+=`<line x1="${x-dx}" y1="${y-dy}" x2="${x+dx}" y2="${y+dy}" stroke="${C.ink}" stroke-width="3.4" stroke-linecap="round"/>`;}
   return `<g opacity="${r1(a*100)/100}">${o}</g>`;
 }
-function labSVG(s,showNames){
+function labSVG(s,mode){
+  const L=[];const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const add=(t,ax,ay,dx,dy,al)=>{if(al<.05)return;L.push([t,ax,ay,dx,dy,al])};
+  const E0=s.E[0], mei=mode==='meiosis', p=s.p;
+  add('Cell membrane',E0[0]-.707*E0[2],E0[1]-.707*E0[3],-55,-38,1);
+  const U=s.U; if(U[0][4]>.05)add('Nucleus',U[0][0]+.707*U[0][2],U[0][1]+.707*U[0][3],62,48,U[0][4]);
+  else if(U[1][4]>.05)add('Nucleus',U[1][0]-.707*U[1][2],U[1][1]+.707*U[1][3],-40,46,U[1][4]);
+  const P0=s.P[0]; add('Centrosome',P0[0],P0[1],0,-38,P0[2]);
+  let bk=0,bv=0;s.S.forEach((v,k)=>{if(v>bv){bv=v;bk=k}});
+  if(bv>.55&&!(mei&&((p>2.5&&p<4.5)||p>=6.6))){const pr=[[0,1],[0,2],[1,3]][bk],A=s.P[pr[0]],B=s.P[pr[1]],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)||1,off=-3*len*.085,cx=mx+(-dy/len)*off,cy=my+(dx/len)*off,t=.25;
+    add('Spindle fibers',(1-t)*(1-t)*A[0]+2*t*(1-t)*cx+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*cy+t*t*B[1],0,-34,bv);}
+  const c0=s.C[0],c1=s.C[1],c2=s.C[2],c3=s.C[3];
+  const apart=Math.hypot(c0[0]-c1[0],c0[1]-c1[1])>28, cond=c0[4];
+  if(mei&&p>=.8&&p<=2.7){
+    const al=Math.min(1,(p-.8)/.4,(2.7-p)/.4);
+    add('Crossing over',c0[0],c0[1],-80,-48,al*(c0[5]>.02?1:0));
+    const m=[4,5,6,7].reduce((q,k)=>[q[0]+s.C[k][0]/4,q[1]+s.C[k][1]/4],[0,0]);
+    add('Tetrad',m[0],m[1],85,52,al);
+  }else if(!apart&&cond>.5){
+    add('Sister chromatids',c0[0],c0[1],95,-22,1);
+    if(!mei)add('Centromere',c2[0],c2[1],70,14,1);
+  }else if(!apart){add('Doubled chromosome',c0[0],c0[1],-85,62,1-cond*2>0?1:0)}
+  else add('Chromosome',c0[0],c0[1],70,-50,1);
   let o='';
-  if(showNames){
-    s.C.forEach((c,i)=>{
-      if(i%2===1) return; const b=s.C[i+1];
-      const apart=Math.hypot(c[0]-b[0],c[1]-b[1])>28;
-      [[c,i],[b,i+1]].forEach(([q,k],j)=>{
-        if(j===1&&!apart) return;
-        const d1=[Math.sin(rad(q[2])),-Math.cos(rad(q[2]))], d2=[Math.sin(rad(q[3])),-Math.cos(rad(q[3]))];
-        let vx=d1[0]*L1[k]+d2[0]*L2[k], vy=d1[1]*L1[k]+d2[1]*L2[k]; const vl=Math.hypot(vx,vy);
-        let lx,ly;
-        if(vl>14){lx=q[0]-vx/vl*26; ly=q[1]-vy/vl*26;}
-        else{const sg=(k<2||(k>=4&&k<6))?-1:1; lx=q[0]+Math.cos(rad(q[2]))*26*sg; ly=q[1]+Math.sin(rad(q[2]))*26*sg;}
-        o+=`<text x="${r1(lx)}" y="${r1(ly+6)}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${LAB[k]}</text>`;
-      });
-    });
-  }
+  L.forEach(([t,ax,ay,dx,dy,al])=>{
+    const hw=t.length*4.7,lx=cl(ax+dx,hw+8,892-hw),ly=cl(ay+dy,22,548);
+    const ey=dy<0?ly+5:ly-15;
+    o+=`<g opacity="${r1(Math.min(1,al)*100)/100}"><line x1="${r1(ax)}" y1="${r1(ay)}" x2="${r1(lx)}" y2="${r1(ey)}" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="${r1(ax)}" cy="${r1(ay)}" r="3.4" fill="${C.ink}" stroke="#fff" stroke-width="1.2"/><text x="${r1(lx)}" y="${r1(ly)}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;
+  });
   o+=astSVG(352,70,s.K[0])+astSVG(782,350,s.K[1]);
   return o;
 }
 
-window.Viz={MODES:MODES,stateAt:stateAt,draw:function(s,g){
+window.Viz={MODES:MODES,stateAt:stateAt,draw:function(s,g,mode){
   g.cells.innerHTML=cellsSVG(s);g.nuc.innerHTML=nucSVG(s);g.fib.innerHTML=fibSVG(s);
-  g.chr.innerHTML=s.C.map(function(c,i){return chrSVG(i,c)}).join('');g.pole.innerHTML=poleSVG(s);g.lab.innerHTML=labSVG(s,false)}};
+  g.chr.innerHTML=s.C.map(function(c,i){return chrSVG(i,c)}).join('');g.pole.innerHTML=poleSVG(s);g.lab.innerHTML=labSVG(s,mode)}};
 })();
