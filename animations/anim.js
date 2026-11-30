@@ -77,7 +77,8 @@
       if(e.key==="ArrowRight"){e.preventDefault();bNext.click()}else if(e.key==="ArrowLeft"){e.preventDefault();bPrev.click()}
       else if(e.key===" "&&!/^(BUTTON|SUMMARY|A)$/.test(e.target.tagName)){e.preventDefault();bPlay.click()}});
     var mnote=el("p",{class:"mnote"},"Do you see a yellow \u201CMotion is off\u201D button? The animation still works, but it shows one frame at a time and looks choppy. Tap the yellow button to turn motion on. Then the pieces move smoothly.");var lcol=el("div",{class:"lcol"}),rcol=el("div",{class:"rcol"}),main0=document.querySelector("main");
-    function layout(){var wide=innerWidth>=900,m=window.__mb;
+    var h1=document.getElementById("ttl"),topEl=document.querySelector(".top");
+    function layout(){var wide=innerWidth>=900,m=window.__mb;if(h1&&topEl){if(wide){if(h1.parentNode!==topEl)topEl.insertBefore(h1,m&&m.parentNode===topEl?m:null)}else if(h1.parentNode===topEl){topEl.parentNode.insertBefore(h1,topEl.nextSibling)}}
       if(wide){body.classList.add("wide");body.appendChild(lcol);body.appendChild(rcol);lcol.appendChild(dots);lcol.appendChild(cap);lcol.appendChild(mnote);rcol.appendChild(bar);rcol.appendChild(stg);if(m&&m.parentNode!==bar)bar.appendChild(m)}
       else{body.classList.remove("wide");if(lcol.parentNode===body){body.removeChild(lcol);body.removeChild(rcol)}body.appendChild(cap);body.appendChild(mnote);body.appendChild(stg);main0.insertBefore(bar,body);bar.appendChild(dots);var tp=document.querySelector(".top");if(m&&tp&&m.parentNode!==tp)tp.appendChild(m)}
       alignTop();reserve()}
