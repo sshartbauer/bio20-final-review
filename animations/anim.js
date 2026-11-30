@@ -40,7 +40,7 @@
     S.forEach(function(s){var li=el("li",{});var b=el("b",{},s.t+". ");li.appendChild(b);li.appendChild(document.createTextNode(s.c+(s.x?" "+s.x:"")));ol.appendChild(li)});
     function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
     var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
-    if(stg&&cap&&cap.parentNode!==stg){stg.appendChild(cap)}
+    var body=el("div",{class:"body"});if(stg&&cap){stg.parentNode.insertBefore(body,stg);body.appendChild(cap);body.appendChild(stg)}
     var sov=el("button",{type:"button",class:"startbtn","aria-label":"Play the animation"},"\u25B6  Press Play to start");
     if(stg)stg.appendChild(sov);
     function hideStart(){if(sov.parentNode){sov.parentNode.removeChild(sov)}}
@@ -48,7 +48,7 @@
     cap.setAttribute("data-pos",cfg.capPos||"top");
     cap.setAttribute("data-pos","top");cap.style.cursor="default";
     /* keep the top of the stage free for the caption, sized to the tallest caption, so it never covers the diagram and nothing shifts between steps */
-    function reserve(){if(!stg)return;var cl=cap.cloneNode(false);cl.style.cssText="visibility:hidden;pointer-events:none;opacity:1;animation:none";cl.className="";var a=el("p",{class:"capt"}),b=el("p",{class:"capc"});cl.appendChild(a);cl.appendChild(b);stg.appendChild(cl);var m=0;S.forEach(function(st){a.textContent="";a.appendChild(el("span",{class:"stepoval"},S.length+" of "+S.length));a.appendChild(document.createTextNode(" "+st.t));b.textContent=Anim.cont?"":st.c+(st.x?" "+st.x:"");m=Math.max(m,cl.offsetHeight)});stg.removeChild(cl);stg.style.paddingTop=(m+14)+"px"}
+    function reserve(){if(!stg)return;cap.style.minHeight="";if(body.clientWidth>=900&&innerWidth>=900)return;var cl=cap.cloneNode(false);cl.style.cssText="visibility:hidden;pointer-events:none;opacity:1;animation:none;min-height:0";cl.className="";var a=el("p",{class:"capt"}),b=el("p",{class:"capc"});cl.appendChild(a);cl.appendChild(b);body.insertBefore(cl,cap);var m=0;S.forEach(function(st){a.textContent="";a.appendChild(el("span",{class:"stepoval"},S.length+" of "+S.length));a.appendChild(document.createTextNode(" "+st.t));b.textContent=Anim.cont?"":st.c+(st.x?" "+st.x:"");m=Math.max(m,cl.offsetHeight)});body.removeChild(cl);cap.style.minHeight=m+"px"}
     window.addEventListener("resize",function(){reserve()});
     function setText(i){
       var tt=$("t");tt.textContent="";var pl=el("span",{class:"stepoval"},(i+1)+" of "+S.length);tt.appendChild(pl);tt.appendChild(document.createTextNode(" "+S[i].t));
