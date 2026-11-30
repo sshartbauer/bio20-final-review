@@ -21,7 +21,7 @@
         var e=$(id);if(!e)return;
         var tr="translate("+(v.x||0)+"px,"+(v.y||0)+"px)"+(v.r?" rotate("+v.r+"deg)":"")+(v.sc!=null?" scale("+v.sc+")":"");
         e.style.transform=tr;e.style.opacity=v.o==null?1:v.o;e.style.transitionDelay=(v.d||0)+"s";
-        if(v.fill)e.setAttribute("fill",v.fill);if(v.stroke)e.style.stroke=v.stroke;
+        if(v.fill)e.setAttribute("fill",v.fill);if(v.stroke)e.style.stroke=v.stroke;if(v.sw)e.style.strokeWidth=v.sw;
         if(v.txt!=null&&e.textContent!==v.txt)e.textContent=v.txt;
         if(v.w!=null)e.setAttribute("width",v.w);
       }
