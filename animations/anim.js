@@ -31,7 +31,7 @@
     function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
     var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
     if(stg&&cap&&cap.parentNode!==stg){stg.appendChild(cap)}
-    cap.setAttribute("data-pos",cfg.capPos||"bottom");
+    cap.setAttribute("data-pos",cfg.capPos||"top");
     cap.title="Tap to move the caption";
     cap.addEventListener("click",function(){cap.setAttribute("data-pos",cap.getAttribute("data-pos")==="top"?"bottom":"top")});
     function setText(i){

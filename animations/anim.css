@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#10151B;--fg:#F1F5F9;--btn:#1f2937;--btn2:#334155;--line:#94a3b8;--muted:#cbd5e1}}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Carlito,Calibri,"Segoe UI",system-ui,sans-serif;line-height:1.25;font-size:var(--fs);overflow:hidden}
-main{height:100vh;height:100dvh;max-width:1100px;margin:0 auto;padding:6px 12px 8px;display:flex;flex-direction:column;gap:6px}
+main{height:100vh;height:100dvh;max-width:900px;margin:0 auto;padding:6px 12px 8px;display:flex;flex-direction:column;gap:6px}
 .top{flex:0 0 auto;display:flex;align-items:center}
 .top a{color:var(--fg);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
 h1{flex:0 0 auto;font-size:1.2em;margin:0}
@@ -38,12 +38,7 @@ details[open] ol{position:fixed;left:12px;right:12px;top:52px;bottom:12px;z-inde
 details li{margin:0 0 8px}
 .tag{display:inline-block;font-size:.8em;font-weight:700;border:2px solid var(--line);border-radius:8px;padding:0 6px;margin-right:4px}
 .extra{font-size:.9em;color:var(--muted)}
-@media (min-width:760px) and (min-aspect-ratio:6/5){
-  main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto auto auto auto 1fr;column-gap:18px;row-gap:8px}
-  .stage{grid-column:1;grid-row:1/-1}
-  .top,h1,.ctl,.dots,details{grid-column:2}
-  
-  .dots{flex-wrap:wrap}.dots button{flex:0 0 28px}
 }
 @media (max-height:720px) and (max-width:759px){.dots{display:none}h1{display:none}.ctl button,.ctl select{min-height:40px}main{gap:4px}}
 @media (max-width:759px){#cap{padding:5px 8px}#t{font-size:.95em}#c{font-size:.85em}}
+.ctl{order:1}.dots{order:2}.stage{order:3}details{order:4}
