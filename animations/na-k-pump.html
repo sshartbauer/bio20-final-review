@@ -17,7 +17,7 @@
 .ring.go circle{animation:rip .9s ease-out 1s forwards}
 .ring.go circle+circle{animation-delay:1.25s}
 @keyframes rip{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(3.4)}}
-@media (prefers-reduced-motion:reduce){.m{transition-duration:.01s!important}.ring.go circle{animation-duration:.01s}}
+:root[data-motion="reduce"] .m{transition-duration:.01s!important}:root[data-motion="reduce"] .ring.go circle{animation-duration:.01s}
 </style>
 </head>
 <body>

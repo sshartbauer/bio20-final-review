@@ -7,12 +7,16 @@
   var h=document.documentElement;
   if(SET.theme&&SET.theme!=="auto")h.setAttribute("data-theme",SET.theme);
   if(SET.size)h.setAttribute("data-size",SET.size);
-  var reduced=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||SET.motion==="reduce"||SET.theme==="lowstim";
+  var sysRed=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||SET.motion==="reduce"||SET.theme==="lowstim";
+  var forceOn=false;try{forceOn=sessionStorage.getItem("bio20-anim-motion")==="on"||/[?&]motion=on/.test(location.search)}catch(e){forceOn=/[?&]motion=on/.test(location.search)}
+  var reduced=sysRed&&!forceOn;document.documentElement.setAttribute("data-motion",reduced?"reduce":"on");
   var SPEEDS=[["Slow",1.6],["Normal",1],["Fast",.6],["Continuous",1]];
   function $(id){return document.getElementById(id)}
   function el(tag,attrs,txt){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
   window.Anim={reduced:reduced,speed:1,cont:false,
   start:function(cfg){
+    if(sysRed&&!forceOn){var tp=document.querySelector(".top");if(tp){var mb=document.createElement("button");mb.type="button";mb.className="motionbtn";mb.textContent="Motion is off on this device. Tap to turn it on";mb.addEventListener("click",function(){try{sessionStorage.setItem("bio20-anim-motion","on")}catch(e){}location.href=location.pathname+"?motion=on"});tp.appendChild(mb)}}
+    
     var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
     document.title=cfg.title;
     $("ttl").textContent=cfg.title;

@@ -12,7 +12,7 @@
 #mk{transition:transform calc(1.2s*var(--spd)) ease-in-out}
 #mk circle{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-@media (prefers-reduced-motion:reduce){#mk circle{animation:none}.m,.fade{transition-duration:.01s!important}}
+:root[data-motion="reduce"] #mk circle{animation:none}:root[data-motion="reduce"] .m,:root[data-motion="reduce"] .fade{transition-duration:.01s!important}
 :root[data-motion="reduce"] #mk circle{animation:none}
 .ion text{font-weight:700;font-size:10px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .lab{font-size:12px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}

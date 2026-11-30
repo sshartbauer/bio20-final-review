@@ -44,3 +44,4 @@ details li{margin:0 0 8px}
 .ctl{order:1}.dots{order:2}.stage{order:3}details{order:4}
 .startbtn{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:4;font:700 1.15em Carlito,Calibri,sans-serif;color:#000;background:#ffd166;border:3px solid #1f2937;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .startbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{gap:10px;flex-wrap:wrap;justify-content:space-between}.motionbtn{font:700 .85em Carlito,Calibri,sans-serif;color:var(--fg);background:var(--btn);border:2px solid var(--line);border-radius:10px;min-height:32px;padding:0 10px;cursor:pointer}
