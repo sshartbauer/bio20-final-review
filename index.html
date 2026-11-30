@@ -579,6 +579,7 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .animpill:before{content:"\25B6\00a0";font-size:.85em}
 .animpill:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:600px){.animbox{float:none;max-width:none;margin:11px 0 12px}}
+.animbox .animtitle{font-size:1.3em;font-weight:800;letter-spacing:.01em;text-align:center;line-height:1.15}.animbox .animtitle span{display:block;font-size:.6em;font-weight:600;margin-top:2px}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1537,7 +1538,7 @@ function noteHTML(t){
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
     else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)anims.push(n.anim)}
   });close();
-  if(anims.length){const seen=new Set();out=`<aside class="animbox"><b>Animations (open in new tab)</b>`+anims.filter(a=>!seen.has(a[0]+a[1])&&seen.add(a[0]+a[1])).map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${a[1]} (opens in a new tab)">${a[1].replace(/ \(extra\)$/,"")}</a>`).join("")+`</aside>`+out}
+  if(anims.length){const seen=new Set();out=`<aside class="animbox"><b class="animtitle">Animations<span>(open in new tab)</span></b>`+anims.filter(a=>!seen.has(a[0]+a[1])&&seen.add(a[0]+a[1])).map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${a[1]} (opens in a new tab)">${a[1].replace(/ \(extra\)$/,"")}</a>`).join("")+`</aside>`+out}
   return out;
 }
 let openT=new Set(P.fold||[]);
