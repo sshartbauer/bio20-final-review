@@ -13,6 +13,7 @@ svg text{font-family:Carlito,Calibri,sans-serif}
 .lab{font-size:15px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
 .sm{font-size:13px;fill:#111;font-weight:700}
 
+#ttbox.tfl{animation:ttfl 1.2s ease-out 1}@keyframes ttfl{0%,50%{opacity:1}100%{opacity:0}}:root[data-motion="reduce"] #ttbox.tfl{animation:none}
 </style>
 </head>
 <body>
@@ -20,7 +21,7 @@ svg text{font-family:Carlito,Calibri,sans-serif}
   <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
   <h1 id="ttl">Transcription and translation</h1>
   <div class="stage">
-  <svg id="svg" viewBox="0 0 900 560" role="img" aria-label="Animation of transcription and translation. RNA polymerase builds mRNA from the template strand of DNA. The mRNA moves to the cytoplasm, where a ribosome reads codons, tRNAs pair by anticodon, and amino acids join into a polypeptide until a stop codon."></svg>
+  <svg id="svg" viewBox="0 -60 900 620" role="img" aria-label="Animation of transcription and translation. RNA polymerase builds mRNA from the template strand of DNA. The mRNA moves to the cytoplasm, where a ribosome reads codons, tRNAs pair by anticodon, and amino acids join into a polypeptide until a stop codon."></svg>
   </div>
   <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
   <div class="ctl" id="ctl"></div>
@@ -37,7 +38,10 @@ var TPL="GGGACATTTCCCATC".split(""),COD="CCCTGTAAAGGGTAG".split(""),MR="CCCUGUAA
 var AAN=["Pro","Cys","Lys","Gly"],AAC=["#f4a261","#e9c46a","#9bc58a","#8fb4ea"];
 function X(k){return 173.2+129.6*k}
 function pos(g,x,y){g.setAttribute("transform","translate("+x+","+y+")")}
-mk("rect",{x:0,y:0,width:900,height:560,fill:"#fdf1e1"},svg);
+mk("rect",{x:0,y:-60,width:900,height:620,fill:"#fdf1e1"},svg);
+mk("rect",{id:"ttbox",x:300,y:-52,width:300,height:48,rx:14,fill:"none",stroke:"#00e054","stroke-width":5,opacity:0},svg);
+var xtl=Scene.txt(svg,450,-18,"Transcription","lab","middle","xtl");xtl.style.cssText="font-size:34px;font-weight:800";
+new MutationObserver(function(){var b=document.getElementById("ttbox");b.classList.remove("tfl");void b.getBoundingClientRect();b.classList.add("tfl")}).observe(xtl,{childList:true,characterData:true,subtree:true});
 mk("rect",{x:20,y:20,width:860,height:172,rx:44,fill:"#f1e8fa",stroke:"#6b4c9a","stroke-width":3},svg);
 Scene.txt(svg,862,48,"Nucleus","lab","end");Scene.txt(svg,880,546,"Cytoplasm","lab","end");
 /* DNA */
@@ -80,7 +84,7 @@ var S=[
 {t:"Transcription begins",c:["Transcription is synthesis of mRNA from DNA.","RNA polymerase II transcribes protein-coding genes into mRNA."],x:"Extra: RNA polymerase I makes rRNA and RNA polymerase III makes tRNA.",s:Object.assign({pol:{x:94,o:1,d:0},mrlab:{o:1}},mrl([0,1],.3))},
 {t:"mRNA is built from the template",c:["RNA polymerase reads the template strand and builds the mRNA.","The mRNA is complementary to the template strand, so it matches the coding strand with U in place of T.","It reads 5′ to 3′ as the reverse complement of the template."],s:Object.assign({pol:{x:70+24*14+24,d:0}},mrl([2,3,4,5,6,7,8,9,10,11,12,13,14],0))},
 {t:"mRNA leaves the nucleus",c:["DNA is transcribed into RNA.","The mRNA then moves to the cytoplasm, where it interacts with the cell’s protein-synthesizing machinery."],s:{pol:{o:0,d:0},mrlab:{x:20,y:486,o:1,d:.4},mr:{x:130,y:480,sc:1.8,d:.2}}},
-{t:"The ribosome binds the mRNA",c:["Ribosomes carry out protein synthesis.","Ribosomal RNAs (rRNAs) and proteins make up the large and small subunits.","The small subunit facilitates codon-anticodon coupling during protein synthesis.","mRNA has a codon triplet."],x:"Extra: these are free ribosomes in the cytosol. A protein that is secreted or goes to a membrane is made on the ER instead.",s:Object.assign({cod0:{o:1},cod1:{o:1},cod2:{o:1},cod3:{o:1},cod4:{o:1},leg:{o:1,d:.5}},ribs(238,{rl:{d:.8}}))},
+{t:"The ribosome binds the mRNA",c:["Ribosomes carry out protein synthesis.","Ribosomal RNAs (rRNAs) and proteins make up the large and small subunits.","The small subunit facilitates codon-anticodon coupling during protein synthesis.","mRNA has a codon triplet."],x:"Extra: these are free ribosomes in the cytosol. A protein that is secreted or goes to a membrane is made on the ER instead.",s:Object.assign({xtl:{txt:"Translation"},cod0:{o:1},cod1:{o:1},cod2:{o:1},cod3:{o:1},cod4:{o:1},leg:{o:1,d:.5}},ribs(238,{rl:{d:.8}}))},
 {t:"tRNA pairs with codon 1",c:["Translation requires transfer RNA (tRNA). tRNAs are RNA molecules that carry amino acids.","Each tRNA carries a specific amino acid on its 3′ end.","tRNA has an anticodon triplet that base-pairs with a complementary codon on mRNA."],x:"Extra: here the codon CCC pairs with the anticodon GGG, and the tRNA carries proline (Pro).",s:{t0:{x:X(0),y:440,o:1,d:0},aa0:{x:X(0)-40,y:356,o:1,d:0}}},
 {t:"tRNA pairs with codon 2",c:["The next tRNA brings its amino acid.","tRNA molecules translate mRNA messages into amino acids using codon-anticodon pairing."],x:"Extra: UGU pairs with ACA, and this tRNA carries cysteine (Cys).",s:{t1:{x:X(1),y:440,o:1,d:0},aa1:{x:X(1)-40,y:356,o:1,d:0}}},
 {t:"A peptide bond forms",c:["rRNAs catalyze the peptide bond between two amino acids.","tRNA transfers amino acids to the growing polypeptide in the ribosome."],x:"Extra: the first tRNA leaves, and the polypeptide grows by one amino acid.",s:{aa0:{x:150,y:264,d:0},aa1:{x:212,y:264,d:0},b0:{o:1,d:.9},ptlab:{o:1,d:.4},t0:{x:X(0)-90,y:330,o:0,d:.3}}},
