@@ -23,13 +23,13 @@ h1{flex:0 0 auto;font-size:1.2em;margin:0}
 #t{font-size:1em;font-weight:700;margin:0 0 2px}
 #c{font-size:.92em;margin:0}
 .ctl{flex:0 0 auto;display:flex;gap:8px}
-.ctl button,.ctl select{min-width:0;padding:0 6px;flex:1;min-height:44px;font:700 1.05em Carlito,Calibri,sans-serif;color:var(--fg);background:var(--btn);border:2px solid var(--line);border-radius:12px}
+.ctl{gap:4px}.ctl button,.ctl select{min-width:0;padding:0;flex:0 0 auto;width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:700 1.05em Carlito,Calibri,sans-serif;color:var(--fg);background:var(--btn);border:2px solid var(--line);border-radius:12px}
 .ctl button:active{background:var(--btn2)}
 .ctl button:disabled{opacity:.4}
-.ctl select{flex:0 0 auto;padding:0 8px}
+.ctl select{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;overflow:hidden;text-overflow:clip;white-space:nowrap;padding:0 2px;font-size:1.2em}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .dots{flex:0 0 auto;display:flex;justify-content:center;gap:4px}
-.dots button{flex:1 1 0;min-width:0;max-width:30px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--bg);padding:0;font:700 .7em Carlito,sans-serif;color:var(--fg);overflow:hidden}
+.dots button{flex:1 1 0;min-width:0;max-width:30px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--bg);padding:0;font:700 .7em Carlito,sans-serif;color:var(--fg);overflow:hidden}
 .dots button.on{background:var(--acc);color:#000;border-color:var(--line)}
 details{flex:0 0 auto}
 summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;padding:0 12px}
@@ -39,12 +39,14 @@ details li{margin:0 0 8px}
 .tag{display:inline-block;font-size:.8em;font-weight:700;border:2px solid var(--line);border-radius:8px;padding:0 6px;margin-right:4px}
 .extra{font-size:.9em;color:var(--muted)}
 }
-@media (max-height:720px) and (max-width:759px){.dots{display:none}h1{display:none}.ctl button,.ctl select{min-height:40px}main{gap:4px}}
+@media (max-height:720px) and (max-width:759px){h1{display:none}.ctl button,.ctl select{min-height:40px;width:40px}main{gap:4px}}
 @media (max-width:759px){#cap{padding:5px 8px}#t{font-size:.95em}#c{font-size:.85em}}
-.ctl{order:1}.dots{order:2}.stage{order:3}details{order:4}
+.bar{order:1;flex:0 0 auto;display:flex;align-items:center;gap:8px}.bar .ctl{flex:0 0 auto}.bar .dots{flex:1 1 0;min-width:0;justify-content:center}.stage{order:3}details{order:4}
 .startbtn{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:4;font:700 1.15em Carlito,Calibri,sans-serif;color:#000;background:#ffd166;border:3px solid #1f2937;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .startbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .top{gap:10px;flex-wrap:wrap;justify-content:space-between}.motionbtn{font:700 .9em Carlito,Calibri,sans-serif;color:#000;background:#ffe600;border:3px solid #000;border-radius:10px;min-height:36px;padding:0 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}.motionbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes capflash{0%{background:#2cf06a;box-shadow:0 0 0 4px #2cf06a}60%{background:#9ff7b8;box-shadow:0 0 0 2px #9ff7b8}100%{background:rgba(255,255,255,.94);box-shadow:0 0 0 0 transparent}}
 #cap.flash{animation:capflash 1s ease-out 1}
 :root[data-motion="reduce"] #cap.flash{animation:none}
+@media (max-width:480px){.bar{gap:4px}.ctl{gap:2px}.ctl button,.ctl select{width:34px;min-height:34px;border-width:2px;border-radius:9px}.ctl select{font-size:1em;text-indent:0;padding:0}.ctl button svg{width:18px;height:18px}.dots{gap:2px}.dots button{border-width:1.5px;font-size:.58em;height:20px;max-width:24px}}
+.modebtn{margin-left:auto;font:700 .9em Carlito,Calibri,sans-serif;color:var(--fg);background:var(--btn);border:2px solid var(--line);border-radius:10px;min-height:32px;padding:0 12px}

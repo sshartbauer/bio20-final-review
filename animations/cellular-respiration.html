@@ -530,7 +530,7 @@ Anim.start({title:'Cellular respiration',back:'../',steps:STEPS,
     if(Anim.reduced){var e=ST[i+2]!=null?ST[i+2]-0.05:total;seek(Math.max(ST[i+1],e))}
     else if(far||inst)seek(ST[i+1]);
     cur=i;cam(i+1,inst||far&&false)}});
-var mb=document.createElement('button');mb.type='button';mb.id='modeBtn';mb.textContent='Simple';mb.addEventListener('click',function(){setMode(mode==='simple'?'detail':'simple')});document.getElementById('ctl').appendChild(mb);
+var mb=document.createElement('button');mb.type='button';mb.id='modeBtn';mb.textContent='Simple';mb.addEventListener('click',function(){setMode(mode==='simple'?'detail':'simple')});mb.className='modebtn';document.querySelector('.top').appendChild(mb);
 setVB(REG[1]);
 requestAnimationFrame(function(t){last=t;frame(t)});
 })();
