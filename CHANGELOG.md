@@ -6,7 +6,8 @@
 - Nothing plays until you press Play, and nothing repeats unless you turn Loop on. If your device or the site is set to reduce motion, the animations show each step as a still picture, and a yellow Motion is off button lets you turn motion on for that page. The animations also work offline after the first visit.
 - The About section now explains how this site was made and who it is dedicated to.
 - The action potential animation now colors the graph (red rising, blue falling, purple hyperpolarization), labels each phase as the dot reaches it, and uses red for Na+ and blue for K+ (the Na+/K+ pump animation matches).
-- Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from. K+ fades to purple during hyperpolarization.
+- Mitosis and meiosis labels: Sister chromatids points to the tops of both chromatids, one chromosome is circled and labeled, and the Spindle fibers label moves to the center of the cell during anaphase. The Back to the notes link on animation pages returns to the tab and topic you came from.
+- Animation players have a speed menu: reverse at 0.25x, then 0.25x to 2x in steps of 0.25, or Continuous. The caption box has more space above and below the bullets. K+ fades to purple during hyperpolarization.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.

@@ -63,3 +63,15 @@ details li{margin:0 0 8px}
 .ctl button[aria-pressed="true"]{background:var(--acc);color:#000}
 @media (max-width:480px){.ctl button,.ctl select{width:32px;min-height:32px}.ctl button svg{width:17px;height:17px}}
 @media (min-width:900px){.top{justify-content:flex-start;gap:24px;flex-wrap:nowrap}.top h1{margin:0}}
+
+.spdmenu{position:fixed;z-index:60;background:#fff;color:#000;border:2px solid var(--line);border-radius:12px;padding:4px;display:grid;grid-template-columns:1fr;gap:2px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:calc(100vh - 20px);overflow:auto}
+.spdmenu[hidden]{display:none}
+.spdmenu button{font:700 1em Carlito,Calibri,sans-serif;text-align:left;padding:7px 12px;min-height:36px;color:#000;background:transparent;border:2px solid transparent;border-radius:8px;white-space:nowrap;cursor:pointer}
+.spdmenu button:hover{background:var(--btn)}
+.spdmenu button[aria-checked="true"]{background:var(--acc);color:#000;border-color:var(--line)}
+.ctl #spd{width:auto;min-width:52px;padding:0 6px;font-size:.95em}
+@media (max-width:480px){.ctl #spd{min-width:42px;padding:0 3px;font-size:.8em}}
+#t,.capt{margin:0 0 10px!important}
+#cap{padding-bottom:10px!important}
+.capl li:last-child{margin-bottom:0}.capl{margin-top:0!important}
+@media (max-width:759px){#t,.capt{margin:0 0 8px!important}#cap{padding-bottom:8px!important}}

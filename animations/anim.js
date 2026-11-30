@@ -13,7 +13,7 @@
   var SPEEDS=[["\uD83D\uDC22 Slow",1.6],["\uD83D\uDEB6 Normal",1],["\uD83D\uDC07 Fast",.6],["\u221E Continuous",1]];
   function $(id){return document.getElementById(id)}
   function el(tag,attrs,txt){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
-  window.Anim={reduced:reduced,speed:1,cont:false,loop:false,
+  window.Anim={reduced:reduced,speed:1,cont:false,loop:false,dir:1,
   start:function(cfg){
     if(sysRed&&!forceOn){var tp=document.querySelector(".top");if(tp){var mb=document.createElement("button");mb.type="button";mb.className="motionbtn";mb.textContent="Motion is off. Tap to turn it on";mb.addEventListener("click",function(){try{sessionStorage.setItem("bio20-anim-motion","on")}catch(e){}location.href=location.pathname+"?motion=on"});tp.appendChild(mb);window.__mb=mb}}
     
@@ -27,11 +27,20 @@
     function ib(id,k,label){var b=el("button",{type:"button",id:id,"aria-label":label,title:label});b.innerHTML=IC[k];return b}
     function setPlayIcon(p){bPlay.innerHTML=IC[p?"pause":"play"];var l=p?"Pause":"Play";bPlay.setAttribute("aria-label",l);bPlay.setAttribute("title",l)}
     var bPrev=ib("prev","prev","Back one step"),bPlay=ib("play","play","Play"),bNext=ib("next","next","Next step"),bLoop=ib("loop","loop","Loop: off. Tap to repeat the animation.");bLoop.setAttribute("aria-pressed","false");
-    var SI=1,sel=el("button",{type:"button",id:"spd"});
-    var SPI=['<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 15h18M6 15l2-5h6l3 5M10 10V7" stroke="currentColor" stroke-width="2" fill="none"/></svg>','<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>','<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6l7 6-7 6zM12 6l7 6-7 6z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 12c-2-4-8-4-8 0s6 4 8 0 6-4 8 0-6 4-8 0z" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>'];
-    var SN=["Slow","Normal","Fast","Continuous"];
-    function paintSpd(){sel.innerHTML=SPI[SI];var l="Speed: "+SN[SI]+". Tap to change.";sel.setAttribute("aria-label",l);sel.setAttribute("title",l)}
+    var SX=[-.25,.25,.5,.75,1,1.25,1.5,1.75,2,"c"],SI=4,sel=el("button",{type:"button",id:"spd","aria-haspopup":"menu","aria-expanded":"false"});
+    function sxl(v){return v==="c"?"\u221E":(v+"x")}
+    function sxn(v){return v==="c"?"Continuous (no pauses)":(v<0?"Reverse, "+(-v)+"x speed":v+"x speed")}
+    function paintSpd(){sel.textContent=sxl(SX[SI]);var l="Speed: "+sxn(SX[SI])+". Tap to change.";sel.setAttribute("aria-label",l);sel.setAttribute("title",l)}
     paintSpd();
+    var menu=el("div",{class:"spdmenu",role:"menu",hidden:""});
+    SX.forEach(function(v,k){var it=el("button",{type:"button",role:"menuitemradio","aria-checked":String(k===SI)},sxn(v));it.addEventListener("click",function(){chooseSpd(k)});menu.appendChild(it)});
+    document.body.appendChild(menu);
+    function closeMenu(){menu.hidden=true;sel.setAttribute("aria-expanded","false")}
+    function openMenu(){var r=sel.getBoundingClientRect();menu.hidden=false;sel.setAttribute("aria-expanded","true");var w=menu.offsetWidth,l=Math.max(6,Math.min(innerWidth-w-6,r.left));menu.style.left=l+"px";menu.style.top=(r.bottom+4)+"px";[].forEach.call(menu.children,function(c,k){c.setAttribute("aria-checked",String(k===SI))});var cur=menu.children[SI];if(cur)cur.focus()}
+    function chooseSpd(k){SI=k;var v=SX[k];Anim.cont=v==="c";Anim.dir=(v!=="c"&&v<0)?-1:1;Anim.speed=v==="c"?1:1/Math.abs(v);paintSpd();closeMenu();sel.focus();reserve();setText(cur);cap.style.opacity=1;h.style.setProperty("--spd",String(Anim.speed));if(cfg.onSpeed)cfg.onSpeed(Anim.speed);if(playing)schedule()}
+    sel.addEventListener("click",function(e){e.stopPropagation();if(menu.hidden)openMenu();else closeMenu()});
+    document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==sel)closeMenu()});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){closeMenu();sel.focus()}});
     [bPrev,bPlay,bLoop,bNext,sel].forEach(function(b){ctl.appendChild(b)});
     var dots=$("dots"),dotEls=[];var bar=el("div",{class:"bar"});ctl.parentNode.insertBefore(bar,ctl);bar.appendChild(ctl);bar.appendChild(dots);
     S.forEach(function(s,i){var b=el("button",{type:"button","aria-label":"Go to step "+(i+1)+": "+s.t},String(i+1));b.addEventListener("click",function(){pause();go(i)});dots.appendChild(b);dotEls.push(b)});
@@ -61,17 +70,16 @@
       cfg.apply(i,!!instant)
     }
     function delay(i){if(Anim.cont)return S[i].cms||Math.min(S[i].ms||5200,2600);return (S[i].ms||5200)*Anim.speed}
-    function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&!Anim.cont&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else if(Anim.loop)wrap();else pause()},delay(cur))}
+    function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&!Anim.cont&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(Anim.dir<0){if(cur>0)go(cur-1);else if(Anim.loop)go(S.length-1);else pause()}else if(cur<S.length-1)go(cur+1);else if(Anim.loop)wrap();else pause()},delay(cur))}
     function go(i){hideStart();clearTimeout(timer);timer=null;wrapping=false;cur=i;show(i,false);mark();schedule()}
     function wrap(){wrapping=true;var st=document.querySelector(".stage");st.style.transition="opacity .4s";st.style.opacity=0;
       setTimeout(function(){if(!wrapping)return;cur=0;show(0,true);mark();st.style.opacity=1;wrapping=false;schedule()},reduced?20:450)}
     function pause(){playing=false;clearTimeout(timer);timer=null;setPlayIcon(false);if(cfg.onPlay)cfg.onPlay(false)}
     function play(){hideStart();playing=true;setPlayIcon(true);schedule();if(cfg.onPlay)cfg.onPlay(true)}
-    bPlay.addEventListener("click",function(){if(playing){pause();return}if(cur===S.length-1&&!Anim.loop)go(0);play()});
+    bPlay.addEventListener("click",function(){if(playing){pause();return}if(Anim.dir<0){if(cur===0)go(S.length-1)}else if(cur===S.length-1&&!Anim.loop)go(0);play()});
     bLoop.addEventListener("click",function(){Anim.loop=!Anim.loop;bLoop.setAttribute("aria-pressed",String(Anim.loop));var l="Loop: "+(Anim.loop?"on. Tap to stop repeating.":"off. Tap to repeat the animation.");bLoop.setAttribute("aria-label",l);bLoop.setAttribute("title",l)});
     bNext.addEventListener("click",function(){pause();if(cur<S.length-1)go(cur+1);else go(0)});
     bPrev.addEventListener("click",function(){pause();if(cur>0)go(cur-1)});
-    sel.addEventListener("click",function(){SI=(SI+1)%4;paintSpd();Anim.cont=SI===3;Anim.speed=SPEEDS[SI][1];reserve();setText(cur);cap.style.opacity=1;h.style.setProperty("--spd",String(Anim.speed));if(cfg.onSpeed)cfg.onSpeed(Anim.speed);if(playing)schedule()});
     document.addEventListener("keydown",function(e){
       if(e.target&&/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
       if(e.key==="ArrowRight"){e.preventDefault();bNext.click()}else if(e.key==="ArrowLeft"){e.preventDefault();bPrev.click()}
