@@ -20,12 +20,13 @@
       function put(id,v){
         var e=$(id);if(!e)return;
         var tr="translate("+(v.x||0)+"px,"+(v.y||0)+"px)"+(v.r?" rotate("+v.r+"deg)":"")+(v.sc!=null?" scale("+v.sc+")":"");
-        e.style.transform=tr;e.style.opacity=v.o==null?1:v.o;e.style.transitionDelay=(v.d||0)+"s";
+        if(v.f!=null){e.style.transition="none";e.style.opacity=v.f;void e.getBoundingClientRect();e.style.transition=""}
+        e.style.transform=tr;e.style.opacity=v.o==null?1:v.o;e.style.transitionDelay=(v.d||0)+"s"+(v.od!=null?","+v.od+"s":"");
         if(v.fill)e.setAttribute("fill",v.fill);if(v.stroke)e.style.stroke=v.stroke;if(v.sw)e.style.strokeWidth=v.sw;
         if(v.txt!=null&&e.textContent!==v.txt)e.textContent=v.txt;
         if(v.w!=null)e.setAttribute("width",v.w);
       }
-      Anim.start({title:cfg.title,back:cfg.back||"../",steps:steps,
+      Anim.start({title:cfg.title,back:cfg.back||"../",key:cfg.key,steps:steps,
         apply:function(i,inst){svg.classList.toggle("nt",!!inst||R);var st=states[i];for(var id in st)put(id,st[id]);if(cfg.after)cfg.after(i,inst)}});
     }
   };

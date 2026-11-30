@@ -115,7 +115,7 @@ function apply(s){
   ring.classList.remove('go');if(s.splash&&!svg.classList.contains('nt')){void ring.getBoundingClientRect();ring.classList.add('go')}
 }
 var steps=S.map(function(s,i){return {t:s.t,c:s.c,x:s.x,ms:i===0?4500:6000}});
-Anim.start({title:"Na⁺/K⁺ pump",back:"../",steps:steps,apply:function(i,inst){svg.classList.toggle('nt',!!inst||Anim.reduced);apply(S[i])}});
+Anim.start({title:"Na⁺/K⁺ pump",back:"../",key:[{sw:'<svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 4 C22 12 26 17 26 22 A9 9 0 0 1 8 22 C8 17 12 12 17 4Z" fill="#7cc4f2" stroke="#1f6aa5" stroke-width="2"/></svg>',name:"Water droplets and splash",what:"show that water is what breaks the bond when ATP is hydrolyzed."}],steps:steps,apply:function(i,inst){svg.classList.toggle('nt',!!inst||Anim.reduced);apply(S[i])}});
 })();
 </script>
 </body>
