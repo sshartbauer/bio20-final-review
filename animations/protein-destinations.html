@@ -55,7 +55,7 @@ mk("path",{d:"M250,372 Q275,348 300,372 Q325,396 350,372 Q375,348 405,372 M300,3
 Scene.txt(svg,330,440,"Smooth ER","lab","middle");Scene.txt(svg,330,458,"(no ribosomes on the surface)","sm","middle");
 /* Golgi: stack of cisternae with cis and trans faces */
 for(var i=0;i<4;i++)mk("path",{d:"M"+(520+i*17)+",150 Q"+(548+i*17)+",235 "+(520+i*17)+",320",fill:"none",stroke:"#d98e04","stroke-width":10,"stroke-linecap":"round"},svg);
-Scene.txt(svg,570,108,"Golgi apparatus","lab","middle");Scene.txt(svg,505,340,"cis (receives)","sm","middle");Scene.txt(svg,590,340,"trans (ships out)","sm","middle");
+Scene.txt(svg,570,108,"Golgi apparatus","lab","middle");
 Scene.txt(svg,738,68,"Plasma membrane","sm","middle");
 function ves(id,fill){var g=mk("g",{id:id,class:"m"},svg);mk("circle",{cx:0,cy:0,r:15,fill:fill,stroke:"#334155","stroke-width":2.5},g);mk("circle",{cx:0,cy:0,r:5,fill:"#c2185b"},g);return g}
 function tok(id,t,w,fill){var g=mk("g",{id:id,class:"m"},svg);mk("rect",{x:-w/2,y:-15,width:w,height:30,rx:9,fill:fill,stroke:"#334155","stroke-width":2},g);var e=Scene.txt(g,0,0,t,"sm","middle");e.setAttribute("dominant-baseline","central");return g}
