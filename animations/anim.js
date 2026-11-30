@@ -49,7 +49,7 @@
     cap.title="Tap to move the caption";
     cap.addEventListener("click",function(){cap.setAttribute("data-pos",cap.getAttribute("data-pos")==="top"?"bottom":"top")});
     function setText(i){
-      $("t").textContent=(i+1)+" of "+S.length+": "+S[i].t;
+      var tt=$("t");tt.textContent="";var pl=el("span",{class:"stepoval"},(i+1)+" of "+S.length);tt.appendChild(pl);tt.appendChild(document.createTextNode(" "+S[i].t));
       var c=$("c");c.textContent=Anim.cont?"":S[i].c;
       if(!Anim.cont&&S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
       cap.classList.remove("flash");void cap.offsetWidth;cap.classList.add("flash")
