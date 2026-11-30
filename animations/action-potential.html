@@ -18,6 +18,8 @@
 .lab{font-size:12px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
 .sm{font-size:11px;fill:#111}
 .chg{font-size:14px;font-weight:700;fill:#111;text-anchor:middle}
+svg{--kf:#3b6fd4;--ks:#1e3a8a}
+.plab{font-size:11px;font-weight:700;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;transition:opacity calc(.5s*var(--spd)) ease;opacity:0}
 .glow{filter:drop-shadow(0 0 4px #f4a261)}
 </style>
 </head>
@@ -39,7 +41,7 @@
     <g id="ov" fill="#fde9c9" stroke="#5c3d11" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
       <path d="M24,46 L8,28 M8,28 L2,18 M8,28 L16,18 M22,76 L8,92 M8,92 L2,102 M8,92 L16,100 M40,34 L36,14" fill="none" stroke-width="3"/>
       <circle cx="48" cy="62" r="30"/>
-      <circle cx="44" cy="62" r="10" fill="#d9b8f2" stroke="#4c2a85"/>
+      <circle cx="48" cy="62" r="10" fill="#d9b8f2" stroke="#4c2a85"/>
       <polygon points="74,50 100,59 100,65 74,74"/>
       <rect x="100" y="58" width="200" height="8" rx="4"/>
       <ellipse cx="318" cy="62" rx="20" ry="17"/>
@@ -93,13 +95,15 @@
       <line x1="52" y1="127.2" x2="392" y2="127.2" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
       <line x1="52" y1="115.8" x2="392" y2="115.8" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 3"/>
       <text class="sm" x="392" y="111" text-anchor="end" style="fill:#7c2d12;font-weight:700">threshold (extra)</text>
-      <text class="sm" x="392" y="143" text-anchor="end" style="font-weight:700">resting, -70 mV</text>
+      <text class="sm" id="lpsp" x="392" y="143" text-anchor="end" style="font-weight:700;opacity:0">resting, -70 mV</text>
       <text class="sm" x="392" y="170" text-anchor="end">time</text>
       <g clip-path="url(#gclip)">
-        <path id="apP" d="M60,127.2 L100,127.2 C112,127.2 122,123 130,115.8 C140,104 146,51.2 160,51.2 C174,51.2 186,100 198,125 C206,141 224,140 240,138.6 C258,137 276,128 292,127.2 L380,127.2" fill="none" stroke="#c8453a" stroke-width="3.5" stroke-linejoin="round"/>
-        <path id="pspP" d="M60,127.2 L150,127.2 C168,127.2 184,118.1 200,118.1 C226,118.1 250,127.2 300,127.2 L380,127.2" fill="none" stroke="#2f6fd0" stroke-width="3.5" stroke-linejoin="round" style="display:none"/>
+        <path id="apP" d="M60,127.2 L100,127.2 C112,127.2 122,123 130,115.8 C140,104 146,51.2 160,51.2 C174,51.2 186,100 198,125 C206,141 224,140 240,138.6 C258,137 276,128 292,127.2 L380,127.2" fill="none" stroke="none"/>
+        <g id="apG" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path id="sg0" stroke="#3a3a3a"/><path id="sg1" stroke="#c8453a"/><path id="sg2" stroke="#3b6fd4"/><path id="sg3" stroke="#8a4fc8"/><path id="sg4" stroke="#3a3a3a"/></g>
+        <path id="pspP" d="M60,127.2 L150,127.2 C168,127.2 184,118.1 200,118.1 C226,118.1 250,127.2 300,127.2 L380,127.2" fill="none" stroke="#c8453a" stroke-width="3.5" stroke-linejoin="round" style="display:none"/>
       </g>
       <circle id="gdot" r="6" fill="#ffd166" stroke="#000" stroke-width="2" cx="60" cy="127.2"/>
+      <g id="plabs"><text class="plab" id="pl1" x="58" y="141" style="fill:#111">1 Resting, -70 mV</text><text class="plab" id="pl2" x="58" y="58" style="fill:#b32d22">2 Depolarization</text><text class="plab" id="pl3" x="190" y="76" style="fill:#1f4fb0">3 Repolarization</text><text class="plab" id="pl4" x="246" y="164" text-anchor="middle" style="fill:#6b2fa8">4 Hyperpolarization</text><text class="plab" id="pl5" x="340" y="141" text-anchor="middle" style="fill:#111">5 Resting</text></g>
       <text id="gbadge" x="392" y="52" text-anchor="end" style="font-size:14px;font-weight:700;fill:#000"></text>
     </g>
   </svg>
@@ -115,7 +119,7 @@
 var NS="http://www.w3.org/2000/svg",$=function(i){return document.getElementById(i)};
 var svg=$("svg"),R=Anim.reduced;
 function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
-function ion(par,id,label,fill,stroke,r,fs){var g=mk("g",{id:id,class:"m ion"},par);mk("circle",{r:r||11,fill:fill,stroke:stroke,"stroke-width":2},g);var t=mk("text",{fill:"#fff"},g);t.textContent=label;if(fs)t.style.fontSize=fs;return g}
+function ion(par,id,label,fill,stroke,r,fs){var g=mk("g",{id:id,class:"m ion"},par);var cc=mk("circle",{r:r||11,"stroke-width":2},g);if(fill.indexOf("var(")===0){cc.style.fill=fill;cc.style.stroke=stroke}else{cc.setAttribute("fill",fill);cc.setAttribute("stroke",stroke)}var t=mk("text",{fill:"#fff"},g);t.textContent=label;if(fs)t.style.fontSize=fs;return g}
 function T(id,x,y,d,op){var e=$(id);e.style.transform="translate("+x+"px,"+y+"px)";if(d!=null)e.style.transitionDelay=d+"s";if(op!=null)e.style.opacity=op}
 function shape(par,d,fill,stroke,w,id){return mk("path",{d:d,fill:fill,stroke:stroke,"stroke-width":w||2,"stroke-linejoin":"round",id:id||""},par)}
 
@@ -126,7 +130,7 @@ function chan(cx,fill,stroke,id){
   mk("rect",{x:cx+5,y:98,width:12,height:54,rx:3,fill:fill,stroke:stroke,"stroke-width":2,id:id+"R"},A);
   var g=mk("g",{id:id+"G",class:"m"},A);mk("rect",{x:cx-6,y:98,width:12,height:6,fill:"#111",stroke:"#fff","stroke-width":1},g);
   return g}
-chan(110,"#7aa2e3","#1e3a8a","na");chan(210,"#e8928a","#7f1d1d","kc");
+chan(110,"#e8928a","#7f1d1d","na");chan(210,"#7aa2e3","#1e3a8a","kc");
 var pump=mk("polygon",{points:"280,104 350,104 350,152 332,152 322,130 308,130 298,152 280,152",fill:"#2a9d8f",stroke:"#1b5f57","stroke-width":2,"stroke-linejoin":"round",id:"pmp",class:"fade"},A);
 mk("text",{class:"lab",x:110,y:86,"text-anchor":"middle"},A).textContent="Na⁺ channel";
 mk("text",{class:"lab",x:210,y:86,"text-anchor":"middle"},A).textContent="K⁺ channel";
@@ -136,12 +140,12 @@ function signs(id,ch,y){var g=mk("g",{id:id,class:"fade"},A);CX.forEach(function
 signs("oP","+",99);signs("oM","−",99);signs("iP","+",163);signs("iM","−",163);
 var NO=[[88,44],[130,38],[108,60],[150,56]],NI=[[94,192],[128,186],[108,214],[148,202]];
 var KI=[[190,190],[228,186],[208,214],[248,202]],KO=[[190,40],[230,36],[208,60],[250,52]];
-var i;for(i=0;i<4;i++)ion(A,"na"+i,"Na⁺","#3b6fd4","#1e3a8a");
-for(i=0;i<4;i++)ion(A,"k"+i,"K⁺","#c8453a","#7f1d1d");
+var i;for(i=0;i<4;i++)ion(A,"na"+i,"Na⁺","#c8453a","#7f1d1d");
+for(i=0;i<4;i++)ion(A,"k"+i,"K⁺","var(--kf)","var(--ks)");
 var PN=[[296,196],[320,212],[344,196]],PNO=[[292,34],[318,48],[344,34]];
 var PK=[[300,52],[338,52]],PKI=[[300,200],[338,200]];
-for(i=0;i<3;i++)ion(A,"pn"+i,"Na⁺","#3b6fd4","#1e3a8a");
-for(i=0;i<2;i++)ion(A,"pk"+i,"K⁺","#c8453a","#7f1d1d");
+for(i=0;i<3;i++)ion(A,"pn"+i,"Na⁺","#c8453a","#7f1d1d");
+for(i=0;i<2;i++)ion(A,"pk"+i,"K⁺","var(--kf)","var(--ks)");
 
 /* ---------- synapse zoom ---------- */
 var Z=$("zSdyn");
@@ -150,7 +154,7 @@ function sChan(cx,id,fill,stroke,top,h){
   mk("rect",{x:cx+4,y:top,width:12,height:h,rx:3,fill:fill,stroke:stroke,"stroke-width":2},Z);
   var g=mk("g",{id:id,class:"m"},Z);mk("rect",{x:cx-5,y:top+(id.charAt(0)==="c"?h-6:0),width:10,height:6,fill:"#111",stroke:"#fff","stroke-width":1},g)}
 sChan(130,"cg0","#b79be0","#4c2a85",86,18);sChan(270,"cg1","#b79be0","#4c2a85",86,18);
-[100,170,240].forEach(function(x,k){sChan(x,"rg"+k,"#7aa2e3","#1e3a8a",161,18)});
+[100,170,240].forEach(function(x,k){sChan(x,"rg"+k,"#e8928a","#7f1d1d",161,18)});
 mk("text",{class:"lab",x:296,y:112},Z).textContent="Ca²⁺ channel";
 mk("text",{class:"lab",x:268,y:158},Z).textContent="Receptor";
 var VC=[[95,40],[170,55],[232,35],[300,50]];
@@ -162,16 +166,28 @@ for(i=0;i<12;i++){var d=mk("g",{id:"nt"+i,class:"m"},Z);mk("circle",{r:4,fill:"#
 var CA=[[118,122],[142,128],[258,122],[282,128]],CAin=[[118,66],[142,70],[258,66],[282,70]];
 for(i=0;i<4;i++)ion(Z,"ca"+i,"Ca²⁺","#8e6bbf","#4c2a85",11,"8px");
 var SN=[[100,132],[170,132],[240,132]],SNin=[[100,206],[170,206],[240,206]];
-for(i=0;i<3;i++)ion(Z,"sn"+i,"Na⁺","#3b6fd4","#1e3a8a");
+for(i=0;i<3;i++)ion(Z,"sn"+i,"Na⁺","#c8453a","#7f1d1d");
 
 /* ---------- graph helpers ---------- */
 function samples(p){var L=p.getTotalLength(),a=[];for(var s=0;s<=L;s+=1){var q=p.getPointAtLength(s);a.push([q.x,q.y])}return a}
 var AS=samples($("apP")),PS=samples($("pspP"));
+var iS=0,iM=0,iC=0,iE=0,k;
+for(k=0;k<AS.length;k++){if(AS[k][0]>=100){iS=k;break}}
+for(k=iS;k<AS.length;k++){if(AS[k][1]<AS[iM||iS][1]||!iM)iM=k;if(AS[k][0]>170)break}
+for(k=iM;k<AS.length;k++){if(AS[k][1]>=127.2){iC=k;break}}
+for(k=iC+20;k<AS.length;k++){if(AS[k][1]<=127.3){iE=k;break}}
+function pd(a,b){var d="";for(var j=a;j<=b;j++)d+=(j===a?"M":"L")+AS[j][0].toFixed(1)+","+AS[j][1].toFixed(1);return d}
+$("sg0").setAttribute("d",pd(0,iS));$("sg1").setAttribute("d",pd(iS,iM));$("sg2").setAttribute("d",pd(iM,iC));$("sg3").setAttribute("d",pd(iC,iE));$("sg4").setAttribute("d",pd(iE,AS.length-1));
+var KX0=AS[iC][0],KX1=AS[iE][0];
+function mix(a,b,t){return Math.round(a+(b-a)*t)}
+function kfade(x){var t=gS===AS?Math.max(0,Math.min(1,(x-KX0)/(KX1-KX0))):0;
+  svg.style.setProperty("--kf","rgb("+mix(59,138,t)+","+mix(111,79,t)+","+mix(212,200,t)+")");
+  svg.style.setProperty("--ks","rgb("+mix(30,76,t)+","+mix(58,42,t)+","+mix(138,133,t)+")")}
 function ptAt(S,x){var best=S[0];for(var k=0;k<S.length;k++){if(S[k][0]<=x)best=S[k];else break}return best}
 var gx=60,gS=AS,raf=0;
-function setG(x){gx=x;$("gclipR").setAttribute("width",Math.max(0,x-40));var q=ptAt(gS,x);$("gdot").setAttribute("cx",q[0]);$("gdot").setAttribute("cy",q[1])}
+function setG(x){gx=x;kfade(x);$("gclipR").setAttribute("width",Math.max(0,x-40));var q=ptAt(gS,x);$("gdot").setAttribute("cx",q[0]);$("gdot").setAttribute("cy",q[1])}
 function driveG(x,ms,inst){cancelAnimationFrame(raf);if(inst||R||ms<=0||x<=gx){setG(x);return}var x0=gx,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/ms);setG(x0+(x-x0)*k);if(k<1)raf=requestAnimationFrame(f)})(t0)}
-function useTrace(which){gS=which==="psp"?PS:AS;$("apP").style.display=which==="psp"?"none":"";$("pspP").style.display=which==="psp"?"":"none"}
+function useTrace(which){gS=which==="psp"?PS:AS;$("apG").style.display=which==="psp"?"none":"";$("pspP").style.display=which==="psp"?"":"none"}
 
 /* ---------- steps ---------- */
 var STEPS=[
@@ -189,8 +205,8 @@ var STEPS=[
  {t:"The postsynaptic dendrite responds",c:"The postsynaptic cell responds to the bound neurotransmitter.",x:"Extra: for an excitatory neurotransmitter, the receptor channels open, Na⁺ enters the dendrite, and the potential rises toward threshold. Whether a new action potential starts depends on the strength of the signal.",ms:7500},
  {t:"Neurotransmitter is removed",c:"Neurotransmitter is removed from the synaptic cleft. Drugs can interfere with this: for example, cocaine prevents recycling of dopamine by the presynaptic neuron.",ms:7000}
 ];
-var PH=["1  Resting","1  Resting","2  Depolarization","3  Repolarization","4  Hyperpolarization","5  Resting","Action potential travels","Reaches the terminal","","","","Extra: dendrite response","Extra: back to rest"];
-var GX=[96,128,160,204,246,300,380,380,150,150,150,206,330];
+var PH=["","","","","","","Action potential travels","Reaches the terminal","","","","Extra: dendrite response","Extra: back to rest"];
+var GX=[96,128,160,204,292,330,380,380,150,150,150,206,330];
 var MK=[[100,62],[48,62],[104,62],[104,62],[104,62],[104,62],[300,62],[318,62],[318,62],[318,62],[318,62],[376,62],[376,62]];
 
 function setIons(list,pos,delays,op){list.forEach(function(id,k){T(id,pos[k][0],pos[k][1],delays?delays[k]:0,op==null?1:op)})}
@@ -213,6 +229,8 @@ function apply(s,inst){
   var psp=s>=8;useTrace(psp?"psp":"ap");
   $("gtitle").textContent=psp?"Membrane potential at the postsynaptic dendrite":(s>=6?"Membrane potential as the spike travels":"Membrane potential at the start of the axon");
   $("gbadge").textContent=PH[s];
+  [0,2,3,4,5].forEach(function(m,k){$("pl"+(k+1)).style.opacity=(s<=7&&s>=m)?1:0});
+  $("lpsp").style.opacity=psp?1:0;
   driveG(GX[s],s===6?3200*Anim.speed:1700*Anim.speed,inst||s===7||s===8||s===0||(s===9)||s===10);
   if(psp&&s<11)setG(150);
   if(s===12||s===11)driveG(GX[s],1700*Anim.speed,inst);
