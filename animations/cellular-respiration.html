@@ -121,6 +121,7 @@ bg.innerHTML=
  pore(418.7,272,'#c9d1d9')+pore(437.1,272,'#aab4bf')+
  /* glycolysis enzymes */
  enzyme(170,160)+enzyme(170,255)+enzyme(170,350)+
+ [160,255,350].map(function(y){return `<text class="lblg" x="170" y="${y+44}" text-anchor="middle" font-size="12">Glycolysis enzyme</text><text class="lblg" x="170" y="${y+57}" text-anchor="middle" font-size="11" font-weight="400">(extra)</text>`}).join('')+
  /* PDC */
  pdcShape(484,255)+`<text class="lbl" x="484" y="196" text-anchor="middle">Pyruvate</text><text class="lbl" x="484" y="209" text-anchor="middle">oxidation</text>`+
  ringShape()+
