@@ -568,6 +568,8 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .panel.gp{padding-left:28px}
 .panel.gp>h3{margin-left:-28px;padding-left:28px}
 @media (max-width:600px){.panel.gp{padding-left:20px}.panel.gp>h3{margin-left:-20px;padding-left:20px}}
+
+.animlink{margin:6px 0 10px}.animlink .btn{text-decoration:none;display:inline-flex;align-items:center}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -738,6 +740,8 @@ const TOPICS = [
  {f:"The mRNA is complementary and antiparallel to the template, so it reads 5' to 3' as the reverse complement of the template."}
 ]},
 {id:"s1-cycle", set:1, name:"Human life cycle", slides:"25", notes:[
+ {anim:["mitosis","Mitosis (extra, not on the slides)"]},
+ {anim:["meiosis","Meiosis (extra, not on the slides)"]},
  "<b>Zygote</b> (fertilized egg) = 2n (diploid). The zygote develops into an adult through <b>mitosis</b>.",
  "<b>Adult</b> = 2n (diploid).",
  "<b>Gametes</b> (sperm and egg) are the only type of human cells produced by <b>meiosis</b>. Gametes are 1n (haploid).",
@@ -806,6 +810,7 @@ const TOPICS = [
  {f:"Figure: ATP → ADP + P is the exergonic example (energy released, ΔG less than 0). ADP + P → ATP is the endergonic example (energy required, ΔG greater than 0)."}
 ]},
 {id:"s2-pump", set:2, name:"Na⁺/K⁺ ATPase pump, six steps and practice paragraph", slides:"7 to 9", notes:[
+ {anim:["na-k-pump","Na⁺/K⁺ pump"]},
  "The Na<sup>+</sup>/K<sup>+</sup> ATPase pump uses ATP to move <b>3 Na<sup>+</sup> out</b> and <b>2 K<sup>+</sup> in</b>.",
  "<b>Phosphorylation</b>: a phosphate group is added to another molecule, often a protein or sugar.",
  "<b>Dephosphorylation</b>: a phosphate group is removed.",
@@ -834,6 +839,7 @@ const TOPICS = [
  {f:"Figure: mitochondrion with outer membrane, inner membrane, intermembrane space and matrix. See the Diagrams tab to label it."}
 ]},
 {id:"s2-stages", set:2, name:"Four stages of cellular respiration", slides:"12", notes:[
+ {anim:["cellular-respiration","Cellular respiration"]},
  "Harvesting energy from glucose by cellular respiration has four stages:",
  "  1. <b>Glycolysis</b>: splits 1 glucose into 2 pyruvate and sends e<sup>-</sup> to the ETC.",
  "  2. <b>Pyruvate oxidation</b>: converts 2 pyruvate into 2 acetyl-CoA.",
@@ -842,6 +848,7 @@ const TOPICS = [
  {f:"Figure: glycolysis happens in the cytosol. Pyruvate oxidation, the citric acid cycle, and the ETC with ATP synthase happen in the mitochondrion. Electrons travel to the ETC via NADH, and via NADH and FADH₂ from the citric acid cycle."}
 ]},
 {id:"s2-etc", set:2, name:"Electron transport chain", slides:"13 to 14", notes:[
+ {anim:["cellular-respiration","Cellular respiration"]},
  "The ETC consists of proteins embedded in the <b>mitochondrial inner membrane</b>.",
  "  NADH and FADH<sub>2</sub> pass e<sup>-</sup> to the ETC, where they are transferred in a series of redox reactions, each releasing a small amount of energy.",
  "  The energy yielded is used to <b>pump H<sup>+</sup> into the intermembrane space</b>.",
@@ -852,6 +859,7 @@ const TOPICS = [
  {f:"Figure: protein complexes I to IV, with Q and cytochrome c moving electrons. NADH gives up its electrons at complex I and FADH₂ at complex II. H⁺ is pumped across the inner membrane."}
 ]},
 {id:"s2-atps", set:2, name:"ATP synthase and oxidative phosphorylation", slides:"15 to 16", notes:[
+ {anim:["cellular-respiration","Cellular respiration"]},
  "ATP synthase catalyzes phosphorylation of ADP to ATP in the presence of O<sub>2</sub>. This is termed <b>oxidative phosphorylation</b>.",
  "H<sup>+</sup> flows down its concentration gradient through ATP synthase to drive ADP phosphorylation to ATP.",
  "The high [H<sup>+</sup>] in the <b>intermembrane space</b> flows through ATP synthase into the <b>matrix</b>.",
@@ -962,6 +970,7 @@ const TOPICS = [
  "<b>Action potential</b>: a rapid change in membrane potential."
 ]},
 {id:"s2-ap", set:2, name:"Action potential and its phases", slides:"34 to 36", notes:[
+ {anim:["action-potential","Action potential"]},
  "Action potentials are measured in millivolts (mV) at a point along the axon, using an electrode.",
  "<b>Action potential (the nerve impulse)</b>: a rapid, short-lived reversal in charge difference across the membrane.",
  "  Occurs down the length of the axon.",
@@ -975,6 +984,7 @@ const TOPICS = [
  {f:"Graph on slide 34: membrane potential (mV) against time. Depolarization is the rising line, repolarization is the falling line, hyperpolarization is the dip below resting, then the potential returns to rest. The graph's vertical axis runs from -100 to +50 mV."}
 ]},
 {id:"s2-synapse", set:2, name:"The synapse and Ca²⁺ channels", slides:"37 to 38", notes:[
+ {anim:["action-potential","Action potential, including the synapse"]},
  "The terminal of one neuron (<b>presynaptic cell</b>) lies close to a dendrite of another neuron (<b>postsynaptic cell</b>).",
  "  The region between the neurons is called the <b>synaptic cleft</b>.",
  "  A synapse includes the pre- and postsynaptic membranes and the synaptic cleft.",
@@ -1516,7 +1526,7 @@ function noteHTML(t){
   const close=()=>{if(open){out+="</ul>";open=false}};
   t.notes.forEach(n=>{
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
-    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`}
+    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener">Watch the animation: ${n.anim[1]} (opens in a new tab)</a></p>`}
   });close();return out;
 }
 let openT=new Set(P.fold||[]);
@@ -2289,6 +2299,11 @@ document.addEventListener("change",e=>{if(e.target.closest("#ptDlg"))ptSync()});
 /* Newest first. Add an entry here and in CHANGELOG.md for every release. */
 const REPO="https://github.com/sshartbauer/bio20-final-review";
 const CHANGELOG=[
+ {v:"1.8",date:"2026-11-30",items:[
+  "New animations. Each concept has a Watch the animation button in the notes that opens the animation in a new tab: Na+/K+ pump (notes on the pump), Cellular respiration (stages, ETC and ATP synthase notes), Action potential from the cell body through the axon and synapse to the postsynaptic dendrite (action potential and synapse notes), and Mitosis and Meiosis (life cycle notes, marked extra because the slides do not cover the stages).",
+  "All animations share one player: Back, Play or Pause, Next, a speed menu, numbered steps, captions that follow the slide wording, and a text version of every step. Anything that is not on the slides is marked Extra. Each page fits on one screen with no scrolling. They follow your theme and text size, and they stop moving if you turn motion off.",
+  "The animations also work offline after the first visit."
+ ]},
  {v:"1.7",date:"2026-11-28",items:[
   "More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.",
   "The Color themes instructions no longer give example theme names."

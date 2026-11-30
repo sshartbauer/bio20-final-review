@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Na+/K+ pump</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+.m{transition:transform calc(1.2s*var(--spd)) ease-in-out,opacity calc(.5s*var(--spd)) ease}
+.nt .m,.nt .pump{transition:none!important}
+#dyn{transition:opacity .4s ease}
+#dyn.off{opacity:0}
+.pump{fill:#2a9d8f;stroke:#1b5f57;stroke-width:2;stroke-linejoin:round;transition:stroke .6s ease,stroke-width .6s ease,opacity .15s linear}
+.phos .pump{stroke:#f4a261;stroke-width:6}
+.ion text{font-weight:700;font-size:12px;text-anchor:middle;dominant-baseline:central}
+.ring circle{fill:none;stroke:#3b9ae8;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring.go circle{animation:rip .9s ease-out 1s forwards}
+.ring.go circle+circle{animation-delay:1.25s}
+@keyframes rip{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(3.4)}}
+@media (prefers-reduced-motion:reduce){.m{transition-duration:.01s!important}.ring.go circle{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Na⁺/K⁺ pump</h1>
+  <div class="stage">
+  <svg id="svg" viewBox="0 0 400 500" role="img" aria-label="Animation of the sodium-potassium pump moving 3 Na+ out and 2 K+ in using one ATP.">
+    <defs>
+      <pattern id="lip" width="22" height="70" patternUnits="userSpaceOnUse">
+        <circle cx="11" cy="9" r="6" fill="#a9b8d1"/><line x1="8.5" y1="15" x2="8.5" y2="33" stroke="#a9b8d1" stroke-width="2"/><line x1="13.5" y1="15" x2="13.5" y2="33" stroke="#a9b8d1" stroke-width="2"/>
+        <circle cx="11" cy="61" r="6" fill="#a9b8d1"/><line x1="8.5" y1="55" x2="8.5" y2="37" stroke="#a9b8d1" stroke-width="2"/><line x1="13.5" y1="55" x2="13.5" y2="37" stroke="#a9b8d1" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="400" height="175" fill="#e9f2fc"/>
+    <rect x="0" y="245" width="400" height="255" fill="#fdf1e1"/>
+    <rect x="0" y="175" width="400" height="70" fill="#d9e0ec"/>
+    <rect x="0" y="175" width="400" height="70" fill="url(#lip)"/>
+    <line x1="0" y1="175" x2="400" y2="175" stroke="#1f2937" stroke-width="2"/>
+    <line x1="0" y1="245" x2="400" y2="245" stroke="#1f2937" stroke-width="2"/>
+    <text x="12" y="26" font-size="15" font-weight="700">OUTSIDE the cell</text>
+    <text x="12" y="45" font-size="14">Extracellular side</text>
+    <text x="12" y="466" font-size="14">Cytoplasmic side</text>
+    <text x="12" y="486" font-size="15" font-weight="700">INSIDE the cell</text>
+    <text x="390" y="156" font-size="14" text-anchor="end" font-weight="700">membrane</text>
+    <line x1="352" y1="162" x2="372" y2="190" stroke="#1f2937" stroke-width="2"/>
+    <line x1="62" y1="208" x2="152" y2="208" stroke="#1f2937" stroke-width="2"/>
+    <text x="10" y="214" font-size="15" font-weight="700">Pump</text>
+    <g id="pumpG">
+      <polygon id="frameIn" class="pump" points="150,160 250,160 250,260 228,260 215,210 185,210 172,260 150,260"/>
+      <polygon id="frameOut" class="pump" points="150,160 172,160 185,210 215,210 228,160 250,160 250,260 150,260" style="opacity:0"/>
+    </g>
+    <line x1="150" y1="210" x2="250" y2="210" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" opacity=".9"/>
+    <g class="ring" id="ring"><circle cx="234" cy="290" r="8"/><circle cx="234" cy="290" r="8"/></g>
+    <g id="dyn">
+      <g class="m" id="dr0" style="opacity:0"><path transform="scale(.6)" d="M0,-15 C5,-6 9,-1 9,5 A9,9 0 1 1 -9,5 C-9,-1 -5,-6 0,-15 Z" fill="#7cc4f5" stroke="#1f6fb5" stroke-width="3"/></g>
+      <g class="m" id="dr1" style="opacity:0"><path transform="scale(.6)" d="M0,-15 C5,-6 9,-1 9,5 A9,9 0 1 1 -9,5 C-9,-1 -5,-6 0,-15 Z" fill="#7cc4f5" stroke="#1f6fb5" stroke-width="3"/></g>
+      <g class="m" id="dr2" style="opacity:0"><path transform="scale(.6)" d="M0,-15 C5,-6 9,-1 9,5 A9,9 0 1 1 -9,5 C-9,-1 -5,-6 0,-15 Z" fill="#7cc4f5" stroke="#1f6fb5" stroke-width="3"/></g>
+      <g class="m" id="A"><rect x="-25" y="-13" width="50" height="26" rx="6" fill="#d8c8f7" stroke="#4c3a8a" stroke-width="2"/></g>
+      <g class="m ion" id="p1"><circle r="9" fill="#ffd166" stroke="#5c4400" stroke-width="2"/><text style="font-size:11px">P</text></g>
+      <g class="m ion" id="p2"><circle r="9" fill="#ffd166" stroke="#5c4400" stroke-width="2"/><text style="font-size:11px">P</text></g>
+      <g class="m ion" id="p3"><circle r="9" fill="#ffd166" stroke="#5c4400" stroke-width="2"/><text style="font-size:11px">P</text></g>
+      <g class="m" id="L"><text id="Lt" font-size="17" font-weight="700" text-anchor="middle">ATP</text></g>
+      <g class="m ion" id="bd0" style="opacity:0"><circle r="9" fill="#cdeafc" stroke="#1f6fb5" stroke-width="2"/><text style="font-size:11px">H</text></g>
+      <g class="m ion" id="bd1" style="opacity:0"><circle r="10" fill="#cdeafc" stroke="#1f6fb5" stroke-width="2"/><text style="font-size:9.5px">OH</text></g>
+      <g class="m ion" id="na0"><circle r="12" fill="#3b6fd4" stroke="#1e3a8a" stroke-width="2"/><text fill="#fff">Na⁺</text></g>
+      <g class="m ion" id="na1"><circle r="12" fill="#3b6fd4" stroke="#1e3a8a" stroke-width="2"/><text fill="#fff">Na⁺</text></g>
+      <g class="m ion" id="na2"><circle r="12" fill="#3b6fd4" stroke="#1e3a8a" stroke-width="2"/><text fill="#fff">Na⁺</text></g>
+      <g class="m ion" id="k0"><circle r="12" fill="#c8453a" stroke="#7f1d1d" stroke-width="2"/><text fill="#fff">K⁺</text></g>
+      <g class="m ion" id="k1"><circle r="12" fill="#c8453a" stroke="#7f1d1d" stroke-width="2"/><text fill="#fff">K⁺</text></g>
+    </g>
+  </svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var svg=$('svg'),pumpG=$('pumpG'),ring=$('ring');
+function atp(ox,oy){return {A:[ox-33,oy],p1:[ox+4,oy],p2:[ox+24,oy],p3:[ox+44,oy],L:[ox-2,oy+38]}}
+function merge(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=b[k];return o}
+var naStart=[[50,320],[100,345],[150,325]],naIn=[[187,248],[213,248],[200,228]],naOutCav=[[187,172],[213,172],[200,192]],naOut=[[60,95],[115,55],[170,100]];
+var kStart=[[330,75],[300,125]],kOutCav=[[189,180],[211,180]],kInCav=[[189,240],[211,240]],kFree=[[250,410],[340,445]];
+var s0=merge(atp(300,400),{t:'Start',c:'The pump is open to the inside of the cell. Na⁺ is inside, K⁺ is outside.',shape:'in',phos:false,na:naStart,k:kStart,lab:'ATP',dn:0,dk:0,dsh:0,dp:0,labDelay:0,dr0:[253,313,140],dr1:[234,320,180],dr2:[215,313,220],dro:0,bd0:[236,307],bd1:[258,304],bdo:0,splash:false});
+var S=[s0];
+function add(o){var n=merge(S[S.length-1],o);if(!('x' in o))n.x=undefined;S.push(n)}
+add({t:'Step 1: Na⁺ binds',c:'Three Na⁺ bind to the ion binding site of the pump.',na:naIn});
+add(merge({t:'Step 2: ATP binds',c:'The substrate, ATP, binds to the pump.'},atp(200,290)));
+add({t:'Step 2: Water enters',c:'ATP is about to be hydrolyzed: water moves in between the last two phosphate groups.',x:'Extra: the three water droplets and the splash only show that water is what breaks the bond.',dr0:[234,290,140],dr1:[234,290,180],dr2:[234,290,220],dro:1,splash:true});
+add({t:'Step 2: ATP is hydrolyzed',c:'ATP is hydrolyzed to ADP and P. The P attaches to the pump, which is pump phosphorylation.',x:'Extra: the water splits, with H going to the ADP and OH going to the P.',lab:'ADP',labDelay:0.9,dro:0,bdo:1,splash:false,dp:0.9,bd1:[277,229],p3:[262,212],phos:true});
+add(merge({t:'Step 3: Shape change',c:'A conformational shape change of the protein moves the 3 Na⁺ across the center line.',x:'Extra: the missing part of the pump switches from the bottom to the top.',shape:'out',na:naOutCav,dp:0,labDelay:0,dsh:0.2,dn:0.2,bd0:[146,409]},(function(){var a=atp(110,392);return {A:a.A,p1:a.p1,p2:a.p2,L:a.L}})()));
+add({t:'Step 3: Na⁺ is released',c:'The shape change leads to release of the 3 Na⁺ to the extracellular side.',na:naOut,dsh:0,dn:0});
+add({t:'Step 4: K⁺ binds',c:'Two K⁺ from the extracellular side bind to the ion binding site.',k:kOutCav,dk:0});
+add({t:'Step 5: Dephosphorylation',c:'The phosphate group is removed from the pump.',p3:[320,360],bd1:[334,376],phos:false});
+add({t:'Step 6: Shape change',c:'A conformational shape change of the protein moves the 2 K⁺ across the center line.',shape:'in',k:kInCav,dk:0.2,dsh:0.2});
+add({t:'Step 6: K⁺ is released',c:'The shape change leads to release of the 2 K⁺ to the cytoplasmic side. Net result: 3 Na⁺ out, 2 K⁺ in.',x:'Extra: one ATP is used per cycle.',k:kFree,dk:0,dsh:0});
+function T(id,x,y,rot,delay){var e=$(id);e.style.transform='translate('+x+'px,'+y+'px)'+(rot!=null?' rotate('+rot+'deg)':'');if(delay!=null)e.style.transitionDelay=delay}
+var labT=null;
+function apply(s){
+  var i;
+  for(i=0;i<3;i++)T('na'+i,s.na[i][0],s.na[i][1],null,s.dn+'s');
+  for(i=0;i<2;i++)T('k'+i,s.k[i][0],s.k[i][1],null,s.dk+'s');
+  T('A',s.A[0],s.A[1]);T('p1',s.p1[0],s.p1[1]);T('p2',s.p2[0],s.p2[1]);T('p3',s.p3[0],s.p3[1],null,s.dp+'s');T('L',s.L[0],s.L[1]);
+  for(i=0;i<3;i++){T('dr'+i,s['dr'+i][0],s['dr'+i][1],s['dr'+i][2]);$('dr'+i).style.opacity=s.dro}
+  T('bd0',s.bd0[0],s.bd0[1],null,s.dp+'s,0s');T('bd1',s.bd1[0],s.bd1[1],null,s.dp+'s,0s');
+  $('bd0').style.opacity=s.bdo;$('bd1').style.opacity=s.bdo;
+  clearTimeout(labT);
+  if($('Lt').textContent!==s.lab){if(s.labDelay&&!svg.classList.contains('nt'))labT=setTimeout(function(){$('Lt').textContent=s.lab},s.labDelay*1000);else $('Lt').textContent=s.lab}
+  ['frameIn','frameOut'].forEach(function(id){var e=$(id);e.style.opacity=((id==='frameIn')===(s.shape==='in'))?1:0;e.style.transitionDelay='0s,0s,'+s.dsh+'s'});
+  pumpG.setAttribute('class',s.phos?'phos':'');
+  ring.classList.remove('go');if(s.splash&&!svg.classList.contains('nt')){void ring.getBoundingClientRect();ring.classList.add('go')}
+}
+var steps=S.map(function(s,i){return {t:s.t,c:s.c,x:s.x,ms:i===0?4500:6000}});
+Anim.start({title:"Na⁺/K⁺ pump",back:"../",steps:steps,apply:function(i,inst){svg.classList.toggle('nt',!!inst||Anim.reduced);apply(S[i])}});
+})();
+</script>
+</body>
+</html>

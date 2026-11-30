@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellular respiration</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+  svg text{font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+  .ml{font-size:10px;font-weight:700;fill:#1d2433;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+  .pt{font-size:8px;font-weight:700;text-anchor:middle}
+  .dk{fill:#1d2433}.wh{fill:#fff}
+  .lbl{font-size:12px;font-weight:700;fill:#5a2a1b}
+  .lblg{font-size:12px;font-weight:700;fill:#27584a}
+  .cx{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}
+  .bt{font-size:16px;font-weight:700;fill:#1d2433}
+  .bn{font-size:16px;font-weight:700;fill:#1d2433;text-anchor:end}
+  .ctr{font-size:12.5px;font-weight:700;fill:#27584a;text-anchor:end}
+  .pill text{font-size:12px;font-weight:700;text-anchor:middle}
+  .hl{fill:none;stroke:#1d2433;stroke-width:2.5;stroke-dasharray:7 5;opacity:0;transition:opacity .4s}
+  .hl.on{opacity:.55}
+  .cap{text-anchor:middle;fill:#1d2433}
+
+#hud{display:none}
+.ctl button#modeBtn{flex:1 1 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Cellular respiration</h1>
+  <div class="stage">
+<svg id="svg" viewBox="0 0 1000 775" role="img" aria-label="Animated cell showing glycolysis in the cytosol, then pyruvate oxidation, the citric acid cycle and the electron transport chain with ATP synthase in a mitochondrion.">
+    <defs>
+      <linearGradient id="cyto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ee"/><stop offset="1" stop-color="#d9eadf"/></linearGradient>
+      <linearGradient id="matrixG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#ffdfc2"/></linearGradient>
+    </defs>
+    <g id="detail"><g id="bg"></g><g id="fx"></g><g id="parts"></g></g>
+    <g id="simple" style="display:none"></g>
+    <g id="hud"></g>
+  </svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);const svg=document.querySelector('#svg');
+const gP=$('#parts'), gFx=$('#fx'), bg=$('#bg');
+
+/* ---------- static scene ---------- */
+const CX=695, CY=250, IMS='#ffc9b0', MAT='url(#matrixG)', OUT='#b4533c', INN='#c4684a';
+const ellY=(rx,ry,x)=>CY+ry*Math.sqrt(Math.max(0,1-((x-CX)/rx)**2));
+const R_=n=>n.toFixed(1);
+
+function finger(x0,x1,top,r){
+  const a0=ellY(262,142,x0), a1=ellY(262,142,x1);
+  const fill=`<path d="M${x0},${R_(a0+9)} L${x0},${top+r} Q${x0},${top} ${x0+r},${top} L${x1-r},${top} Q${x1},${top} ${x1},${top+r} L${x1},${R_(a1+9)} Z" fill="${IMS}"/>`;
+  const line=`<path d="M${x0},${R_(a0+1)} L${x0},${top+r} Q${x0},${top} ${x0+r},${top} L${x1-r},${top} Q${x1},${top} ${x1},${top+r} L${x1},${R_(a1+1)}" fill="none" stroke="${INN}" stroke-width="5" stroke-linejoin="round"/>`;
+  return [fill,line];
+}
+const fingers=[finger(510,544,308,14),finger(590,624,322,14),finger(745,855,220,28)];
+
+const enzyme=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-34,-2 C-38,-26 -10,-32 2,-24 C16,-32 38,-24 34,-2 C38,18 14,28 2,20 C-10,30 -36,20 -34,-2 Z" fill="#8fd9b6" stroke="#2f7d5e" stroke-width="2.2"/><path d="M-12,-22 Q2,-6 16,-22" fill="#d9f6e6" stroke="#2f7d5e" stroke-width="1.6"/></g>`;
+function pdcShape(x,y){let s=`<g transform="translate(${x} ${y})">`;for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<circle cx="${R_(30*Math.cos(a))}" cy="${R_(30*Math.sin(a))}" r="9" fill="#6fcf97" stroke="#2f7d5e" stroke-width="1.8"/>`}return s+`<circle r="19" fill="#8fd9b6" stroke="#2f7d5e" stroke-width="2"/></g>`}
+const cmplx=(x,y,w,h,fill,t)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(12,h/2)}" fill="${fill}" stroke="#fff" stroke-width="1.8"/><text class="cx" x="${x}" y="${y+4.5}">${t}</text>`;
+const synth=y=>`<g transform="translate(855 ${y})"><path d="M-6,-14 Q18,-34 32,-13" fill="none" stroke="#1f7a8c" stroke-width="3" stroke-linecap="round"/><rect x="-11" y="-15" width="22" height="30" rx="8" fill="#2a9d8f" stroke="#145c52" stroke-width="1.8"/><rect x="11" y="-3" width="9" height="6" fill="#5fb49c" stroke="#145c52" stroke-width="1.2"/><circle cx="32" cy="0" r="13" fill="#7fd1ae" stroke="#145c52" stroke-width="2"/><path d="M32,0 L32,-13 M32,0 L20.7,6.5 M32,0 L43.3,6.5" stroke="#145c52" stroke-width="1.2" fill="none"/><g class="rotor"><circle r="6.5" fill="#e9f5db" stroke="#145c52" stroke-width="1.4"/><line x1="0" y1="0" x2="6" y2="0" stroke="#145c52" stroke-width="2.2"/></g></g>`;
+const pore=(x,y,c)=>`<ellipse cx="${x}" cy="${y-7.5}" rx="5.5" ry="6.5" fill="${c}" stroke="#4a5059" stroke-width="1.3"/><ellipse cx="${x}" cy="${y+7.5}" rx="5.5" ry="6.5" fill="${c}" stroke="#4a5059" stroke-width="1.3"/>`;
+const leader=(x,y0,y1,t,ty)=>`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="#6b3a2a" stroke-width="1.3"/><circle cx="${x}" cy="${y1}" r="3" fill="#6b3a2a"/><text class="lbl" x="${x}" y="${ty}" text-anchor="middle">${t}</text>`;
+
+function ringShape(){
+  const c=[615,195],R=50; let s=`<circle cx="${c[0]}" cy="${c[1]}" r="${R}" fill="none" stroke="#a5e3c0" stroke-width="9"/>`;
+  for(const a of [-45,45,135,225]){
+    const r=a*Math.PI/180,t=(a+90)*Math.PI/180,px=c[0]+R*Math.cos(r),py=c[1]+R*Math.sin(r);
+    const tip=[px+9*Math.cos(t),py+9*Math.sin(t)],b1=[px-5*Math.cos(t)+7*Math.cos(r),py-5*Math.sin(t)+7*Math.sin(r)],b2=[px-5*Math.cos(t)-7*Math.cos(r),py-5*Math.sin(t)-7*Math.sin(r)];
+    s+=`<polygon points="${R_(tip[0])},${R_(tip[1])} ${R_(b1[0])},${R_(b1[1])} ${R_(b2[0])},${R_(b2[1])}" fill="#2f7d5e"/>`;
+  }
+  for(const a of [-90,0,90,180]){const r=a*Math.PI/180;s+=`<circle cx="${R_(c[0]+R*Math.cos(r))}" cy="${R_(c[1]+R*Math.sin(r))}" r="8" fill="#6fcf97" stroke="#2f7d5e" stroke-width="2"/>`}
+  return s+`<text class="lblg" x="615" y="193" text-anchor="middle" font-size="12.5">Citric acid</text><text class="lblg" x="615" y="207" text-anchor="middle" font-size="12.5">cycle</text>`;
+}
+
+const BINS={
+  atp:{x:100,t:'atp',n0:2,lab:'ATP',sub:'usable energy'},
+  adp:{x:260,t:'adp',n0:32,lab:'ADP + Pᵢ',sub:'spent, ready to recharge'},
+  nad:{x:420,t:'nad',n0:10,lab:'NAD⁺',sub:'empty electron carrier'},
+  fad:{x:580,t:'fad',n0:2,lab:'FAD',sub:'empty electron carrier'},
+  o2:{x:740,t:'o2',n0:6,lab:'O₂',sub:'final electron acceptor'},
+  h2o:{x:900,t:'h2o',n0:0,lab:'H₂O',sub:'made at complex IV'}
+};
+const binsSVG=Object.entries(BINS).map(([k,b])=>`<rect x="${b.x-70}" y="520" width="140" height="130" rx="14" fill="#fff" stroke="#8fb5a2" stroke-width="2"/><text class="bt" x="${b.x-60}" y="542">${b.lab}</text><text class="bn" id="bn-${k}" x="${b.x+62}" y="542">×${b.n0}</text>`).join('');
+
+const PILL=[null,{c:'#4fa3bd',x:304,w:100,t:'1  Glycolysis'},{c:'#d9826a',x:410,w:150,t:'2  Pyruvate oxidation'},{c:'#c6513a',x:566,w:136,t:'3  Citric acid cycle'},{c:'#7c6bb5',x:708,w:276,t:'4  Electron transport chain and ATP synthase'}];
+const pillsSVG=PILL.slice(1).map((p,i)=>`<g class="pill"><rect id="pill${i+1}" x="${p.x}" y="5" width="${p.w}" height="27" rx="13.5" fill="#fff" stroke="${p.c}" stroke-width="2.5"/><text id="pillt${i+1}" x="${p.x+p.w/2}" y="23" fill="#1d2433">${p.t}</text></g>`).join('');
+const capSVG=`<rect x="0" y="716" width="1000" height="59" fill="#f5f1ea"/><text id="cap1" class="cap" x="500" y="733" font-size="15" font-weight="700"></text><text id="cap2" class="cap" x="500" y="751" font-size="13.5"></text><text id="cap3" class="cap" x="500" y="768" font-size="13.5"></text>`;
+const arrow=(x0,y0,x1,y1)=>{const a=Math.atan2(y1-y0,x1-x0),h=[[x1,y1],[x1-9*Math.cos(a-.4),y1-9*Math.sin(a-.4)],[x1-9*Math.cos(a+.4),y1-9*Math.sin(a+.4)]];return `<line x1="${x0}" y1="${y0}" x2="${x1-4*Math.cos(a)}" y2="${y1-4*Math.sin(a)}" stroke="#5a2a1b" stroke-width="1.6"/><polygon points="${h.map(p=>R_(p[0])+','+R_(p[1])).join(' ')}" fill="#5a2a1b"/>`};
+bg.innerHTML=
+ `<rect x="10" y="40" width="980" height="670" rx="80" fill="url(#cyto)"/>`+
+ `<rect x="10" y="40" width="980" height="670" rx="80" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
+ `<rect x="16" y="46" width="968" height="658" rx="74" fill="none" stroke="#f3cfc3" stroke-width="5"/>`+
+ `<rect x="22" y="52" width="956" height="646" rx="68" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
+  `<text class="lblg" x="42" y="86" font-size="15">CYTOSOL</text><text class="lblg" x="42" y="102" font-size="13.5">Glycolysis</text>`+
+ /* pool */
+ `<rect x="24" y="488" width="952" height="202" rx="22" fill="#e6efe8" stroke="#8fb5a2" stroke-width="2"/>`+
+ `<text class="lblg" x="42" y="509" font-size="13">POOL OF USABLE MOLECULES</text>`+
+ `<text id="c-hp" class="ctr" x="742" y="509">H⁺ pumped by ETC: 0 / 112</text><text id="c-etp" class="ctr" x="962" y="509">ATP made by ETC: 0 / 28</text>`+binsSVG+
+ /* mitochondrion */
+ `<ellipse cx="${CX}" cy="${CY}" rx="280" ry="160" fill="${IMS}" stroke="${OUT}" stroke-width="6"/>`+
+ `<ellipse cx="${CX}" cy="${CY}" rx="262" ry="142" fill="${MAT}" stroke="${INN}" stroke-width="5"/>`+
+ fingers.map(f=>f[0]).join('')+fingers.map(f=>f[1]).join('')+
+ `<text x="695" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#8a3b24">Mitochondrion (double membrane)</text>`+
+ `<text class="lbl" x="868" y="170" text-anchor="middle">Matrix</text>`+
+ `<text class="lbl" x="808" y="112" text-anchor="middle">Electrons via NADH</text><text class="lbl" x="808" y="126" text-anchor="middle">and FADH₂</text>`+arrow(790,132,752,222)+
+ `<text class="lbl" x="800" y="196" text-anchor="middle">Protein complex</text><text class="lbl" x="800" y="209" text-anchor="middle">of electron carriers</text>`+
+ leader(440,424,330,'Outer membrane',438)+leader(530,442,370,'Inner membrane',456)+leader(602,424,336,'Cristae',438)+leader(690,442,401,'Intermembrane space',456)+
+ `<line x1="810" y1="424" x2="752" y2="378" stroke="#6b3a2a" stroke-width="1.3"/><circle cx="752" cy="378" r="3" fill="#6b3a2a"/><text class="lbl" x="830" y="438" text-anchor="middle">Electron transport chain</text>`+
+ /* pores */
+ pore(418.7,272,'#c9d1d9')+pore(437.1,272,'#aab4bf')+
+ /* glycolysis enzymes */
+ enzyme(170,160)+enzyme(170,255)+enzyme(170,350)+
+ /* PDC */
+ pdcShape(484,255)+`<text class="lbl" x="484" y="196" text-anchor="middle">Pyruvate</text><text class="lbl" x="484" y="209" text-anchor="middle">oxidation</text>`+
+ ringShape()+
+ /* ETC */
+ cmplx(745,240,44,36,'#2a9d8f','I')+cmplx(745,276,26,24,'#5fb49c','II')+cmplx(745,316,36,32,'#1f7a8c','III')+cmplx(745,357,30,28,'#3d8b6e','IV')+
+ `<circle cx="745" cy="295" r="5.5" fill="#f4a261" stroke="#9c4a00" stroke-width="1.2"/><text x="745" y="298" text-anchor="middle" font-size="8" font-weight="700" fill="#4a2500">Q</text>`+
+ `<ellipse cx="779" cy="336" rx="13" ry="8" fill="#ff8fab" stroke="#b0224e" stroke-width="1.3"/><text x="779" y="339.5" text-anchor="middle" font-size="9" font-weight="700" fill="#5a0d26">Cyt c</text>`+
+ synth(262)+synth(312)+
+ `<text class="lbl" x="906" y="256">ATP</text><text class="lbl" x="906" y="269">synthase</text>`+
+ /* stage highlights */
+ `<rect class="hl" id="hl1" x="34" y="104" width="364" height="326" rx="26"/>`+
+ `<ellipse class="hl" id="hl2" cx="470" cy="262" rx="74" ry="62"/>`+
+ `<circle class="hl" id="hl3" cx="615" cy="195" r="80"/>`+
+ `<rect class="hl" id="hl4" x="660" y="205" width="282" height="196" rx="24"/>`;
+$('#hud').innerHTML=pillsSVG+capSVG;
+const rotors=[...bg.querySelectorAll('.rotor')];
+
+/* ---------- molecules ---------- */
+const pt=(t,x,y,c)=>`<text class="pt ${c||'dk'}" x="${x}" y="${y}">${t}</text>`;
+const lab=(p,t,y,x=0)=>p.nl?'':`<text class="ml" x="${x}" y="${y}">${t}</text>`;
+const cap=w=>`<rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9" fill="#ffb347" stroke="#a65f00" stroke-width="1.5"/>`;
+const carb=xs=>xs.map(x=>`<circle cx="${x}" cy="0" r="4.6" fill="#22252d"/>`).join('');
+const ptag=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.3" fill="#f4a261" stroke="#9c4a00" stroke-width="1.1"/>`+pt('P',x,y+2.8,'dk');
+const pill=(w,f,s,t,c)=>`<rect x="${-w/2}" y="-8" width="${w}" height="16" rx="8" fill="${f}" stroke="${s}" stroke-width="1.4"/>`+pt(t,0,2.8,c);
+const SH={
+ glucose:p=>`<polygon points="15,0 7.5,13 -7.5,13 -15,0 -7.5,-13 7.5,-13" fill="#ff9f1c" stroke="#8a4b00" stroke-width="1.6" stroke-linejoin="round"/>`+[[15,0],[7.5,13],[-7.5,13],[-15,0],[-7.5,-13]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.3" fill="#22252d"/>`).join('')+`<circle cx="7.5" cy="-13" r="4.2" fill="#e63946" stroke="#fff" stroke-width=".8"/>`+lab(p,'Glucose',30),
+ g3p:p=>cap(44)+carb([-12,0,12])+ptag(24,-10)+lab(p,'G3P (3C)',23),
+ pyr:p=>cap(44)+carb([-12,0,12])+lab(p,'Pyruvate',23),
+ acetyl:p=>`<rect x="-19" y="-9" width="38" height="18" rx="9" fill="#ffc98b" stroke="#a65f00" stroke-width="1.5"/>`+carb([-8,8])+`<line x1="19" y1="0" x2="26" y2="0" stroke="#6a4c93" stroke-width="2"/><circle cx="34" cy="0" r="9" fill="#cdb4db" stroke="#6a4c93" stroke-width="1.4"/>`+pt('CoA',34,2.8)+lab(p,'Acetyl-CoA',24,10),
+ co2:p=>`<circle r="6.2" fill="#4a4e5a" stroke="#fff" stroke-width=".8"/><circle cx="-10.5" r="5.4" fill="#e63946" stroke="#fff" stroke-width=".8"/><circle cx="10.5" r="5.4" fill="#e63946" stroke="#fff" stroke-width=".8"/>`+lab(p,'CO₂',21),
+ o2:p=>`<circle cx="-5.5" r="7" fill="#e63946" stroke="#fff" stroke-width="1"/><circle cx="5.5" r="7" fill="#e63946" stroke="#fff" stroke-width="1"/>`+lab(p,'O₂',22),
+ h2o:p=>`<circle r="9.5" fill="#7bdff2" stroke="#117a9c" stroke-width="1.4"/><text class="pt dk" style="font-size:6.5px" x="0" y="2.4">H₂O</text>`,
+ atp:p=>`<circle r="11.5" fill="#ffd60a" stroke="#8a6500" stroke-width="1.5"/>`+pt('ATP',0,2.8),
+ adp:p=>`<circle r="10.5" fill="#d9c48a" stroke="#7d6a2f" stroke-width="1.4"/>`+pt('ADP',0,2.8),
+ nad:p=>pill(30,'#a9d6ff','#2f6db0','NAD⁺'),
+ nadh:p=>pill(32,'#2b6cf0','#173c8f','NADH','wh'),
+ fad:p=>pill(28,'#e2c9ff','#7a3cb0','FAD'),
+ fadh2:p=>pill(38,'#8e44c9','#4a1f73','FADH₂','wh'),
+ h:p=>`<circle r="6.3" fill="#e5133c" stroke="#fff" stroke-width="1.1"/><text class="pt wh" style="font-size:6.3px" x="0" y="2.3">H⁺</text>`,
+ e:p=>`<circle r="8.5" fill="#fff07a" opacity=".4"/><circle r="4.6" fill="#ffe14d" stroke="#b58900" stroke-width="1"/><text class="pt dk" style="font-size:5.5px" x="0" y="2">e⁻</text>`,
+ marker:p=>`<circle r="6.2" fill="#22252d" stroke="#fff" stroke-width="1.2"/>`+pt('C',0,2.7,'wh')
+};
+function draw(p){p.g.innerHTML=(SH[p.type]?SH[p.type](p):'')+p.extra.join('')}
+
+/* ---------- engine ---------- */
+let T=0,events=[],tweens=[],parts=[],S={},ring={},evN=0,rs=1,headless=false,rec=null,stageT={},total=60;
+function rnd(){rs|=0;rs=rs+0x6D2B79F5|0;let t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const lin=u=>u,sm=u=>u*u*(3-2*u);
+function anim(dur,fn,then,ease=sm){tweens.push({t0:T,dur:Math.max(dur,0.01),fn,then,ease})}
+function at(dt,fn){events.push({t:T+dt,fn,n:evN++});events.sort((a,b)=>a.t-b.t||a.n-b.n)}
+function update(dt){
+  T+=dt; if(S.spin) S.rot+=dt*300;
+  while(events.length&&events[0].t<=T) events.shift().fn();
+  for(const w of tweens.slice()){
+    const u=(T-w.t0)/w.dur;
+    if(u>=1){w.fn(w.ease(1));const i=tweens.indexOf(w);if(i>=0)tweens.splice(i,1);if(w.then)w.then()}
+    else w.fn(w.ease(Math.max(0,u)));
+  }
+}
+function mk(type,x,y,o={}){
+  const g=document.createElementNS(NS,'g');gP.appendChild(g);
+  const pop=o.pop!==false;
+  const p={type,x,y,s:pop?0.2:1,o:pop?0:1,bob:0,ph:rnd()*6.28,g,extra:[],dirty:true,nl:!!o.nl};
+  draw(p);parts.push(p);if(pop)tw(p,{s:1,o:1},0.35);return p;
+}
+function tw(p,to,dur,then){const a={};for(const k in to)a[k]=p[k];anim(dur,u=>{for(const k in to)p[k]=a[k]+(to[k]-a[k])*u;p.dirty=true},then)}
+function kill(p){const i=parts.indexOf(p);if(i>=0)parts.splice(i,1);p.g.remove();p.dead=true}
+function vanish(p,then){p.bob=0;tw(p,{s:0.2,o:0},0.3,()=>{kill(p);then&&then()})}
+function morph(p,type){p.type=type;p.extra=[];draw(p);p.s=1.4;p.dirty=true;tw(p,{s:1},0.3)}
+function go(p,pts,speed,then){
+  p.bob=0;p.nl=false;draw(p);
+  const path=[[p.x,p.y],...pts],seg=[];let L=0;
+  for(let i=0;i<path.length-1;i++){const d=Math.hypot(path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]);seg.push(d);L+=d}
+  const dur=Math.max(0.3,L/speed);
+  anim(dur,u=>{let s=u*L,i=0;while(i<seg.length-1&&s>seg[i]){s-=seg[i];i++}const f=seg[i]>0?Math.min(1,s/seg[i]):1;p.x=path[i][0]+(path[i+1][0]-path[i][0])*f;p.y=path[i][1]+(path[i+1][1]-path[i][1])*f;p.dirty=true},()=>{if(!p.dead&&then)then()});
+  return dur;
+}
+function burst(x,y,c){
+  const el=document.createElementNS(NS,'circle');el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('fill','none');el.setAttribute('stroke',c);el.setAttribute('stroke-width','3');gFx.appendChild(el);
+  anim(0.6,u=>{el.setAttribute('r',(6+26*u).toFixed(1));el.setAttribute('opacity',(1-u).toFixed(2))},()=>el.remove(),lin);
+}
+function flush(){
+  for(const p of parts){
+    if(p.dirty||p.bob){
+      const bx=p.bob?Math.sin(T*1.6+p.ph)*p.bob:0,by=p.bob?Math.cos(T*1.3+p.ph*1.7)*p.bob:0;
+      p.g.setAttribute('transform',`translate(${(p.x+bx).toFixed(1)} ${(p.y+by).toFixed(1)}) scale(${p.s.toFixed(3)})`);
+      p.g.setAttribute('opacity',p.o.toFixed(2));p.dirty=false;
+    }
+  }
+  const a=(S.rot||0)%360;rotors.forEach(r=>r.setAttribute('transform',`rotate(${a.toFixed(1)})`));
+}
+const join=(n,fn)=>{let c=0;return()=>{if(++c===n)fn()}};
+
+/* ---------- pool bins ---------- */
+const CAP=8;
+const slotXY=(k,i)=>[BINS[k].x-45+30*(i%4),586+30*Math.floor(i/4)];
+function showN(k){const el=$('#bn-'+k);if(el)el.textContent='×'+BINS[k].n}
+function initBins(){
+  for(const k in BINS){
+    const b=BINS[k];b.n=b.n0;b.res=Array(CAP).fill(null);showN(k);
+    for(let i=0;i<Math.min(CAP,b.n);i++){const [x,y]=slotXY(k,i);const p=mk(b.t,x,y,{pop:false,nl:true});p.bob=1.8;b.res[i]=p}
+  }
+}
+function binTake(k){
+  const b=BINS[k];b.n--;showN(k);let i=-1;for(let j=CAP-1;j>=0;j--)if(b.res[j]){i=j;break}
+  let p;if(i>=0){p=b.res[i];b.res[i]=null}else p=mk(b.t,b.x,586);
+  p.bob=0;return p;
+}
+function binPut(k,p){
+  const b=BINS[k];b.n++;showN(k);const i=b.res.indexOf(null);
+  if(i>=0){b.res[i]=p;const [x,y]=slotXY(k,i);go(p,[[x,y]],110,()=>{p.bob=1.8;p.nl=true;draw(p)})}else vanish(p);
+}
+
+/* ---------- UI bits ---------- */
+const LABEL_HP=v=>`H⁺ pumped by ETC: ${v} / 112`, LABEL_ETP=v=>`ATP made by ETC: ${v} / 28`;
+/* simple view */
+const SCARD=[
+ {n:1,c:'#4fa3bd',t:['Glycolysis'],w:'in the cytosol',note:'NADH sends e⁻ to the ETC',
+  R:[['glucose','Glucose','gl_glu',1],['nad','NAD⁺','gl_nad',2]],
+  P:[['pyr','Pyruvate','gl_pyr',2],['nadh','NADH','gl_nadh',2],['atp','ATP (net)','gl_atp',2]]},
+ {n:2,c:'#d9826a',t:['Pyruvate oxidation'],w:'in the matrix',note:'NADH sends e⁻ to the ETC',
+  R:[['pyr','Pyruvate','pd_pyr',2],['nad','NAD⁺','pd_nad',2]],
+  P:[['acetyl','Acetyl-CoA','pd_ac',2],['nadh','NADH','pd_nadh',2],['co2','CO₂','pd_co2',2]]},
+ {n:3,c:'#c6513a',t:['Citric acid cycle'],w:'in the matrix',note:'NADH and FADH₂ send e⁻ to the ETC',
+  R:[['acetyl','Acetyl-CoA','ct_ac',2],['nad','NAD⁺','ct_nad',6],['fad','FAD','ct_fad',2],['adp','ADP + Pᵢ','ct_adp',2]],
+  P:[['co2','CO₂','ct_co2',4],['nadh','NADH','ct_nadh',6],['fadh2','FADH₂','ct_fadh',2],['atp','ATP','ct_atp',2]]},
+ {n:4,c:'#7c6bb5',t:['Electron transport chain','and ATP synthase'],w:'on the inner membrane',note:'',
+  R:[['nadh','NADH','et_nadh',10],['fadh2','FADH₂','et_fadh',2],['o2','O₂','o2',6],['adp','ADP + Pᵢ','et_adp',28]],
+  P:[['nad','NAD⁺','et_nad',10],['fad','FAD','et_fad',2],['h2o','H₂O','h2o',12],['atp','ATP','etp',28]],
+  X:[['h','H⁺ pumped','hp',112]]}
+];
+const SROWS=[];
+function buildSimple(){
+  let out='';
+  SCARD.forEach((c,ci)=>{
+    const x=9+ci*250,y0=48;
+    out+=`<g id="sc${c.n}"><rect x="${x}" y="${y0}" width="232" height="652" rx="16" fill="#fff" stroke="#d8d0c4" stroke-width="2.5" class="scr"/><rect x="${x}" y="${y0}" width="232" height="76" rx="16" fill="${c.c}"/><rect x="${x}" y="${y0+40}" width="232" height="36" fill="${c.c}"/>`;
+    c.t.forEach((l,i)=>{out+=`<text x="${x+116}" y="${y0+(c.t.length===1?34:26)+i*19}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${l}</text>`});
+    out+=`<text x="${x+116}" y="${y0+64}" text-anchor="middle" font-size="13" fill="#fff">${c.w}</text>`;
+    let y=y0+102;
+    const block=(title,rows)=>{
+      out+=`<text x="${x+16}" y="${y}" font-size="12.5" font-weight="700" fill="${c.c}" letter-spacing=".06em">${title}</text>`;y+=10;
+      rows.forEach(([ty,name,key,tot])=>{
+        const sc=ty==='acetyl'?0.72:0.92,ix=ty==='acetyl'?x+24:x+30;
+        out+=`<rect x="${x+8}" y="${y}" width="216" height="40" rx="10" fill="#faf8f4" stroke="#e3dccf" stroke-width="1.5"/><g transform="translate(${ix} ${y+20}) scale(${sc})">${SH[ty]({nl:true,extra:[]})}</g><text x="${x+62}" y="${y+25}" font-size="15" font-weight="700" fill="#1d2433">${name}</text><text id="sv-${key}" x="${x+216}" y="${y+26}" text-anchor="end" font-size="17" font-weight="700" fill="#1d2433">0 / ${tot}</text><rect x="${x+16}" y="${y+33}" width="200" height="3.5" rx="1.7" fill="#e6e0d4"/><rect id="svb-${key}" x="${x+16}" y="${y+33}" width="0" height="3.5" rx="1.7" fill="${c.c}"/>`;
+        SROWS.push({key,tot});y+=46;
+      });
+      y+=8;
+    };
+    block('REACTANTS (USED)',c.R);
+    block('PRODUCTS (MADE)',c.P);
+    if(c.X)block('PUMPED INTO INTERMEMBRANE SPACE',c.X);
+    if(c.note)out+=`<text x="${x+116}" y="${y0+640}" text-anchor="middle" font-size="12.5" font-style="italic" fill="#4b5563">${c.note}</text>`;
+    out+='</g>';
+    if(ci<3)out+=`<polygon points="${x+236},${y0+30} ${x+246},${y0+38} ${x+236},${y0+46}" fill="#6b7280"/>`;
+  });
+  $('#simple').innerHTML=out;
+}
+function paintStats(){
+  const a=$('#c-hp'),b=$('#c-etp');if(a)a.textContent=LABEL_HP(S.stat.hp||0);if(b)b.textContent=LABEL_ETP(S.stat.etp||0);
+  for(const r of SROWS){
+    const v=Math.max(0,Math.min(r.tot,S.stat[r.key]||0));
+    const t=$('#sv-'+r.key),bar=$('#svb-'+r.key);
+    if(t){t.textContent=v+' / '+r.tot;t.setAttribute('fill',v===r.tot?'#1b7f4b':'#1d2433')}
+    if(bar)bar.setAttribute('width',(200*v/r.tot).toFixed(1));
+  }
+}
+const stat=(k,d)=>{S.stat[k]=(S.stat[k]||0)+d;paintStats()};
+const showStats=paintStats;
+const CAPS={
+ 1:['Glycolysis: splits 1 glucose into 2 pyruvate and sends e⁻ to ETC','',''],
+ 2:['Pyruvate oxidation: converts 2 pyruvate into 2 acetyl-CoA','The matrix is where pyruvate oxidation and the citric acid cycle occur',''],
+ 3:['Citric acid cycle (CAC): converts 2 acetyl-CoA into 4 CO₂ and sends e⁻ to ETC','The matrix is where pyruvate oxidation and the citric acid cycle occur',''],
+ 4:['The inner membrane is where the ETC and ATP synthase are located. The ETC uses e⁻ from carriers to synthesize ATP','NADH and FADH₂ pass e⁻ to the ETC; the energy pumps H⁺ into the intermembrane space; ½ O₂ + 2 e⁻ + 2 H⁺ → H₂O','H⁺ flows down its concentration gradient through ATP synthase into the matrix, driving ADP phosphorylation to ATP (oxidative phosphorylation)'],
+ 5:['During cellular respiration, glucose is oxidized and O₂ is reduced','OIL RIG: oxidation is loss (of e⁻ or H), reduction is gain (of e⁻ or H)','']
+};
+function stage(n){
+  S.stage=n;if(rec)rec[n]=T;
+  const c=CAPS[n];['cap1','cap2','cap3'].forEach((id,i)=>{const el=$('#'+id);if(el)el.textContent=c[i]});
+  for(let i=1;i<=4;i++){
+    const r=$('#pill'+i),t=$('#pillt'+i),col=PILL[i].c;if(!r)continue;
+    if(i===n){r.setAttribute('fill',col);t.setAttribute('fill','#fff')}
+    else if(i<n){r.setAttribute('fill',col+'33');t.setAttribute('fill','#1d2433')}
+    else{r.setAttribute('fill','#fff');t.setAttribute('fill','#1d2433')}
+    const h=$('#hl'+i);if(h)h.classList.toggle('on',i===n);
+    const sc=$('#sc'+i);if(sc){sc.setAttribute('opacity',i>n?'.55':'1');const rr=sc.querySelector('.scr');rr.setAttribute('stroke',i===n?PILL[i].c:'#d8d0c4');rr.setAttribute('stroke-width',i===n?'5':'2.5')}
+  }
+}
+const mile=()=>{if(rec)rec.m.push(T)};
+
+/* ---------- the story ---------- */
+function toQueue(p,route){const i=S.qn++;const q=S.queue[i]={p};go(p,[...route,[676+30*(i%2),256+17*(i>>1)]],150,()=>{p.bob=2});return q}
+function co2out(x,y,via,key){const c=mk('co2',x,y);stat('co2',1);if(key)stat(key,1);go(c,via,110,()=>vanish(c))}
+function addP(p,i){p.extra.push(ptag(-27,i?14:-14));draw(p);p.s=1.25;tw(p,{s:1},0.25)}
+
+function story(){
+  stage(1);
+  at(0.5,()=>{
+    const g=mk('glucose',170,96);mile();
+    at(1.4,()=>go(g,[[170,157]],90,()=>{
+      burst(170,160,'#ff9f1c');
+      const J=join(2,()=>at(0.7,()=>split(g)));
+      [[136,180],[136,144]].forEach((tp,i)=>at(i*0.8,()=>{
+        const a=binTake('atp');
+        go(a,[[100,500],[78,430],[78,215],tp],200,()=>{
+          burst(tp[0],tp[1],'#ffd60a');morph(a,'adp');addP(g,i);stat('net',-1);stat('gl_atp',-1);
+          at(0.5,()=>go(a,[[112,214],[105,300],[105,470],[260,505]],200,()=>binPut('adp',a)));
+          J();
+        });
+      }));
+    }));
+  });
+}
+function split(g){
+  go(g,[[170,255]],80,()=>{
+    burst(170,255,'#ff9f1c');mile();stat('gl_glu',1);
+    const gp=[mk('pyr',156,255),mk('pyr',186,255)];vanish(g);
+    at(0.6,()=>[[146,352],[196,352]].forEach((t,j)=>go(gp[j],[[j?204:138,303],t],70,()=>payoff(j,gp[j]))));
+  });
+}
+function payoff(j,gp){
+  const x=gp.x;const ns=[];
+  const J=join(3,()=>{
+    burst(x,352,'#ffd60a');morph(gp,'pyr');stat('gl_pyr',1);
+    morph(ns[0],'nadh');stat('nadh',1);stat('gl_nad',1);stat('gl_nadh',1);toQueue(ns[0],[[270,322],[360,320],[420,302],[480,300],[570,298],[650,286]]);
+    [ns[1],ns[2]].forEach(a=>{morph(a,'atp');stat('net',1);stat('gl_atp',1);at(0.4,()=>go(a,[[180,440],[100,500]],200,()=>binPut('atp',a)))});
+    at(1.0,()=>toMito(j,gp));
+  });
+  const nn=binTake('nad');go(nn,[[420,500],[330,430],[270,335],[x,320]],200,()=>{ns[0]=nn;J()});
+  (j?[[196,388],[232,382]]:[[112,382],[146,388]]).forEach((tg,i)=>{const a=binTake('adp');go(a,[[260,500],[240,450],tg],200,()=>{ns[1+i]=a;J()})});
+}
+function toMito(j,gp){
+  at(j*1.5,()=>{
+    if(j===0)mile();
+    const tgt=j?[498,264]:[470,250];
+    const J=join(2,()=>pdc(j,gp,nn));
+    const nn=binTake('nad');go(nn,[[420,500],[440,430],[455,350],j?[500,296]:[470,294]],170,()=>J());
+    go(gp,[[330,338],[418,277]],130,()=>{if(j===0)stage(2);go(gp,[[437,273],tgt],110,()=>J())});
+  });
+}
+function pdc(j,pyr,nn){
+  mile();
+  burst(pyr.x,pyr.y,'#6fcf97');
+  morph(pyr,'acetyl');
+  co2out(pyr.x,pyr.y-14,[[470,170],[470,80],[470,38]],'pd_co2');stat('pd_pyr',1);stat('pd_ac',1);stat('pd_nad',1);stat('pd_nadh',1);
+  morph(nn,'nadh');stat('nadh',1);toQueue(nn,[[540,300],[610,300],[650,288]]);
+  at(0.8,()=>go(pyr,[[j?536:556,j?154:176]],80,()=>{pyr.bob=2.5;acetylArrive(pyr)}));
+}
+
+/* Citric acid cycle */
+function acetylArrive(ac){ring.queue.push(ac);tryTurn()}
+function tryTurn(){
+  if(ring.busy||!ring.queue.length)return;
+  ring.busy=true;const ac=ring.queue.shift();
+  turn(ac,()=>{ring.busy=false;ring.turns++;if(ring.turns<2)tryTurn();else at(1.2,etc)});
+}
+const RC=[615,195],RR=50;
+const rpos=a=>[RC[0]+RR*Math.cos(a*Math.PI/180),RC[1]+RR*Math.sin(a*Math.PI/180)];
+function seg(m,a0,a1,dur,after){anim(dur,u=>{const [x,y]=rpos(a0+(a1-a0)*u);m.x=x;m.y=y;m.dirty=true},after,lin)}
+function station(specs,ready){
+  const ps=[];const J=join(specs.length+1,()=>ready(ps));
+  specs.forEach((s,i)=>{const p=binTake(s.b);go(p,[[BINS[s.b].x,500],...(s.via||[]),s.t],190,()=>{ps[i]=p;J()})});
+  return J;
+}
+function turn(ac,done){
+  if(ring.turns===0)stage(3);
+  mile();stat('ct_ac',1);ac.bob=0;
+  go(ac,[[592,152],[606,147]],110,()=>{
+    burst(615,145,'#6fcf97');vanish(ac);
+    const m=mk('marker',615,145);
+    at(0.5,()=>ringRun(m,done));
+  });
+}
+function ringRun(m,done){
+  const Jr=station([{b:'nad',t:[694,184]}],ps=>{
+    mile();burst(665,195,'#6fcf97');morph(ps[0],'nadh');stat('nadh',1);stat('ct_nad',1);stat('ct_nadh',1);toQueue(ps[0],[]);
+    co2out(665,195,[[690,150],[705,100],[705,38]],'ct_co2');
+  });
+  seg(m,-90,0,1.8,()=>{Jr();
+    const Jb=station([{b:'nad',t:[646,268]},{b:'adp',t:[590,268]}],ps=>{
+      mile();burst(615,245,'#6fcf97');morph(ps[0],'nadh');stat('nadh',1);stat('ct_nad',1);stat('ct_nadh',1);toQueue(ps[0],[]);
+      morph(ps[1],'atp');stat('net',1);stat('ct_adp',1);stat('ct_atp',1);at(0.4,()=>go(ps[1],[[540,440],[110,500]],190,()=>binPut('atp',ps[1])));
+      co2out(615,245,[[650,236],[700,205],[712,150],[712,80],[712,38]],'ct_co2');
+    });
+    seg(m,0,90,1.8,()=>{Jb();
+      const Jf=station([{b:'fad',t:[556,252]}],ps=>{
+        mile();burst(580,230,'#6fcf97');morph(ps[0],'fadh2');stat('fadh',1);stat('ct_fad',1);stat('ct_fadh',1);toQueue(ps[0],[[600,292],[650,290]]);
+      });
+      seg(m,90,135,0.9,()=>{Jf();
+        const Jl=station([{b:'nad',t:[532,228]}],ps=>{
+          mile();burst(565,195,'#6fcf97');morph(ps[0],'nadh');stat('nadh',1);stat('ct_nad',1);stat('ct_nadh',1);toQueue(ps[0],[[560,290],[650,290]]);
+        });
+        seg(m,135,180,0.9,()=>{Jl();
+          seg(m,180,270,1.8,()=>{burst(615,145,'#6fcf97');vanish(m);done()});
+        });
+      });
+    });
+  });
+}
+
+/* Electron transport */
+function etc(){
+  stage(4);S.spin=true;S.k=0;S.nI=0;S.fI=0;S.pend=0;S.all=false;S.ended=false;
+  const step=()=>{const k=S.k++;deliver(S.queue[k],k);if(S.k<12)at(1.5,step)};
+  step();
+}
+function pump(y,n,val){
+  stat('hp',val);
+  for(let i=0;i<n;i++)at(i*0.15,()=>{
+    const h=mk('h',722,y+(i?6:-6));const tx=776+rnd()*50,ty=238+rnd()*128;
+    go(h,[[745,y],[tx,ty]],90,()=>{h.bob=2.6;S.lumen.push(h)});
+  });
+}
+function deliver(q,k){
+  mile();
+  const p=q.p,isN=p.type==='nadh',y0=isN?240:276;
+  if(k%2===0){const o=binTake('o2');S.o2=o;stat('o2',1);go(o,[[740,500],[726,430],[714,378]],200,()=>{o.bob=2})}
+  go(p,[[722,y0]],110,()=>{
+    morph(p,isN?'nad':'fad');burst(745,y0,'#ffe14d');
+    if(isN){stat('et_nadh',1);stat('et_nad',1)}else{stat('et_fadh',1);stat('et_fad',1)}
+    at(0.4,()=>go(p,[[700,330],[640,430],[isN?430:575,500]],170,()=>binPut(isN?'nad':'fad',p)));
+    if(isN)pump(y0,2,4);
+    const e=mk('e',745,y0);
+    const stops=[[745,295,0,0],[745,316,2,4],[779,337,0,0],[745,357,2,2]];let i=0;
+    const hop=()=>{
+      if(i>=stops.length){
+        vanish(e);
+        const w=mk('h2o',722,k%2?352:366);stat('h2o',1);
+        go(w,[[734,424],[860,500],[900,540]],150,()=>binPut('h2o',w));
+        if(k%2===1&&S.o2)vanish(S.o2);
+        burst(745,357,'#7bdff2');
+        makeATP(isN?(S.nI++%2===0?3:2):(S.fI++%2===0?2:1));
+        if(k===11)S.all=true;
+        return;
+      }
+      const [x,y,n,val]=stops[i++];
+      go(e,[[x,y]],100,()=>{burst(x,y,'#ffe14d');if(n)pump(y,n,val);hop()});
+    };
+    hop();
+  });
+}
+function makeATP(n){for(let i=0;i<n;i++){S.pend++;at(0.3+i*0.5,()=>atpTrip(S.syn++%2))}}
+function atpTrip(syn){
+  const hy=syn?312:262;
+  const core=syn?[[880,470],[887,430],[887,316]]:[[880,470],[930,420],[930,300],[906,268],[887,264]];
+  const a=binTake('adp');
+  go(a,[[260,500],[320,478],...core],260,()=>{
+    morph(a,'atp');burst(887,hy,'#ffd60a');
+    for(let j=0;j<2;j++){const h=S.lumen.shift();if(h)at(j*0.2,()=>go(h,[[832,hy],[855,hy],[868,hy+17]],110,()=>vanish(h)))}
+    at(0.5,()=>go(a,[...core.slice(0,-1).reverse(),[320,478],[110,500]],260,()=>{
+      binPut('atp',a);stat('net',1);stat('etp',1);stat('et_adp',1);S.pend--;checkEnd();
+    }));
+  });
+}
+function checkEnd(){
+  if(S.all&&S.pend===0&&!S.ended){S.ended=true;at(0.8,()=>{S.spin=false;mile();stage(5)})}
+}
+
+/* ---------- control ---------- */
+function reset(){
+  T=0;events=[];tweens=[];evN=0;parts.forEach(p=>p.g.remove());parts=[];gP.innerHTML='';gFx.innerHTML='';rs=20240611;
+  S={qn:0,queue:[],lumen:[],syn:0,rot:0,spin:false,stat:{}};
+  ring={busy:false,queue:[],turns:0};
+  showStats();initBins();story();
+}
+function seek(t){reset();while(T<t-1e-6)update(Math.min(1/30,t-T));flush()}
+let miles=[];
+function precompute(){
+  headless=true;rec={m:[]};reset();let g=0;
+  while(g++<30000){update(1/30);if(!events.length&&!tweens.length&&T>1)break}
+  total=T;stageT=Object.assign({},rec);miles=rec.m.filter((m,i,a)=>i===0||m-a[i-1]>0.3);rec=null;headless=false;
+}
+const isDone=()=>!events.length&&!tweens.length&&T>1;
+
+
+buildSimple();
+precompute();reset();flush();
+var ST=stageT;
+var mode='detail',playing=false,last=performance.now(),cur=0,vb=[0,0,1000,775],camRaf=0;
+var REG={1:[0,40,560,670],2:[300,40,560,670],3:[420,40,560,670],4:[440,40,560,670],5:[0,0,1000,775]};
+function target(n){if(mode==='simple'){if(n>=5)return [0,0,1000,775];var x=9+(n-1)*250;return [x-6,44,244,664]}return REG[n]}
+function setVB(a){vb=a;svg.setAttribute('viewBox',a.map(function(v){return v.toFixed(1)}).join(' '))}
+function cam(n,inst){var to=target(n);cancelAnimationFrame(camRaf);
+  if(inst||Anim.reduced){setVB(to);return}
+  var from=vb.slice(),t0=performance.now(),D=900*Anim.speed;
+  (function f(t){var k=Math.min(1,(t-t0)/D),e=k*k*(3-2*k);setVB(from.map(function(v,i){return v+(to[i]-v)*e}));if(k<1)camRaf=requestAnimationFrame(f)})(t0)}
+function setMode(m){mode=m;var s=m==='simple';$('#detail').style.display=s?'none':'';$('#simple').style.display=s?'':'none';
+  var b=document.getElementById('modeBtn');if(b)b.textContent=s?'Detailed':'Simple';cam(cur+1,false)}
+function frame(now){
+  var dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(playing&&!isDone()){var rem=dt/Anim.speed;while(rem>1e-6){var d=Math.min(rem,1/30);update(d);rem-=d}}
+  flush();requestAnimationFrame(frame)}
+var CP=CAPS;
+var EX='Extra: the enzymes, the pool of molecules and the counts are not on the slides.';
+var STEPS=[
+ {t:'Glycolysis',c:CP[1][0],x:EX},
+ {t:'Pyruvate oxidation',c:CP[2][0]+'. '+CP[2][1],x:EX},
+ {t:'Citric acid cycle',c:CP[3][0]+'. '+CP[3][1],x:EX},
+ {t:'Electron transport chain and ATP synthase',c:CP[4][0]+'. '+CP[4][1]+'. '+CP[4][2],x:EX},
+ {t:'Summary',c:CP[5][0]+'. '+CP[5][1]}
+];
+STEPS.forEach(function(s,i){var e=ST[i+2]!=null?ST[i+2]:total;s.ms=i<4?Math.max(3000,(e-ST[i+1])*1000):9000});
+Anim.start({title:'Cellular respiration',back:'../',steps:STEPS,
+  onPlay:function(p){playing=p},
+  apply:function(i,inst){
+    var far=Math.abs(T-ST[i+1])>0.7;
+    if(Anim.reduced){var e=ST[i+2]!=null?ST[i+2]-0.05:total;seek(Math.max(ST[i+1],e))}
+    else if(far||inst)seek(ST[i+1]);
+    cur=i;cam(i+1,inst||far&&false)}});
+var mb=document.createElement('button');mb.type='button';mb.id='modeBtn';mb.textContent='Simple';mb.addEventListener('click',function(){setMode(mode==='simple'?'detail':'simple')});document.getElementById('ctl').appendChild(mb);
+setVB(REG[1]);
+requestAnimationFrame(function(t){last=t;frame(t)});
+})();
+</script>
+</body>
+</html>

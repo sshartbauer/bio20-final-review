@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meiosis (extra)</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<main>
+  <div class="top"><a id="back" href="../">&larr; Back to the notes</a></div>
+  <h1 id="ttl">Meiosis (extra)</h1>
+  <div class="stage" style="background:#FFF8F8">
+  <svg id="svg" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animation of meiosis: one cell with four chromosomes divides twice to make four haploid cells, with crossing over.">
+    <g id="g-cells"></g><g id="g-nuc"></g><g id="g-fib"></g><g id="g-chr"></g><g id="g-pole"></g><g id="g-lab"></g>
+  </svg>
+  </div>
+  <div id="cap" aria-live="polite"><p id="t"></p><p id="c"></p></div>
+  <div class="ctl" id="ctl"></div>
+  <div class="dots" id="dots"></div>
+  <details><summary>Text version of the steps</summary><ol id="textver"></ol></details>
+</main>
+<script src="anim.js"></script>
+<script src="cellviz.js"></script>
+<script>
+(function(){
+var MODE="meiosis",M=Viz.MODES[MODE],$=function(i){return document.getElementById(i)};
+var G={cells:$("g-cells"),nuc:$("g-nuc"),fib:$("g-fib"),chr:$("g-chr"),pole:$("g-pole"),lab:$("g-lab")};
+var EXTRA="Extra: the slides only cover that the zygote grows by mitosis and gametes are made by meiosis. These stages are general biology.";
+var KEY="Color key: the long pair is dark red and red, the short pair is dark blue and light blue. In each pair, dark and light are the two homologs, one from each parent.";
+var steps=M.stages.map(function(s,i){return {t:s.name,c:s.bullets.join(" "),x:(i===0?KEY+" ":"")+EXTRA+(i===M.stages.length-1&&MODE==="meiosis"?"":""),ms:6500}});
+var pos=0,target=0,raf=0,last=0;
+function render(){Viz.draw(Viz.stateAt(M.frames,pos),G)}
+function loop(t){
+  var dt=Math.min(.1,(t-last)/1000);last=t;
+  if(pos!==target){var d=target-pos,rate=Math.max(1,Math.abs(d))/(1.8*Anim.speed),st=rate*dt;pos=Math.abs(d)<=st?target:pos+Math.sign(d)*st;render()}
+  raf=requestAnimationFrame(loop)}
+Anim.start({title:"Meiosis (extra)",back:"../",steps:steps,apply:function(i,inst){
+  target=i;if(inst||Anim.reduced||Math.abs(i-pos)>M.frames.length){pos=i;render()}}});
+render();requestAnimationFrame(function(t){last=t;loop(t)});
+})();
+</script>
+</body>
+</html>
