@@ -569,7 +569,7 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .panel.gp>h3{margin-left:-28px;padding-left:28px}
 @media (max-width:600px){.panel.gp{padding-left:20px}.panel.gp>h3{margin-left:-20px;padding-left:20px}}
 
-.animlink{margin:6px 0 10px}.animlink .btn{text-decoration:none;display:inline-flex;align-items:center}
+.animlink{margin:8px 0 12px}.animlink .btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:#ff9f1c;color:#000;border:3px solid #000;border-radius:16px;font-weight:700;padding:10px 16px;min-height:44px;box-shadow:0 3px 0 #000}.animlink .btn:before{content:"\25B6";font-size:.9em}.animlink .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -740,8 +740,8 @@ const TOPICS = [
  {f:"The mRNA is complementary and antiparallel to the template, so it reads 5' to 3' as the reverse complement of the template."}
 ]},
 {id:"s1-cycle", set:1, name:"Human life cycle", slides:"25", notes:[
- {anim:["mitosis","Mitosis (extra, not on the slides)"]},
- {anim:["meiosis","Meiosis (extra, not on the slides)"]},
+ {anim:["mitosis","Mitosis (extra)"]},
+ {anim:["meiosis","Meiosis (extra)"]},
  "<b>Zygote</b> (fertilized egg) = 2n (diploid). The zygote develops into an adult through <b>mitosis</b>.",
  "<b>Adult</b> = 2n (diploid).",
  "<b>Gametes</b> (sperm and egg) are the only type of human cells produced by <b>meiosis</b>. Gametes are 1n (haploid).",
@@ -984,7 +984,7 @@ const TOPICS = [
  {f:"Graph on slide 34: membrane potential (mV) against time. Depolarization is the rising line, repolarization is the falling line, hyperpolarization is the dip below resting, then the potential returns to rest. The graph's vertical axis runs from -100 to +50 mV."}
 ]},
 {id:"s2-synapse", set:2, name:"The synapse and Ca²⁺ channels", slides:"37 to 38", notes:[
- {anim:["action-potential","Action potential, including the synapse"]},
+ {anim:["action-potential","Action potential and synapse"]},
  "The terminal of one neuron (<b>presynaptic cell</b>) lies close to a dendrite of another neuron (<b>postsynaptic cell</b>).",
  "  The region between the neurons is called the <b>synaptic cleft</b>.",
  "  A synapse includes the pre- and postsynaptic membranes and the synaptic cleft.",
@@ -1526,7 +1526,7 @@ function noteHTML(t){
   const close=()=>{if(open){out+="</ul>";open=false}};
   t.notes.forEach(n=>{
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
-    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener">Watch the animation: ${n.anim[1]} (opens in a new tab)</a></p>`}
+    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${n.anim[1]} (opens in a new tab)">Watch the animation: ${n.anim[1]}</a></p>`}
   });close();return out;
 }
 let openT=new Set(P.fold||[]);

@@ -46,6 +46,7 @@
       $("t").textContent=(i+1)+" of "+S.length+": "+S[i].t;
       var c=$("c");c.textContent=Anim.cont?"":S[i].c;
       if(!Anim.cont&&S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
+      cap.classList.remove("flash");void cap.offsetWidth;cap.classList.add("flash")
     }
     function show(i,instant){
       clearTimeout(ft);clearTimeout(ot);
