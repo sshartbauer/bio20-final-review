@@ -570,6 +570,8 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 @media (max-width:600px){.panel.gp{padding-left:20px}.panel.gp>h3{margin-left:-20px;padding-left:20px}}
 
 .animlink{margin:8px 0 12px}.animlink .btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:#ff9f1c;color:#000;border:3px solid #000;border-radius:16px;font-weight:700;padding:10px 16px;min-height:44px;box-shadow:0 3px 0 #000}.animlink .btn:before{content:"\25B6";font-size:.9em}.animlink .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.animlink .opennote{display:block;margin:4px 0 0 4px;font-size:.85em;color:var(--muted,inherit)}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1526,7 +1528,7 @@ function noteHTML(t){
   const close=()=>{if(open){out+="</ul>";open=false}};
   t.notes.forEach(n=>{
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
-    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${n.anim[1]} (opens in a new tab)">Watch the animation: ${n.anim[1]}</a></p>`}
+    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${n.anim[1]} (opens in a new tab)">Watch the animation: ${n.anim[1]}</a><span class="opennote">(Opens in a new tab)</span></p>`}
   });close();return out;
 }
 let openT=new Set(P.fold||[]);
