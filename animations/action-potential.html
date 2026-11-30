@@ -252,7 +252,7 @@ function synapse(s){
   /* postsynaptic Na+ */
   for(var q=0;q<3;q++){var got=(s===11);T("sn"+q,(got?SNin:SN)[q][0],(got?SNin:SN)[q][1],got?q*.2:0,got?1:0)}
 }
-Anim.start({title:"Action potential",back:"../",steps:STEPS,apply:apply});
+Anim.start({title:"Action potential",back:"../",capPos:"top",steps:STEPS,apply:apply});
 })();
 </script>
 </body>

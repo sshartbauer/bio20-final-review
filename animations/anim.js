@@ -29,14 +29,24 @@
     var ol=$("textver");
     S.forEach(function(s){var li=el("li",{});var b=el("b",{},s.t+". ");li.appendChild(b);li.appendChild(document.createTextNode(s.c+(s.x?" "+s.x:"")));ol.appendChild(li)});
     function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
-    function show(i,instant){
+    var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
+    if(stg&&cap&&cap.parentNode!==stg){stg.appendChild(cap)}
+    cap.setAttribute("data-pos",cfg.capPos||"bottom");
+    cap.title="Tap to move the caption";
+    cap.addEventListener("click",function(){cap.setAttribute("data-pos",cap.getAttribute("data-pos")==="top"?"bottom":"top")});
+    function setText(i){
       $("t").textContent=(i+1)+" of "+S.length+": "+S[i].t;
       var c=$("c");c.textContent=S[i].c;
       if(S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
+    }
+    function show(i,instant){
+      clearTimeout(ft);clearTimeout(ot);
+      if(instant||reduced){setText(i);cap.style.opacity=1}
+      else{cap.style.opacity=0;ft=setTimeout(function(){setText(i);cap.style.opacity=1},380)}
       cfg.apply(i,!!instant)
     }
     function delay(i){return (S[i].ms||5200)*Anim.speed}
-    function schedule(){clearTimeout(timer);if(!playing)return;timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else wrap()},delay(cur))}
+    function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else wrap()},delay(cur))}
     function go(i){clearTimeout(timer);timer=null;wrapping=false;cur=i;show(i,false);mark();schedule()}
     function wrap(){wrapping=true;var st=document.querySelector(".stage");st.style.transition="opacity .4s";st.style.opacity=0;
       setTimeout(function(){if(!wrapping)return;cur=0;show(0,true);mark();st.style.opacity=1;wrapping=false;schedule()},reduced?20:450)}
