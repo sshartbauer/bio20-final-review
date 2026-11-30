@@ -43,12 +43,13 @@ Scene.txt(svg,862,48,"Nucleus","lab","end");Scene.txt(svg,880,546,"Cytoplasm","l
 /* DNA */
 var i;
 for(i=0;i<15;i++){pos(Scene.box(svg,"dc"+i,COD[i],22,22,Scene.col[COD[i]],14,null,""),70+24*i,75);pos(Scene.box(svg,"dt"+i,TPL[i],22,22,Scene.col[TPL[i]],14,null,""),70+24*i,107)}
-Scene.txt(svg,40,80,"5′","sm","middle");Scene.txt(svg,432,80,"3′","sm","middle");Scene.txt(svg,40,112,"3′","sm","middle");Scene.txt(svg,432,112,"5′","sm","middle");
+[[36,80,"5′"],[438,80,"3′"],[36,112,"3′"],[438,112,"5′"]].forEach(function(q){var e=Scene.txt(svg,q[0],q[1],q[2],"lab","middle");e.style.cssText="font-size:24px;font-weight:800;fill:#b3261e";e.setAttribute("dominant-baseline","central")});
 Scene.txt(svg,452,80,"Non-template (coding) strand","lab");Scene.txt(svg,452,112,"Template strand","lab");
 /* mRNA group */
 var mr=mk("g",{id:"mr",class:"m"},svg);
 for(i=0;i<5;i++){mk("rect",{id:"cod"+i,class:"m",x:24*3*i-12,y:-17,width:72,height:34,rx:8,fill:"none",stroke:"#64748b","stroke-width":2},mr)}
 for(i=0;i<15;i++)Scene.box(mr,"ml"+i,MR[i],22,22,Scene.col[MR[i]],14);
+[[-26,"5′"],[362,"3′"]].forEach(function(q){var e=Scene.txt(mr,q[0],0,q[1],"lab","middle");e.style.cssText="font-size:15px;font-weight:800;fill:#b3261e";e.setAttribute("dominant-baseline","central")});
 var ml=Scene.mk("g",{id:"mrlab",class:"m"},svg);Scene.txt(ml,0,0,"mRNA","lab","start");
 /* polymerase */
 var pol=mk("g",{id:"pol",class:"m"},svg);mk("ellipse",{rx:36,ry:54,fill:"rgba(42,157,143,.42)",stroke:"#1b5f57","stroke-width":2.5},pol);Scene.txt(pol,0,-60,"RNA polymerase II","lab","middle");
@@ -59,6 +60,7 @@ mk("path",{id:"rs",class:"m",d:"M-170,0 A170,42 0 0 0 170,0 Z",fill:"rgba(232,15
 for(i=0;i<4;i++){var g=mk("g",{id:"t"+i,class:"m"},svg);
   mk("rect",{x:-62,y:-62,width:124,height:40,rx:14,fill:"#cfe9d6",stroke:"#2f7d4a","stroke-width":2.5},g);mk("rect",{x:-6,y:-22,width:12,height:9,fill:"#cfe9d6",stroke:"#2f7d4a","stroke-width":2},g);
   Scene.txt(g,0,-41,"tRNA","sm","middle").setAttribute("dominant-baseline","central");
+  [[-62,-74,"5′"],[62,-74,"3′"]].forEach(function(q){var e=Scene.txt(g,q[0],q[1],q[2],"lab","middle");e.style.cssText="font-size:22px;font-weight:800;fill:#b3261e";e.setAttribute("dominant-baseline","central")});mk("path",{d:"M62,-62 L62,-66",stroke:"#b3261e","stroke-width":3},g);
   for(var j=0;j<3;j++){var cc=MR[i*3+j];if(i===3&&false)cc="U";var an={A:"U",U:"A",G:"C",C:"G"}[cc];var b=Scene.box(g,null,an,40,26,Scene.col[an==="U"?"U":an],16,null,"");b.removeAttribute("id");pos(b,(j-1)*43.2,0)}
   var a=Scene.mk("g",{id:"aa"+i,class:"m"},svg);mk("circle",{r:23,fill:AAC[i],stroke:"#333","stroke-width":2.5},a);Scene.txt(a,0,0,AAN[i],"sm","middle").setAttribute("dominant-baseline","central")}
 for(i=0;i<3;i++)mk("line",{id:"b"+i,class:"m",x1:150+62*i+23,y1:264,x2:150+62*(i+1)-23,y2:264,stroke:"#333","stroke-width":5,"stroke-linecap":"round"},svg);
