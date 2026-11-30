@@ -1462,6 +1462,7 @@ function go(t,keep){
 }
 function render(){if(G&&(G.step<0||G.step>2))return renderGuidedPage();({guide:renderGuide,notes:renderNotes,cards:renderCards,quiz:renderQuiz,diagrams:renderDiagrams,drills:renderDrills,progress:renderProgress,print:renderPrint})[cur]()}
 
+document.addEventListener("click",e=>{const a=e.target.closest(".animpill");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();let w=null;try{w=window.open(a.href,"_blank")}catch(x){}if(w){try{w.opener=null}catch(x){}}else{location.href=a.href}});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
 function renderGuide(){
   P.seen=1;save();
