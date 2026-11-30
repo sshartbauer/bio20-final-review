@@ -75,10 +75,10 @@
       if(e.target&&/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
       if(e.key==="ArrowRight"){e.preventDefault();bNext.click()}else if(e.key==="ArrowLeft"){e.preventDefault();bPrev.click()}
       else if(e.key===" "&&!/^(BUTTON|SUMMARY|A)$/.test(e.target.tagName)){e.preventDefault();bPlay.click()}});
-    var lcol=el("div",{class:"lcol"}),rcol=el("div",{class:"rcol"}),main0=document.querySelector("main");
+    var mnote=el("p",{class:"mnote"},"Do you see a yellow \u201CMotion is off\u201D button? The animation still works, but it shows one frame at a time and looks choppy. Tap the yellow button to turn motion on. Then the pieces move smoothly.");var lcol=el("div",{class:"lcol"}),rcol=el("div",{class:"rcol"}),main0=document.querySelector("main");
     function layout(){var wide=innerWidth>=900,m=window.__mb;
-      if(wide){body.classList.add("wide");body.appendChild(lcol);body.appendChild(rcol);lcol.appendChild(dots);lcol.appendChild(cap);rcol.appendChild(bar);rcol.appendChild(stg);if(m&&m.parentNode!==bar)bar.appendChild(m)}
-      else{body.classList.remove("wide");if(lcol.parentNode===body){body.removeChild(lcol);body.removeChild(rcol)}body.appendChild(cap);body.appendChild(stg);main0.insertBefore(bar,body);bar.appendChild(dots);var tp=document.querySelector(".top");if(m&&tp&&m.parentNode!==tp)tp.appendChild(m)}
+      if(wide){body.classList.add("wide");body.appendChild(lcol);body.appendChild(rcol);lcol.appendChild(dots);lcol.appendChild(cap);lcol.appendChild(mnote);rcol.appendChild(bar);rcol.appendChild(stg);if(m&&m.parentNode!==bar)bar.appendChild(m)}
+      else{body.classList.remove("wide");if(lcol.parentNode===body){body.removeChild(lcol);body.removeChild(rcol)}body.appendChild(cap);body.appendChild(mnote);body.appendChild(stg);main0.insertBefore(bar,body);bar.appendChild(dots);var tp=document.querySelector(".top");if(m&&tp&&m.parentNode!==tp)tp.appendChild(m)}
       alignTop();reserve()}
     function alignTop(){lcol.style.paddingTop="";if(!body.classList.contains("wide"))return;var d=stg.getBoundingClientRect().top-lcol.getBoundingClientRect().top;if(d>0)lcol.style.paddingTop=d+"px"}
     layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignTop);window.addEventListener("resize",layout);reserve();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);show(0,true);mark();if(playing)schedule();if(cfg.onPlay)cfg.onPlay(playing);
