@@ -529,7 +529,7 @@ var STEPS=[
  {t:'Summary',c:CP[5][0]+'. '+CP[5][1]}
 ];
 STEPS.forEach(function(s,i){var e=ST[i+2]!=null?ST[i+2]:total;s.ms=i<4?Math.max(3000,(e-ST[i+1])*1000):9000;s.cms=s.ms});
-Anim.start({title:'Cellular respiration',back:'../',steps:STEPS,
+Anim.start({title:'Cellular respiration',aspect:1000/670,back:'../',steps:STEPS,
   onPlay:function(p){playing=p},
   apply:function(i,inst){
     var far=Math.abs(T-ST[i+1])>0.7;

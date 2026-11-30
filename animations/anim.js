@@ -15,7 +15,7 @@
   function el(tag,attrs,txt){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
   window.Anim={reduced:reduced,speed:1,cont:false,
   start:function(cfg){
-    if(sysRed&&!forceOn){var tp=document.querySelector(".top");if(tp){var mb=document.createElement("button");mb.type="button";mb.className="motionbtn";mb.textContent="Motion is off on this device. Tap to turn it on";mb.addEventListener("click",function(){try{sessionStorage.setItem("bio20-anim-motion","on")}catch(e){}location.href=location.pathname+"?motion=on"});tp.appendChild(mb)}}
+    if(sysRed&&!forceOn){var tp=document.querySelector(".top");if(tp){var mb=document.createElement("button");mb.type="button";mb.className="motionbtn";mb.textContent="Motion is off. Tap to turn it on";mb.addEventListener("click",function(){try{sessionStorage.setItem("bio20-anim-motion","on")}catch(e){}location.href=location.pathname+"?motion=on"});tp.appendChild(mb);window.__mb=mb}}
     
     var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
     document.title=cfg.title;
@@ -40,7 +40,7 @@
     S.forEach(function(s){var li=el("li",{});var b=el("b",{},s.t+". ");li.appendChild(b);li.appendChild(document.createTextNode(s.c+(s.x?" "+s.x:"")));ol.appendChild(li)});
     function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
     var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
-    var body=el("div",{class:"body"});if(stg&&cap){stg.parentNode.insertBefore(body,stg);body.appendChild(cap);body.appendChild(stg)}
+    var body=el("div",{class:"body"});if(stg){var sv0=stg.querySelector("svg");if(sv0&&sv0.viewBox&&sv0.viewBox.baseVal&&sv0.viewBox.baseVal.height)stg.style.setProperty("--ar",String(cfg.aspect||sv0.viewBox.baseVal.width/sv0.viewBox.baseVal.height))}if(stg&&cap){stg.parentNode.insertBefore(body,stg);body.appendChild(cap);body.appendChild(stg)}
     var sov=el("button",{type:"button",class:"startbtn","aria-label":"Play the animation"},"\u25B6  Press Play to start");
     if(stg)stg.appendChild(sov);
     function hideStart(){if(sov.parentNode){sov.parentNode.removeChild(sov)}}
@@ -77,7 +77,7 @@
       if(e.target&&/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
       if(e.key==="ArrowRight"){e.preventDefault();bNext.click()}else if(e.key==="ArrowLeft"){e.preventDefault();bPrev.click()}
       else if(e.key===" "&&!/^(BUTTON|SUMMARY|A)$/.test(e.target.tagName)){e.preventDefault();bPlay.click()}});
-    reserve();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);show(0,true);mark();if(playing)schedule();if(cfg.onPlay)cfg.onPlay(playing);
+    function placeMb(){var m=window.__mb;if(!m)return;var wide=innerWidth>=900;var dest=wide?document.querySelector(".bar"):document.querySelector(".top");if(dest&&m.parentNode!==dest)dest.appendChild(m)}placeMb();window.addEventListener("resize",placeMb);reserve();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);show(0,true);mark();if(playing)schedule();if(cfg.onPlay)cfg.onPlay(playing);
     Anim.go=go;Anim.pause=pause;
   }};
 })();
