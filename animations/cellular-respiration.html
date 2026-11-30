@@ -102,7 +102,8 @@ bg.innerHTML=
  `<rect x="10" y="40" width="980" height="670" rx="80" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
  `<rect x="16" y="46" width="968" height="658" rx="74" fill="none" stroke="#f3cfc3" stroke-width="5"/>`+
  `<rect x="22" y="52" width="956" height="646" rx="68" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
-  `<text class="lblg" x="42" y="86" font-size="15">CYTOSOL</text><text class="lblg" x="42" y="102" font-size="13.5">Glycolysis</text>`+
+  `<rect x="232" y="58" width="172" height="70" rx="10" fill="#fff" fill-opacity=".75" stroke="#8fb5a2" stroke-width="2"/><text class="lblg" x="318" y="73" text-anchor="middle" font-size="12">CO₂ released (waste)</text>`+
+ `<text class="lblg" x="42" y="86" font-size="15">CYTOSOL</text><text class="lblg" x="42" y="102" font-size="13.5">Glycolysis</text>`+
  /* pool */
  `<rect x="24" y="488" width="952" height="202" rx="22" fill="#e6efe8" stroke="#8fb5a2" stroke-width="2"/>`+
  `<text class="lblg" x="42" y="509" font-size="13">POOL OF USABLE MOLECULES</text>`+
@@ -314,7 +315,7 @@ const mile=()=>{if(rec)rec.m.push(T)};
 
 /* ---------- the story ---------- */
 function toQueue(p,route){const i=S.qn++;const q=S.queue[i]={p};go(p,[...route,[676+30*(i%2),256+17*(i>>1)]],150,()=>{p.bob=2});return q}
-function co2out(x,y,via,key){const c=mk('co2',x,y);stat('co2',1);if(key)stat(key,1);go(c,via,110,()=>vanish(c))}
+function co2out(x,y,via,key){const c=mk('co2',x,y);stat('co2',1);if(key)stat(key,1);const i=(S.cn=(S.cn||0)+1)-1,k=i%6,sx=258+50*(k%3),sy=88+24*Math.floor(k/3);go(c,[...via.slice(0,-1),[sx,sy]],110,()=>{c.nl=true;c.bob=0;draw(c)})}
 function addP(p,i){p.extra.push(ptag(-27,i?14:-14));draw(p);p.s=1.25;tw(p,{s:1},0.25)}
 
 function story(){
@@ -483,7 +484,7 @@ function checkEnd(){
 /* ---------- control ---------- */
 function reset(){
   T=0;events=[];tweens=[];evN=0;parts.forEach(p=>p.g.remove());parts=[];gP.innerHTML='';gFx.innerHTML='';rs=20240611;
-  S={qn:0,queue:[],lumen:[],syn:0,rot:0,spin:false,stat:{}};
+  S={cn:0,qn:0,queue:[],lumen:[],syn:0,rot:0,spin:false,stat:{}};
   ring={busy:false,queue:[],turns:0};
   showStats();initBins();story();
 }
@@ -520,13 +521,13 @@ function frame(now){
   if(playing&&!isDone()){var rem=dt/Anim.speed;while(rem>1e-6){var d=Math.min(rem,1/30);update(d);rem-=d}}
   flush();requestAnimationFrame(frame)}
 var CP=CAPS;
-var EX='Extra: the enzymes, the pool of molecules and the counts are not on the slides.';
+var EX='Extra: the enzymes and the pool of molecules are not on the exam';
 var STEPS=[
- {t:'Glycolysis',c:CP[1][0],x:EX},
- {t:'Pyruvate oxidation',c:CP[2][0]+'. '+CP[2][1],x:EX},
- {t:'Citric acid cycle',c:CP[3][0]+'. '+CP[3][1],x:EX},
- {t:'Electron transport chain and ATP synthase',c:CP[4][0]+'. '+CP[4][1]+'. '+CP[4][2],x:EX},
- {t:'Summary',c:CP[5][0]+'. '+CP[5][1]}
+ {t:'Glycolysis',c:[CP[1][0]],x:EX},
+ {t:'Pyruvate oxidation',c:[CP[2][0],CP[2][1]],x:EX},
+ {t:'Citric acid cycle',c:[CP[3][0],CP[3][1]],x:EX},
+ {t:'Electron transport chain and ATP synthase',c:[CP[4][0],CP[4][1],CP[4][2]],x:EX},
+ {t:'Summary',c:[CP[5][0],CP[5][1]]}
 ];
 STEPS.forEach(function(s,i){var e=ST[i+2]!=null?ST[i+2]:total;s.ms=i<4?Math.max(3000,(e-ST[i+1])*1000):9000;s.cms=s.ms});
 Anim.start({title:'Cellular respiration',aspect:1000/670,back:'../',steps:STEPS,

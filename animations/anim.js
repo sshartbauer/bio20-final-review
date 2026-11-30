@@ -45,13 +45,13 @@
     sov.addEventListener("click",function(){hideStart();play()});
     cap.setAttribute("data-pos",cfg.capPos||"top");
     cap.setAttribute("data-pos","top");cap.style.cursor="default";
+    function bullets(c){if(Array.isArray(c))return c.filter(Boolean);return String(c||"").split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean)}
+    function fillCap(tt,c,i){tt.textContent="";tt.appendChild(el("span",{class:"stepoval"},(i+1)+" of "+S.length));tt.appendChild(document.createTextNode(" "+S[i].t));c.textContent="";if(Anim.cont)return;var ul=el("ul",{class:"capl"});bullets(S[i].c).forEach(function(b){ul.appendChild(el("li",{},b))});c.appendChild(ul);if(S[i].x)c.appendChild(el("p",{class:"extra"},S[i].x))}
     /* keep the top of the stage free for the caption, sized to the tallest caption, so it never covers the diagram and nothing shifts between steps */
-    function reserve(){if(!stg)return;cap.style.minHeight="";if(innerWidth>=900)return;var cl=cap.cloneNode(false);cl.style.cssText="visibility:hidden;pointer-events:none;opacity:1;animation:none;min-height:0";cl.className="";var a=el("p",{class:"capt"}),b=el("p",{class:"capc"});cl.appendChild(a);cl.appendChild(b);body.insertBefore(cl,cap);var m=0;S.forEach(function(st){a.textContent="";a.appendChild(el("span",{class:"stepoval"},S.length+" of "+S.length));a.appendChild(document.createTextNode(" "+st.t));b.textContent=Anim.cont?"":st.c+(st.x?" "+st.x:"");m=Math.max(m,cl.offsetHeight)});body.removeChild(cl);cap.style.minHeight=m+"px"}
+    function reserve(){if(!stg)return;cap.style.minHeight="";if(innerWidth>=900)return;var cl=cap.cloneNode(false);cl.style.cssText="visibility:hidden;pointer-events:none;opacity:1;animation:none;min-height:0";cl.className="";var a=el("p",{class:"capt"}),b=el("p",{class:"capc"});cl.appendChild(a);cl.appendChild(b);body.insertBefore(cl,cap);var m=0;S.forEach(function(st,ix){fillCap(a,b,ix);m=Math.max(m,cl.offsetHeight)});body.removeChild(cl);cap.style.minHeight=m+"px"}
     
     function setText(i){
-      var tt=$("t");tt.textContent="";var pl=el("span",{class:"stepoval"},(i+1)+" of "+S.length);tt.appendChild(pl);tt.appendChild(document.createTextNode(" "+S[i].t));
-      var c=$("c");c.textContent=Anim.cont?"":S[i].c;
-      if(!Anim.cont&&S[i].x){var x=el("span",{class:"extra"}," "+S[i].x);c.appendChild(x)}
+      fillCap($("t"),$("c"),i);
       cap.classList.remove("flash");void cap.offsetWidth;cap.classList.add("flash")
     }
     function show(i,instant){

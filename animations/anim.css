@@ -56,3 +56,4 @@ details li{margin:0 0 8px}
 .bar .motionbtn{margin-left:auto;flex:0 0 auto}
 @media (min-width:900px){main{max-width:none}.body.wide{flex-direction:row;gap:12px;align-items:stretch}.lcol{flex:0 0 420px;width:420px;display:flex;flex-direction:column;gap:10px;min-height:0}.lcol .dots{flex:0 0 auto;justify-content:center}.lcol #cap{flex:0 0 auto;width:100%;max-height:none;font-size:1.08em}.rcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;min-height:0}.rcol .bar{justify-content:center;position:relative}.rcol .bar .motionbtn{position:absolute;right:0;margin:0}.rcol .stage{flex:1 1 0;height:auto;width:auto;max-width:none;aspect-ratio:auto}}
 @media (min-width:900px){.rcol .bar,.lcol .dots,.lcol #cap{order:0}.rcol .stage{order:1}.lcol .dots{order:0}.lcol #cap{order:1}}
+.capl{margin:2px 0 0;padding-left:1.2em}.capl li{margin:0 0 3px}#c .extra,.capc .extra{display:block;margin:6px 0 0;font-size:.95em}
