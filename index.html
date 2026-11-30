@@ -572,6 +572,13 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .animlink{margin:8px 0 12px}.animlink .btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:#ff9f1c;color:#000;border:3px solid #000;border-radius:16px;font-weight:700;padding:10px 16px;min-height:44px;box-shadow:0 3px 0 #000}.animlink .btn:before{content:"\25B6";font-size:.9em}.animlink .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 .animlink .opennote{display:block;margin:4px 0 0 4px;font-size:.85em;color:var(--muted,inherit)}
+
+.animbox{float:right;clear:right;margin:0 0 10px 14px;padding:10px 12px 12px;max-width:260px;background:rgba(255,159,28,.22);border:2px solid #ff9f1c;border-radius:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.animbox b{font-size:.9em;text-align:center;line-height:1.2}
+.animpill{display:block;text-align:center;text-decoration:none;background:#ff9f1c;color:#000;border:3px solid #000;border-radius:999px;font-weight:700;padding:8px 14px;min-height:40px;box-shadow:0 3px 0 #000}
+.animpill:before{content:"\25B6\00a0";font-size:.85em}
+.animpill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:600px){.animbox{float:none;max-width:none;margin:0 0 12px}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1524,12 +1531,14 @@ function only(id){sel.clear();sel.add(id);saveSel();renderFilters();deck=null;qs
 
 /* ===== notes ===== */
 function noteHTML(t){
-  let out="",open=false;
+  let out="",open=false;const anims=[];
   const close=()=>{if(open){out+="</ul>";open=false}};
   t.notes.forEach(n=>{
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
-    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)out+=`<p class="animlink"><a class="btn primary" href="animations/${n.anim[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${n.anim[1]} (opens in a new tab)">Watch the animation: ${n.anim[1]}</a><span class="opennote">(Opens in a new tab)</span></p>`}
-  });close();return out;
+    else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)anims.push(n.anim)}
+  });close();
+  if(anims.length){const seen=new Set();out=`<aside class="animbox"><b>Animations (open in new tab)</b>`+anims.filter(a=>!seen.has(a[0]+a[1])&&seen.add(a[0]+a[1])).map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${a[1]} (opens in a new tab)">${a[1].replace(/ \(extra\)$/,"")}</a>`).join("")+`</aside>`+out}
+  return out;
 }
 let openT=new Set(P.fold||[]);
 function renderNotes(){
