@@ -42,3 +42,5 @@ details li{margin:0 0 8px}
 @media (max-height:720px) and (max-width:759px){.dots{display:none}h1{display:none}.ctl button,.ctl select{min-height:40px}main{gap:4px}}
 @media (max-width:759px){#cap{padding:5px 8px}#t{font-size:.95em}#c{font-size:.85em}}
 .ctl{order:1}.dots{order:2}.stage{order:3}details{order:4}
+.startbtn{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:4;font:700 1.15em Carlito,Calibri,sans-serif;color:#000;background:#ffd166;border:3px solid #1f2937;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.startbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}

@@ -13,13 +13,13 @@
   function el(tag,attrs,txt){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
   window.Anim={reduced:reduced,speed:1,
   start:function(cfg){
-    var S=cfg.steps,cur=0,playing=!reduced,timer=null,wrapping=false;
+    var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
     document.title=cfg.title;
     $("ttl").textContent=cfg.title;
     var back=$("back");back.href=cfg.back||"./";
     /* controls */
     var ctl=$("ctl");
-    var bPrev=el("button",{type:"button",id:"prev"},"Back"),bPlay=el("button",{type:"button",id:"play"},playing?"Pause":"Play"),bNext=el("button",{type:"button",id:"next"},"Next");
+    var bPrev=el("button",{type:"button",id:"prev"},"Back"),bPlay=el("button",{type:"button",id:"play"},"Play"),bNext=el("button",{type:"button",id:"next"},"Next");
     var sel=el("select",{id:"spd","aria-label":"Speed"});
     SPEEDS.forEach(function(s,i){var o=el("option",{value:s[1]},s[0]);if(i===1)o.selected=true;sel.appendChild(o)});
     [bPrev,bPlay,bNext,sel].forEach(function(b){ctl.appendChild(b)});
@@ -31,6 +31,10 @@
     function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
     var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
     if(stg&&cap&&cap.parentNode!==stg){stg.appendChild(cap)}
+    var sov=el("button",{type:"button",class:"startbtn","aria-label":"Play the animation"},"\u25B6  Press Play to start");
+    if(stg)stg.appendChild(sov);
+    function hideStart(){if(sov.parentNode){sov.parentNode.removeChild(sov)}}
+    sov.addEventListener("click",function(){hideStart();play()});
     cap.setAttribute("data-pos",cfg.capPos||"top");
     cap.title="Tap to move the caption";
     cap.addEventListener("click",function(){cap.setAttribute("data-pos",cap.getAttribute("data-pos")==="top"?"bottom":"top")});
@@ -47,11 +51,11 @@
     }
     function delay(i){return (S[i].ms||5200)*Anim.speed}
     function schedule(){clearTimeout(timer);clearTimeout(ot);if(!playing)return;var dl=delay(cur);if(!reduced&&dl>2500)ot=setTimeout(function(){if(playing)cap.style.opacity=0},dl-700);timer=setTimeout(function(){timer=null;if(!playing)return;if(cur<S.length-1)go(cur+1);else wrap()},delay(cur))}
-    function go(i){clearTimeout(timer);timer=null;wrapping=false;cur=i;show(i,false);mark();schedule()}
+    function go(i){hideStart();clearTimeout(timer);timer=null;wrapping=false;cur=i;show(i,false);mark();schedule()}
     function wrap(){wrapping=true;var st=document.querySelector(".stage");st.style.transition="opacity .4s";st.style.opacity=0;
       setTimeout(function(){if(!wrapping)return;cur=0;show(0,true);mark();st.style.opacity=1;wrapping=false;schedule()},reduced?20:450)}
     function pause(){playing=false;clearTimeout(timer);timer=null;bPlay.textContent="Play";if(cfg.onPlay)cfg.onPlay(false)}
-    function play(){playing=true;bPlay.textContent="Pause";schedule();if(cfg.onPlay)cfg.onPlay(true)}
+    function play(){hideStart();playing=true;bPlay.textContent="Pause";schedule();if(cfg.onPlay)cfg.onPlay(true)}
     bPlay.addEventListener("click",function(){playing?pause():play()});
     bNext.addEventListener("click",function(){pause();if(cur<S.length-1)go(cur+1);else go(0)});
     bPrev.addEventListener("click",function(){pause();if(cur>0)go(cur-1)});
