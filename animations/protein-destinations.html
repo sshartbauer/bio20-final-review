@@ -12,7 +12,7 @@
 svg text{font-family:Carlito,Calibri,sans-serif}
 .lab{font-size:15px;font-weight:700;fill:#000;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
 .sm{font-size:13px;fill:#111;font-weight:700}
-
+.ctf{animation:ctfl 2.4s linear 1}@keyframes ctfl{0%,100%{fill:#000}8%,24%,41%,58%,75%,92%{fill:#d32f2f}16%,33%,50%,66%,83%{fill:#000}}:root[data-motion="reduce"] .ctf{animation:none}
 </style>
 </head>
 <body>
@@ -37,7 +37,7 @@ mk("rect",{x:0,y:0,width:900,height:520,fill:"#fbf6ee"},svg);
 mk("rect",{x:20,y:40,width:728,height:440,rx:60,fill:"#fffdf7",stroke:"#8b5e3c","stroke-width":5},svg);
 mk("rect",{x:736,y:40,width:12,height:440,fill:"#8b5e3c"},svg);
 Scene.txt(svg,824,70,"Blood","lab","middle");
-var ctt=Scene.txt(svg,384,28,"Eukaryotic cell","lab","middle","cttxt");ctt.style.cssText="font-size:24px;font-weight:800";
+var ctt=Scene.txt(svg,384,28,"Eukaryotic cell","lab","middle","cttxt");ctt.style.cssText="font-size:24px;font-weight:800";new MutationObserver(function(){ctt.classList.remove("ctf");void ctt.getBoundingClientRect();ctt.classList.add("ctf")}).observe(ctt,{childList:true,characterData:true,subtree:true});
 mk("circle",{cx:782,cy:452,r:9,fill:"#ffe08a",stroke:"#b8860b","stroke-width":2},svg);Scene.txt(svg,796,457,"= glucose","sm","start");
 Scene.txt(svg,420,70,"Cytosol","sm","middle");
 mk("ellipse",{cx:140,cy:215,rx:105,ry:100,fill:"#e4d9f5",stroke:"#6b4fa0","stroke-width":3},svg);
