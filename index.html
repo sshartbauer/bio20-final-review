@@ -577,9 +577,9 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 
 .animlink .opennote{display:block;margin:4px 0 0 4px;font-size:.85em;color:var(--muted,inherit)}
 
-.animbox{float:right;clear:right;margin:11px 0 10px 14px;padding:10px 12px 12px;max-width:260px;background:rgba(255,159,28,.22);border:2px solid #ff9f1c;border-radius:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.animbox{float:right;clear:right;margin:11px 0 10px 14px;padding:10px 12px 12px;max-width:260px;background:color-mix(in srgb,var(--anim,#ff9f1c) 22%,transparent);border:2px solid var(--anim,#ff9f1c);border-radius:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .animbox b{font-size:.9em;text-align:center;line-height:1.2}
-.animpill{display:block;text-align:center;text-decoration:none;background:#ff9f1c;color:#000;border:3px solid #000;border-radius:999px;font-weight:700;padding:8px 14px;min-height:40px;box-shadow:0 3px 0 #000}
+.animpill{display:block;text-align:center;text-decoration:none;background:var(--anim,#ff9f1c);color:var(--anim-ink,#000);border:3px solid var(--anim-ink,#000);border-radius:999px;font-weight:700;padding:8px 14px;min-height:40px;box-shadow:0 3px 0 var(--anim-ink,#000)}
 .animpill:before{content:"\25B6\00a0";font-size:.85em}
 .animpill:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:600px){.animbox{float:none;max-width:none;margin:11px 0 12px}}
@@ -2340,7 +2340,8 @@ const CHANGELOG=[
   "Animation players have a speed menu: reverse at 0.25x, then 0.25x to 2x in steps of 0.25, or Continuous. The caption box has more space above and below the bullets.",
   "Six new animations: Transcription to translation (slide 24 example, with the ribosome moving along the mRNA), Point mutations (silent, missense, nonsense), ETC and ATP synthase, Light reactions, Calvin cycle, and Protein destinations (free versus bound ribosomes, insulin secretion). Captions follow the slide wording.",
   "Animations can now show a Key (not on the exam) under the caption on the left. The electron transport chain key explains Q (ubiquinone) and cyt c (cytochrome c), and the Na+/K+ pump key explains the water droplets and splash. In the electron transport chain, the electrons now travel to oxygen, join with the H+ there, and then H2O forms.",
-  "The Protein destinations animation now has a cell title (Eukaryotic cell, then Pancreas beta cell and Pancreas alpha cell) and shows insulin sending glucose into the cell, then glucagon sending glucose back out into the blood."
+  "The Protein destinations animation now has a cell title (Eukaryotic cell, then Pancreas beta cell and Pancreas alpha cell) and shows insulin sending glucose into the cell, then glucagon sending glucose back out into the blood.",
+  "The orange Animations box on the notes now follows the theme: it uses the brightest of the current theme's colors (including Kim's, Tommy's and the other named palettes, and the muted low stim colors) instead of always being orange."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[
@@ -2618,4 +2619,20 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(!b)return;
   if(b.dataset.rv==="name")b.outerHTML='<b>Seanna Hartbauer</b>';
   else{const m=["ssegatti","gmail.com"].join("@");b.outerHTML='<a href="mailto:'+m+'">'+m+'</a>'}});
+
+/* Animations box color: the brightest of the current theme's accent and chart colors */
+(function(){
+  var root=document.documentElement,probe=document.createElement("span");probe.style.display="none";document.body.appendChild(probe);
+  function rgb(v){probe.style.color="";probe.style.color=v;var m=getComputedStyle(probe).color.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):null}
+  function lum(a){var f=a.map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]}
+  function sync(){
+    var cs=getComputedStyle(root),best=null,bl=-1;
+    ["--accent","--c1","--c2","--c3","--c4","--c5","--c6"].forEach(function(k){var v=cs.getPropertyValue(k).trim();if(!v)return;var a=rgb(v);if(!a)return;var l=lum(a);if(l>bl){bl=l;best={v:v,a:a}}});
+    if(!best)return;
+    var ink=bl>.18?"#000":"#fff";
+    if(root.style.getPropertyValue("--anim")!==best.v)root.style.setProperty("--anim",best.v);
+    if(root.style.getPropertyValue("--anim-ink")!==ink)root.style.setProperty("--anim-ink",ink)}
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-theme","data-mode","style","class"]});
+  sync();
+})();
 </script></body></html>

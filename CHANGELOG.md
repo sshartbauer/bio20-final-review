@@ -11,6 +11,7 @@
 - Six new animations: Transcription to translation (slide 24 example, with the ribosome moving along the mRNA), Point mutations (silent, missense, nonsense), ETC and ATP synthase, Light reactions, Calvin cycle, and Protein destinations (free versus bound ribosomes, insulin secretion). Captions follow the slide wording.
 - Animations can now show a Key (not on the exam) under the caption on the left. The electron transport chain key explains Q (ubiquinone) and cyt c (cytochrome c), and the Na+/K+ pump key explains the water droplets and splash. In the electron transport chain, the electrons now travel to oxygen, join with the H+ there, and then H2O forms.
 - The Protein destinations animation now has a cell title (Eukaryotic cell, then Pancreas beta cell and Pancreas alpha cell) and shows insulin sending glucose into the cell, then glucagon sending glucose back out into the blood.
+- The orange Animations box on the notes now follows the theme: it uses the brightest of the current theme's colors (including Kim's, Tommy's and the other named palettes, and the muted low stim colors) instead of always being orange.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
