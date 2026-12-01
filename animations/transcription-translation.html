@@ -42,7 +42,7 @@ mk("rect",{x:0,y:-60,width:900,height:620,fill:"#fdf1e1"},svg);
 mk("rect",{id:"ttbox",x:300,y:-52,width:300,height:48,rx:14,fill:"none",stroke:"#00e054","stroke-width":5,opacity:0},svg);
 var xtl=Scene.txt(svg,450,-18,"Transcription","lab","middle","xtl");xtl.style.cssText="font-size:34px;font-weight:800";
 new MutationObserver(function(){var b=document.getElementById("ttbox");b.classList.remove("tfl");void b.getBoundingClientRect();b.classList.add("tfl")}).observe(xtl,{childList:true,characterData:true,subtree:true});
-mk("rect",{x:20,y:20,width:860,height:172,rx:44,fill:"#f1e8fa",stroke:"#6b4c9a","stroke-width":3},svg);
+mk("rect",{x:20,y:20,width:860,height:150,rx:40,fill:"#f1e8fa",stroke:"#6b4c9a","stroke-width":3},svg);
 Scene.txt(svg,862,48,"Nucleus","lab","end");Scene.txt(svg,880,546,"Cytoplasm","lab","end");
 /* DNA */
 var i;
@@ -67,12 +67,13 @@ for(i=0;i<4;i++){var g=mk("g",{id:"t"+i,class:"m"},svg);
   [[48,"5′"],[-48,"3′"]].forEach(function(q){var e=Scene.txt(g,q[0],-41,q[1],"lab","middle");e.style.cssText="font-size:20px;font-weight:800;fill:#b3261e";e.setAttribute("dominant-baseline","central")});
   for(var j=0;j<3;j++){var cc=MR[i*3+j];if(i===3&&false)cc="U";var an={A:"U",U:"A",G:"C",C:"G"}[cc];var b=Scene.box(g,null,an,40,26,Scene.col[an==="U"?"U":an],16,null,"");b.removeAttribute("id");pos(b,(j-1)*43.2,0)}
   var a=Scene.mk("g",{id:"aa"+i,class:"m"},svg);mk("circle",{r:23,fill:AAC[i],stroke:"#333","stroke-width":2.5},a);Scene.txt(a,0,0,AAN[i],"sm","middle").setAttribute("dominant-baseline","central")}
-for(i=0;i<3;i++)mk("line",{id:"b"+i,class:"m",x1:150+62*i+23,y1:264,x2:150+62*(i+1)-23,y2:264,stroke:"#333","stroke-width":5,"stroke-linecap":"round"},svg);
+for(i=0;i<3;i++)mk("line",{id:"b"+i,class:"m",x1:150+62*i+23,y1:290,x2:150+62*(i+1)-23,y2:290,stroke:"#333","stroke-width":5,"stroke-linecap":"round"},svg);
 var pl=Scene.mk("g",{id:"ptlab",class:"m"},svg);var plt=Scene.txt(pl,0,0,"Growing polypeptide","lab","start");plt.id="ptt";
 var lg=mk("g",{id:"leg",class:"m"},svg);
-[["#c9b6e8","Large subunit"],["#eab6d6","Small subunit"],["#cfe9d6","tRNA"]].forEach(function(l,k){mk("rect",{x:0,y:k*24,width:16,height:16,rx:3,fill:l[0],stroke:"#444","stroke-width":1.5},lg);Scene.txt(lg,24,k*24+13,l[1],"sm","start")});
+[["#c9b6e8","Large subunit"],["#eab6d6","Small subunit"],["#cfe9d6","tRNA"]].forEach(function(l,k){mk("rect",{x:0,y:k*26,width:18,height:18,rx:3,fill:l[0],stroke:"#444","stroke-width":1.5},lg);var lt=Scene.txt(lg,26,k*26+14,l[1],"sm","start");lt.style.fontSize="16px"});
+[[212,323,300,378,"att1"],[274,323,425,378,"att2"],[336,323,555,378,"att3"]].forEach(function(q){mk("line",{id:q[4],class:"m",x1:q[0],y1:q[1],x2:q[2],y2:q[3],stroke:"#333","stroke-width":4,"stroke-dasharray":"2 7","stroke-linecap":"round"},svg)});
 /* states */
-var init={mr:{x:70,y:142,sc:1,o:1},mrlab:{x:452,y:146,o:0},pol:{x:46,y:108,o:0},rs:{x:238,y:570,o:0},rl:{x:238,y:376,o:0},ptlab:{x:150,y:232,o:0},leg:{x:680,y:206,o:0}};
+var init={att1:{o:0},att2:{o:0},att3:{o:0},mr:{x:70,y:142,sc:1,o:0},mrlab:{x:482,y:146,o:0},pol:{x:46,y:108,o:0},rs:{x:238,y:570,o:0},rl:{x:238,y:376,o:0},ptlab:{x:150,y:238,o:0},leg:{x:680,y:206,o:0}};
 for(i=0;i<15;i++)init["ml"+i]={x:24*i,y:0,o:0};
 for(i=0;i<5;i++)init["cod"+i]={o:0};
 for(i=0;i<4;i++){init["t"+i]={x:X(i)+120,y:250,o:0};init["aa"+i]={x:X(i)+80,y:166,o:0}}
@@ -81,18 +82,18 @@ function ribs(x,extra){return {rs:Object.assign({x:x,y:504,o:1,d:0},extra&&extra
 function mrl(js,d0){var o={};js.forEach(function(j,n){o["ml"+j]={o:1,d:d0+n*0.085}});return o}
 var S=[
 {t:"The gene in DNA",c:["A gene is a region of DNA that contains information to make a functional molecule, typically a protein or RNA.","The template strand is the DNA strand that is transcribed into mRNA.","The non-template (coding) strand is not transcribed."],x:"Extra: this is the practice sequence from the point mutations slide.",s:{}},
-{t:"Transcription begins",c:["Transcription is synthesis of mRNA from DNA.","RNA polymerase II transcribes protein-coding genes into mRNA."],x:"Extra: RNA polymerase I makes rRNA and RNA polymerase III makes tRNA.",s:Object.assign({pol:{x:94,o:1,d:0},mrlab:{o:1}},mrl([0,1],.3))},
-{t:"mRNA is built from the template",c:["RNA polymerase reads the template strand and builds the mRNA.","The mRNA is complementary to the template strand, so it matches the coding strand with U in place of T.","It reads 5′ to 3′ as the reverse complement of the template."],s:Object.assign({pol:{x:70+24*14+24,d:0}},mrl([2,3,4,5,6,7,8,9,10,11,12,13,14],0))},
+{t:"Transcription begins",c:["Transcription is synthesis of mRNA from DNA.","RNA polymerase II transcribes protein-coding genes into mRNA."],x:"Extra: RNA polymerase I makes rRNA and RNA polymerase III makes tRNA.",s:Object.assign({mr:{o:1},pol:{x:94,o:1,d:0},mrlab:{o:1}},mrl([0,1],.3))},
+{t:"mRNA is built from the template",c:["RNA polymerase reads the template strand and builds the mRNA.","The mRNA is complementary to the template strand, so it matches the coding strand with U in place of T.","It reads 5′ to 3′ as the reverse complement of the template."],s:Object.assign({pol:{x:392,d:0}},mrl([2,3,4,5,6,7,8,9,10,11,12,13,14],0))},
 {t:"mRNA leaves the nucleus",c:["DNA is transcribed into RNA.","The mRNA then moves to the cytoplasm, where it interacts with the cell’s protein-synthesizing machinery."],s:{pol:{o:0,d:0},mrlab:{x:20,y:486,o:1,d:.4},mr:{x:130,y:480,sc:1.8,d:.2}}},
 {t:"The ribosome binds the mRNA",c:["Ribosomes carry out protein synthesis.","Ribosomal RNAs (rRNAs) and proteins make up the large and small subunits.","The small subunit facilitates codon-anticodon coupling during protein synthesis.","mRNA has a codon triplet."],x:"Extra: these are free ribosomes in the cytosol. A protein that is secreted or goes to a membrane is made on the ER instead.",s:Object.assign({xtl:{txt:"Translation"},cod0:{o:1},cod1:{o:1},cod2:{o:1},cod3:{o:1},cod4:{o:1},leg:{o:1,d:.5}},ribs(238,{rl:{d:.8}}))},
 {t:"tRNA pairs with codon 1",c:["Translation requires transfer RNA (tRNA). tRNAs are RNA molecules that carry amino acids.","Each tRNA carries a specific amino acid on its 3′ end.","tRNA has an anticodon triplet that base-pairs with a complementary codon on mRNA."],x:"Extra: here the codon CCC pairs with the anticodon GGG, and the tRNA carries proline (Pro).",s:{t0:{x:X(0),y:440,o:1,d:0},aa0:{x:X(0)-40,y:356,o:1,d:0}}},
 {t:"tRNA pairs with codon 2",c:["The next tRNA brings its amino acid.","tRNA molecules translate mRNA messages into amino acids using codon-anticodon pairing."],x:"Extra: UGU pairs with ACA, and this tRNA carries cysteine (Cys).",s:{t1:{x:X(1),y:440,o:1,d:0},aa1:{x:X(1)-40,y:356,o:1,d:0}}},
-{t:"A peptide bond forms",c:["rRNAs catalyze the peptide bond between two amino acids.","tRNA transfers amino acids to the growing polypeptide in the ribosome."],x:"Extra: the first tRNA leaves, and the polypeptide grows by one amino acid.",s:{aa0:{x:150,y:264,d:0},aa1:{x:212,y:264,d:0},b0:{o:1,d:.9},ptlab:{o:1,d:.4},t0:{x:X(0)-90,y:330,o:0,d:.3}}},
+{t:"A peptide bond forms",c:["rRNAs catalyze the peptide bond between two amino acids.","tRNA transfers amino acids to the growing polypeptide in the ribosome."],x:"Extra: the first tRNA leaves, and the polypeptide grows by one amino acid.",s:{aa0:{x:150,y:290,d:0},aa1:{x:212,y:290,d:0},b0:{o:1,d:.9},att1:{o:1,d:1.2},ptlab:{o:1,d:.4},t0:{x:X(0)-90,y:330,o:0,d:.3}}},
 {t:"The ribosome moves to codon 3",c:["The ribosome moves along the mRNA to the next codon.","A new tRNA pairs with the codon."],x:"Extra: AAA pairs with UUU, and this tRNA carries lysine (Lys).",s:Object.assign({t2:{x:X(2),y:440,o:1,d:.6},aa2:{x:X(2)-40,y:356,o:1,d:.6}},ribs(367.6))},
-{t:"The chain grows",c:["The peptide bond adds the third amino acid to the polypeptide.","The tRNA that no longer pairs leaves the ribosome."],s:{aa2:{x:274,y:264,d:0},b1:{o:1,d:.9},t1:{x:X(1)-90,y:330,o:0,d:.3}}},
+{t:"The chain grows",c:["The peptide bond adds the third amino acid to the polypeptide.","The tRNA that no longer pairs leaves the ribosome."],s:{aa2:{x:274,y:290,d:0},b1:{o:1,d:.9},att1:{o:0},att2:{o:1,d:1.2},t1:{x:X(1)-90,y:330,o:0,d:.3}}},
 {t:"The ribosome moves to codon 4",c:["The ribosome moves along the mRNA again.","The next tRNA pairs with its codon."],x:"Extra: GGG pairs with CCC, and this tRNA carries glycine (Gly).",s:Object.assign({t3:{x:X(3),y:440,o:1,d:.6},aa3:{x:X(3)-40,y:356,o:1,d:.6}},ribs(497.2))},
-{t:"The chain grows again",c:["The fourth amino acid joins the polypeptide."],s:{aa3:{x:336,y:264,d:0},b2:{o:1,d:.9},t2:{x:X(2)-90,y:330,o:0,d:.3}}},
-{t:"Stop codon: the polypeptide is released",c:["The ribosome reaches a stop codon.","Translation ends and the polypeptide is released.","The amino acid sequence is Pro-Cys-Lys-Gly."],x:"Extra: no tRNA pairs with a stop codon. This matches the slide 24 practice answer, Pro-Cys-Lys-Gly-Stop.",s:{cod4:{o:1,stroke:"#c0392b",d:0},t3:{x:X(3)-90,y:330,o:0,d:.3},rl:{x:626.8,y:380,o:0,d:.9},rs:{x:626.8,y:570,o:0,d:.9},ptt:{txt:"Released polypeptide"}}}
+{t:"The chain grows again",c:["The fourth amino acid joins the polypeptide."],s:{aa3:{x:336,y:290,d:0},b2:{o:1,d:.9},att2:{o:0},att3:{o:1,d:1.2},t2:{x:X(2)-90,y:330,o:0,d:.3}}},
+{t:"Stop codon: the polypeptide is released",c:["The ribosome reaches a stop codon.","Translation ends and the polypeptide is released.","The amino acid sequence is Pro-Cys-Lys-Gly."],x:"Extra: no tRNA pairs with a stop codon. This matches the slide 24 practice answer, Pro-Cys-Lys-Gly-Stop.",s:{att3:{o:0},cod4:{o:1,stroke:"#c0392b",d:0},t3:{x:X(3)-90,y:330,o:0,d:.3},rl:{x:626.8,y:380,o:0,d:.9},rs:{x:626.8,y:570,o:0,d:.9},ptt:{txt:"Released polypeptide"}}}
 ];
 S[12].s.ptlab={o:1};
 Scene.run({title:"Transcription and translation",steps:S.map(function(s,k){return {t:s.t,c:s.c,x:s.x,ms:6500,s:s.s}}),init:init,svg:svg});

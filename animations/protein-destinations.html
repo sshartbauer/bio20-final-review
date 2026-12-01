@@ -55,28 +55,29 @@ Scene.txt(svg,205,331,"Space inside the ER = lumen","sm","middle");
 /* smooth ER: branching tubes, no ribosomes */
 [[300,"#2b7a78",16],[350,"#2b7a78",16],[300,"#cdeae7",9],[350,"#cdeae7",9]].forEach(function(q){mk("line",{x1:q[0],y1:296,x2:q[0],y2:372,stroke:q[1],"stroke-width":q[2],"stroke-linecap":"butt"},svg)});
 mk("path",{d:"M250,372 Q275,348 300,372 Q325,396 350,372 Q375,348 405,372 M300,372 Q300,402 325,410 Q350,402 350,372 M250,372 Q250,402 275,408 Q300,408 300,372 M350,372 Q352,400 380,408 Q405,402 405,372",fill:"none",stroke:"#7aa56f","stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round"},svg);
-Scene.txt(svg,330,440,"Smooth ER","lab","middle");Scene.txt(svg,330,458,"(no ribosomes on the surface)","sm","middle");Scene.txt(svg,440,340,"The smooth ER is continuous","sm","start");Scene.txt(svg,440,356,"with the rough ER","sm","start");
+Scene.txt(svg,320,440,"Smooth ER","lab","middle");Scene.txt(svg,320,458,"(no ribosomes; continuous with the rough ER)","sm","middle");
 /* Golgi: stack of cisternae with cis and trans faces */
 for(var i=0;i<4;i++)mk("path",{d:"M"+(520+i*17)+",150 Q"+(548+i*17)+",235 "+(520+i*17)+",320",fill:"none",stroke:"#d98e04","stroke-width":10,"stroke-linecap":"round"},svg);
 Scene.txt(svg,570,108,"Golgi apparatus","lab","middle");
 Scene.txt(svg,660,64,"Plasma membrane","sm","middle");
-function ves(id,fill){var g=mk("g",{id:id,class:"m"},svg);mk("circle",{cx:0,cy:0,r:15,fill:fill,stroke:"#334155","stroke-width":2.5},g);mk("circle",{cx:0,cy:0,r:5,fill:"#c2185b"},g);return g}
+function ves(id,fill,dot){var g=mk("g",{id:id,class:"m"},svg);mk("circle",{cx:0,cy:0,r:15,fill:fill,stroke:"#334155","stroke-width":2.5},g);mk("circle",{cx:0,cy:0,r:5,fill:dot},g);var vt=Scene.txt(g,10,-22,"Vesicle","sm","end");vt.style.fontSize="12px";return g}
+[[470,392],[515,420],[560,392],[605,420]].forEach(function(q){var g=mk("g",{},svg);g.setAttribute("transform","translate("+q[0]+","+q[1]+")");mk("ellipse",{cx:0,cy:0,rx:15,ry:10,fill:"#4b5563"},g);mk("ellipse",{cx:0,cy:-11,rx:10,ry:7,fill:"#6b7280"},g)});
 function tok(id,t,w,fill){var g=mk("g",{id:id,class:"m"},svg);mk("rect",{x:-w/2,y:-15,width:w,height:30,rx:9,fill:fill,stroke:"#334155","stroke-width":2},g);var e=Scene.txt(g,0,0,t,"sm","middle");e.setAttribute("dominant-baseline","central");return g}
 var init={};
-tok("fr","Free ribosome",116,"#e5e7eb");init.fr={x:560,y:420,o:0};
-mk("circle",{id:"cp",class:"m",r:11,fill:"#4caf50",stroke:"#1b5e20","stroke-width":2},svg);init.cp={x:560,y:385,o:0};
-tok("cpl","Cytosolic protein stays in the cytosol",250,"#e1f3e1");init.cpl={x:600,y:456,o:0};
+tok("fr","Free ribosomes",120,"#e5e7eb");init.fr={x:540,y:456,o:1};
+mk("circle",{id:"cp",class:"m",r:11,fill:"#4caf50",stroke:"#1b5e20","stroke-width":2},svg);init.cp={x:560,y:348,o:0};
+tok("cpl","Cytosolic protein",140,"#e1f3e1");init.cpl={x:650,y:348,o:0};
 tok("ins","Insulin",64,"#f8bbd0");init.ins={x:322,y:238,o:0};
 tok("gcg","Glucagon",80,"#d9c8f5");init.gcg={x:322,y:238,o:0};
-ves("v1","#f8bbd0");init.v1={x:420,y:238,o:0};
-ves("v2","#f8bbd0");init.v2={x:600,y:238,o:0};
-ves("v3","#d9c8f5");init.v3={x:420,y:238,o:0};
-ves("v4","#d9c8f5");init.v4={x:600,y:238,o:0};
-tok("gly","Glycosylation + sorting",190,"#fff0c2");init.gly={x:590,y:98,o:0};
+ves("v1","#f8bbd0","#c2185b");init.v1={x:398,y:238,o:0};
+ves("v2","#f8bbd0","#c2185b");init.v2={x:600,y:238,o:0};
+ves("v3","#d9c8f5","#6b4fa0");init.v3={x:398,y:238,o:0};
+ves("v4","#d9c8f5","#6b4fa0");init.v4={x:600,y:238,o:0};
+tok("gly","Glycosylation + sorting",190,"#fff0c2");init.gly={x:600,y:352,o:0};tok("gnote","Glucose in cell",104,"#fffbe0");init.gnote={x:676,y:414,o:0};
 tok("sec","Insulin",70,"#f8bbd0");init.sec={x:824,y:130,o:0};
-tok("glu","Lowers blood glucose",150,"#fff");init.glu={x:824,y:168,o:0};
+tok("glu","Lowers blood glucose",142,"#fff");init.glu={x:826,y:168,o:0};
 tok("secg","Glucagon",80,"#d9c8f5");init.secg={x:824,y:130,o:0};
-tok("rg","Raises blood glucose",150,"#fff");init.rg={x:824,y:168,o:0};
+tok("rg","Raises blood glucose",142,"#fff");init.rg={x:826,y:168,o:0};
 var GB=[[800,250],[848,285],[804,320],[850,355]],GC=[[690,270],[655,305],[695,340],[660,375]];
 for(var gi=0;gi<4;gi++){mk("circle",{id:"g"+gi,class:"m",r:10,fill:"#ffe08a",stroke:"#b8860b","stroke-width":2.5},svg);init["g"+gi]={x:GB[gi][0],y:GB[gi][1],o:1}}
 function gmove(a,d0){var o={};for(var k=0;k<4;k++)o["g"+k]={x:a[k][0],y:a[k][1],o:1,d:d0+k*.15};return o}
@@ -84,15 +85,15 @@ var S=[
 {t:"Where proteins are made",c:["Free ribosomes make proteins for the cytosol.","Ribosomes bound to the rough ER make membrane proteins and secreted proteins."],s:{}},
 {t:"Free ribosome",c:["A free ribosome in the cytosol makes a cytosolic protein.","The protein stays in the cytosol."],s:{fr:{o:1},cp:{o:1,d:.5},cpl:{o:1,d:.8}}},
 {t:"Insulin: bound ribosome on the rough ER",c:["A ribosome bound to the rough ER makes insulin.","Insulin is a protein made by beta cells of the pancreas."],s:{cttxt:{txt:"Pancreas \u03B2 cell"},fr:{o:0},cp:{o:0},cpl:{o:0},ins:{x:322,y:238,o:1,d:.3}}},
-{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{ins:{o:0,d:0},v1:{x:505,y:238,o:1,d:.4}}},
+{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{ins:{o:0,d:0,od:.3},v1:{x:505,y:238,o:1,d:.3,od:0}}},
 {t:"Golgi",c:["In the Golgi, proteins are glycosylated and sorted."],s:{v1:{x:520,y:238,o:0,d:.8},gly:{o:1,d:.4}}},
 {t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane."],s:{gly:{o:0},v2:{x:722,y:238,o:1,d:.3}}},
-{t:"Insulin is secreted",c:["The vesicle fuses with the plasma membrane and insulin is secreted.","Insulin lowers blood glucose.","Insulin causes cellular uptake of glucose from the blood stream."],s:Object.assign({v2:{x:736,y:238,o:0,d:.8},sec:{o:1,d:.9},glu:{o:1,d:1.3}},gmove(GC,1.3))},
+{t:"Insulin is secreted",c:["The vesicle fuses with the plasma membrane and insulin is secreted.","Insulin lowers blood glucose.","Insulin causes cellular uptake of glucose from the blood stream."],s:Object.assign({v2:{x:736,y:238,o:0,d:.8},sec:{o:1,d:.9},glu:{o:1,d:1.3},gnote:{o:1,d:2.2}},gmove(GC,1.3))},
 {t:"Glucagon: bound ribosome on the rough ER",c:["A ribosome bound to the rough ER makes glucagon.","Glucagon is a protein made by alpha cells of the pancreas."],s:{cttxt:{txt:"Pancreas \u03B1 cell"},sec:{o:0,d:0},glu:{o:0,d:0},gcg:{x:322,y:238,o:1,d:.3}}},
-{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{gcg:{o:0,d:0},v3:{x:505,y:238,o:1,d:.4}}},
+{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{gcg:{o:0,d:0,od:.3},v3:{x:505,y:238,o:1,d:.3,od:0}}},
 {t:"Golgi",c:["In the Golgi, proteins are glycosylated and sorted."],s:{v3:{x:520,y:238,o:0,d:.8},gly:{o:1,d:.4}}},
 {t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane."],s:{gly:{o:0},v4:{x:722,y:238,o:1,d:.3}}},
-{t:"Glucagon is secreted",c:["The vesicle fuses with the plasma membrane and glucagon is secreted.","Glucagon raises blood glucose.","Glucagon causes cellular release of glucose into the blood stream."],s:Object.assign({v4:{x:736,y:238,o:0,d:.8},secg:{o:1,d:.9},rg:{o:1,d:1.3}},gmove(GB,1.3))}
+{t:"Glucagon is secreted",c:["The vesicle fuses with the plasma membrane and glucagon is secreted.","Glucagon raises blood glucose.","Glucagon causes cellular release of glucose into the blood stream."],s:Object.assign({v4:{x:736,y:238,o:0,d:.8},secg:{o:1,d:.9},rg:{o:1,d:1.3},gnote:{o:0}},gmove(GB,1.3))}
 ];
 Scene.run({title:"Protein destinations",steps:S.map(function(s){return {t:s.t,c:s.c,ms:6000,s:s.s}}),init:init,svg:svg});
 

@@ -45,7 +45,7 @@
     var dots=$("dots"),dotEls=[];var bar=el("div",{class:"bar"});ctl.parentNode.insertBefore(bar,ctl);bar.appendChild(ctl);bar.appendChild(dots);
     S.forEach(function(s,i){var b=el("button",{type:"button","aria-label":"Go to step "+(i+1)+": "+s.t},String(i+1));b.addEventListener("click",function(){pause();go(i)});dots.appendChild(b);dotEls.push(b)});
     var dt0=document.querySelector("details");if(dt0)dt0.parentNode.removeChild(dt0);
-    function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0}
+    function mark(){dotEls.forEach(function(b,i){b.className=i===cur?"on":"";if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});bPrev.disabled=cur===0;var ad=dotEls[cur];if(ad&&ad.scrollIntoView&&dots.scrollWidth>dots.clientWidth+2){dots.scrollLeft=ad.offsetLeft-dots.clientWidth/2+ad.offsetWidth/2}}
     var cap=$("cap"),stg=document.querySelector(".stage"),ft=null,ot=null;
     var body=el("div",{class:"body"});if(stg){var sv0=stg.querySelector("svg");if(sv0&&sv0.viewBox&&sv0.viewBox.baseVal&&sv0.viewBox.baseVal.height)stg.style.setProperty("--ar",String(cfg.aspect||sv0.viewBox.baseVal.width/sv0.viewBox.baseVal.height))}if(stg&&cap){stg.parentNode.insertBefore(body,stg);body.appendChild(cap);body.appendChild(stg)}
     var sov=el("button",{type:"button",class:"startbtn","aria-label":"Play the animation"},"\u25B6  Press Play to start");
@@ -89,9 +89,11 @@
     var h1=document.getElementById("ttl"),topEl=document.querySelector(".top");
     function layout(){var wide=innerWidth>=900,m=window.__mb;if(h1&&topEl){if(wide){if(h1.parentNode!==topEl)topEl.insertBefore(h1,m&&m.parentNode===topEl?m:null)}else if(h1.parentNode===topEl){topEl.parentNode.insertBefore(h1,topEl.nextSibling)}}
       if(wide){body.classList.add("wide");body.appendChild(lcol);body.appendChild(rcol);lcol.appendChild(dots);lcol.appendChild(cap);lcol.appendChild(mnote);lcol.appendChild(keyEl);rcol.appendChild(bar);rcol.appendChild(stg);if(m&&m.parentNode!==bar)bar.appendChild(m)}
-      else{body.classList.remove("wide");if(lcol.parentNode===body){body.removeChild(lcol);body.removeChild(rcol)}body.appendChild(cap);body.appendChild(mnote);body.appendChild(keyEl);body.appendChild(stg);main0.insertBefore(bar,body);bar.appendChild(dots);var tp=document.querySelector(".top");if(m&&tp&&m.parentNode!==tp)tp.appendChild(m)}
+      else{body.classList.remove("wide");if(lcol.parentNode===body){body.removeChild(lcol);body.removeChild(rcol)}body.appendChild(cap);body.appendChild(mnote);body.appendChild(stg);body.appendChild(keyEl);main0.insertBefore(bar,body);bar.appendChild(dots);var tp=document.querySelector(".top");if(m&&tp&&m.parentNode!==tp)tp.appendChild(m)}
       alignTop();reserve()}
     function alignTop(){lcol.style.paddingTop="";if(!body.classList.contains("wide"))return;var d=stg.getBoundingClientRect().top-lcol.getBoundingClientRect().top;if(d>0)lcol.style.paddingTop=d+"px"}
+    var svgE=stg.querySelector("svg");if(svgE){var vb=(svgE.getAttribute("viewBox")||"").trim().split(/\s+/).map(Number);if(vb.length===4&&vb[3]>0)stg.style.setProperty("--ar",vb[2]+"/"+vb[3])}
+    var zb=el("button",{type:"button",class:"zoombtn","aria-pressed":"false","aria-label":"Zoom the diagram. Scroll to move around it."},"Zoom in");zb.addEventListener("click",function(){var z=stg.classList.toggle("zoomed");zb.setAttribute("aria-pressed",String(z));zb.textContent=z?"Zoom out":"Zoom in";if(!z){stg.scrollLeft=0;stg.scrollTop=0}});var rh=el("div",{class:"rothint"});rh.appendChild(zb);rh.appendChild(el("span",{},"Or turn your phone sideways for a bigger diagram."));stg.parentNode.insertBefore(rh,stg.nextSibling);
     layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignTop);window.addEventListener("resize",layout);reserve();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);show(0,true);mark();if(playing)schedule();if(cfg.onPlay)cfg.onPlay(playing);
     Anim.go=go;Anim.pause=pause;
   }};
