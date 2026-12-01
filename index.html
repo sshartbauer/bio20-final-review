@@ -584,6 +584,31 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .animpill:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:600px){.animbox{float:none;max-width:none;margin:11px 0 12px}}
 .animbox .animtitle{font-size:1.3em;font-weight:800;letter-spacing:.01em;text-align:center;line-height:1.15}.animbox .animtitle span{display:block;font-size:.6em;font-weight:600;margin-top:2px}
+
+/* v1.8 flashcards: icon buttons and a compact page that fits one screen */
+.fch{margin:6px 0 4px}
+.fchead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin:0 0 4px}
+.fcrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+.fcrow p{margin:0}
+.fcicons{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.btn.icon{min-height:40px;min-width:40px;width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.say.icon[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fcicons .vlink{min-height:40px;padding:0 4px;font-size:.8em}
+.meter{margin:0 0 8px}
+.fcmarks{margin:6px 0 0}
+.autop{padding:8px 12px;margin:8px 0 0}
+.autop .autorow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;margin-top:4px}
+.autop .autorow input[type=number]{width:5.5em;min-height:40px}
+.card{min-height:200px}
+
+.fchead{align-items:baseline;margin:6px 0 2px}.fch{margin:0}
+.fcmarks{margin:0 0 4px;line-height:1.35}
+.autop .autorow{align-items:center}
+.autop .autorow label:not(.row){flex-direction:row;align-items:center;gap:6px}
+.autop .autorow input[type=number]{width:4.8em}
+.autop{margin:6px 0 0}
+.card{min-height:176px}
+#btnShow[hidden]{display:none!important}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1599,30 +1624,32 @@ function resched(){clearTimeout(autoT);if(playing)autoT=setTimeout(autoStep,(fli
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){stopAuto();if(cur==="cards")renderCards()}});
 function autoPanel(){
   const u=AU(),d=playing?"disabled":"";
-  return `<div class="panel" id="autop"><h3>Play through the cards</h3>
-  <p class="small muted">Shows each question, flips to the answer, then moves to the next card. Set how many seconds to spend on each side. Change the times while paused.</p>
+  return `<div class="panel autop" id="autop"><b title="Shows each question, flips to the answer, then moves on. Change the times while paused.">Play through the cards</b>
   <div class="row autorow"><label>Seconds on question <input type="number" id="aQ" min="1" max="120" step="1" inputmode="numeric" value="${u.q}" ${d}></label>
-  <label>Seconds on answer <input type="number" id="aA" min="1" max="120" step="1" inputmode="numeric" value="${u.a}" ${d}></label></div>
-  <div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="aLoop" ${u.loop?"checked":""} ${d} style="width:24px;height:24px"> Start over at the end</label></div>
-  <div class="row"><button class="btn primary" id="cPlay" aria-pressed="${playing}">${playing?"Pause":"Play"}</button><span class="small muted" aria-live="polite">${playing?"Playing. Tap the card or use Previous and Next to take over.":autoDone?"Reached the last card.":""}</span></div></div>`;
+  <label>Seconds on answer <input type="number" id="aA" min="1" max="120" step="1" inputmode="numeric" value="${u.a}" ${d}></label>
+  <label class="row" style="gap:8px;flex-direction:row;font-weight:400"><input type="checkbox" id="aLoop" ${u.loop?"checked":""} ${d} style="width:24px;height:24px"> Start over at the end</label>
+  <button class="btn primary" id="cPlay" aria-pressed="${playing}">${playing?"Pause":"Play"}</button></div>
+  ${playing||autoDone?`<p class="small muted" aria-live="polite" style="margin:6px 0 0">${playing?"Playing. Tap the card or use Previous and Next to take over.":"Reached the last card."}</p>`:`<span class="sr" aria-live="polite"></span>`}</div>`;
 }
 function renderCards(){
   stopSay();
   if(!deck)buildDeck(false);
   const k=Object.values(P.cards).filter(v=>v==="know").length,a=Object.values(P.cards).filter(v=>v==="again").length;
-  let h=`<h2>Flashcards</h2><p class="small">Want paper cards? <a href="#print" data-decks><b>Print flashcard decks</b></a> or <a href="#print" data-anki><b>get Anki decks</b></a></p><div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="cAgain" ${cOnlyAgain?"checked":""} style="width:24px;height:24px"> Only cards marked "Review again"</label></div>`;
+  let h=`<div class="fchead"><h2 class="fch">Flashcards</h2><span class="small">Paper cards? <a href="#print" data-decks><b>Print decks</b></a> or <a href="#print" data-anki><b>Anki decks</b></a></span></div>`;
   if(!deck.length){stopAuto();h+=`<div class="panel"><p>${cOnlyAgain?"No cards are marked Review again in these concepts.":"No cards in the selected concepts."}</p><p><button type="button" class="btn primary" data-openfilt>Choose concepts</button></div>`;$("#main").innerHTML=h;return}
   if(pos>=deck.length)pos=0;const c=deck[pos],m=P.cards[c.id];
-  h+=`<p class="small muted" aria-live="polite">Card ${pos+1} of ${deck.length}${m?` (marked: ${m==="know"?"got it":"review again"})`:""}. Tap the card or press Space to flip. Swipe or use the arrow keys to move.</p>
-  <div class="meter" aria-hidden="true"><i style="width:${(pos+1)/deck.length*100}%"></i></div><p></p>
+  const SHUFI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c4 0 5 10 9.5 10H21"/><path d="M3 17h3.5c1.6 0 2.7-1 3.7-2.3"/><path d="M13.3 9.3C14 8 15 7 16.5 7H21"/><path d="M18.5 4.5 21 7l-2.5 2.5"/><path d="M18.5 14.5 21 17l-2.5 2.5"/></svg>';
+  const sayI=sayBtnHTML("card").replace('class="btn sm say"','class="btn sm say icon" title="Read aloud"').replace("<span>Read aloud</span>",'<span class="sr">Read aloud</span>');
+  h+=`<div class="fcrow"><label class="row" style="gap:8px"><input type="checkbox" id="cAgain" ${cOnlyAgain?"checked":""} style="width:24px;height:24px"> Only cards marked "Review again"</label><div class="fcicons"><button type="button" class="btn sm icon" id="cShuf" title="Shuffle deck" aria-label="Shuffle deck">${SHUFI}</button>${sayI}</div></div>
+  <p class="small muted fcmarks" aria-live="polite">Card ${pos+1} of ${deck.length}${m?` (marked: ${m==="know"?"got it":"review again"})`:""}. Marked so far: ${k} got it, ${a} review again, ${CARDS.length-k-a} unmarked.<span class="sr">. Tap the card or press Space to flip. Swipe or use the arrow keys to move.</span></p>
+  <div class="meter" aria-hidden="true"><i style="width:${(pos+1)/deck.length*100}%"></i></div>
   <div class="card ${flipped?"back":""}" id="card" tabindex="0" role="group" aria-label="Flashcard. ${flipped?"Answer side":"Question side"}. Tap the middle of the card or press Space to flip."><div class="corner"><span>${esc(tShort(c.t))}</span><span>${flipped?"answer":"question"}</span></div>
   ${cNote&&!flipped?`<div class="cpop" role="status">Read it one more time with the correct answer in your head.</div>`:""}
   <div class="cside"><button type="button" class="btn sm" id="cPrev">Previous</button></div>
   <div class="txt">${flipped?c.b:c.f}</div>
   <div class="cside">${flipped?`<button type="button" class="btn sm go" id="cKnow">Got it</button><button type="button" class="btn sm no" id="cAgainB">Review again</button>`:`<button type="button" class="btn sm" id="cNext">Next</button>`}</div>
   <div class="hint">${flipped?"tap the middle of the card to see the question":"tap the middle of the card to see the answer"}</div></div>
-  <div class="fcbtns"><button class="btn ghost" id="cShuf">Shuffle deck</button>${sayBtnHTML("card")}</div>
-  <p class="small muted">Marked so far across all cards: ${k} got it, ${a} review again, ${CARDS.length-k-a} unmarked.</p>`+autoPanel();
+`+autoPanel();
   $("#main").innerHTML=h;resched();
 }
 let cNote=false;
@@ -2350,7 +2377,8 @@ const CHANGELOG=[
   "Cellular respiration: the cytosol label, CO2 box and glycolysis outline no longer touch, the spent ADP sits clear of the first enzyme, and the two pyruvate labels no longer overlap.",
   "Every animation step now explains what is happening: CO\u2082 fixation gets a fuller caption, and short captions in Calvin cycle, electron transport, light reactions, mutations, protein destinations, translation and glycolysis each gained a one-line explanation.",
   "Calvin cycle: CO\u2082 squares no longer pop back in at the start of the split step; they fade in only as they slide to the molecule. The 6-carbon molecules now visibly break in half before the pieces move over and turn into 3PG.",
-  "Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key."
+  "Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key.",
+  "Flashcards: the page now fits on one screen on a computer, with no scrolling. Shuffle and Read aloud are small icon buttons, the Play through the cards box is one compact row, and a stray Show sidebar button that added extra scrolling is gone."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[
