@@ -49,10 +49,11 @@ Scene.txt(svg,140,205,"Nucleus","lab","middle");Scene.txt(svg,140,228,"(DNA, mRN
 });
 mk("path",{d:"M232,150 L246,150 M232,194 L246,194 M232,238 L246,238 M232,282 L246,282",stroke:"#2b7a78","stroke-width":3},svg);
 Scene.txt(svg,326,90,"Rough ER","lab","middle");Scene.txt(svg,326,108,"(ribosomes on the surface)","sm","middle");
-Scene.txt(svg,326,331,"Space inside the ER = lumen","sm","middle");
+Scene.txt(svg,205,331,"Space inside the ER = lumen","sm","middle");
 /* smooth ER: branching tubes, no ribosomes */
+[[300,"#2b7a78",16],[350,"#2b7a78",16],[300,"#cdeae7",9],[350,"#cdeae7",9]].forEach(function(q){mk("line",{x1:q[0],y1:296,x2:q[0],y2:372,stroke:q[1],"stroke-width":q[2],"stroke-linecap":"butt"},svg)});
 mk("path",{d:"M250,372 Q275,348 300,372 Q325,396 350,372 Q375,348 405,372 M300,372 Q300,402 325,410 Q350,402 350,372 M250,372 Q250,402 275,408 Q300,408 300,372 M350,372 Q352,400 380,408 Q405,402 405,372",fill:"none",stroke:"#7aa56f","stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round"},svg);
-Scene.txt(svg,330,440,"Smooth ER","lab","middle");Scene.txt(svg,330,458,"(no ribosomes on the surface)","sm","middle");
+Scene.txt(svg,330,440,"Smooth ER","lab","middle");Scene.txt(svg,330,458,"(no ribosomes on the surface)","sm","middle");Scene.txt(svg,440,340,"The smooth ER is continuous","sm","start");Scene.txt(svg,440,356,"with the rough ER","sm","start");
 /* Golgi: stack of cisternae with cis and trans faces */
 for(var i=0;i<4;i++)mk("path",{d:"M"+(520+i*17)+",150 Q"+(548+i*17)+",235 "+(520+i*17)+",320",fill:"none",stroke:"#d98e04","stroke-width":10,"stroke-linecap":"round"},svg);
 Scene.txt(svg,570,108,"Golgi apparatus","lab","middle");
