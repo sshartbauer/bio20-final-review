@@ -19,6 +19,8 @@
 - Transcription and translation: the mRNA labels appear only after mRNA starts, the polypeptide connects to the tRNA that holds it, and the legend text is larger. Protein destinations: free ribosomes are drawn and labeled, vesicles are labeled and colored by hormone, the Golgi label is no longer covered, and a note explains the glucose that stays in the cell.
 - Cellular respiration: the cytosol label, CO2 box and glycolysis outline no longer touch, the spent ADP sits clear of the first enzyme, and the two pyruvate labels no longer overlap.
 - Every animation step now explains what is happening: CO₂ fixation gets a fuller caption, and short captions in Calvin cycle, electron transport, light reactions, mutations, protein destinations, translation and glycolysis each gained a one-line explanation.
+- Calvin cycle: CO₂ squares no longer pop back in at the start of the split step; they fade in only as they slide to the molecule. The 6-carbon molecules now visibly break in half before the pieces move over and turn into 3PG.
+- Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
