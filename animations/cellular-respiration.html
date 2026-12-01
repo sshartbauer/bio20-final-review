@@ -102,7 +102,7 @@ bg.innerHTML=
  `<rect x="10" y="40" width="980" height="670" rx="80" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
  `<rect x="16" y="46" width="968" height="658" rx="74" fill="none" stroke="#f3cfc3" stroke-width="5"/>`+
  `<rect x="22" y="52" width="956" height="646" rx="68" fill="none" stroke="#d98c74" stroke-width="7" stroke-dasharray="0 10" stroke-linecap="round"/>`+
-  `<rect x="232" y="58" width="172" height="70" rx="10" fill="#fff" fill-opacity=".75" stroke="#8fb5a2" stroke-width="2"/><text class="lblg" x="318" y="73" text-anchor="middle" font-size="12">CO₂ released (waste)</text>`+
+  `<rect x="232" y="58" width="172" height="40" rx="10" fill="#fff" fill-opacity=".75" stroke="#8fb5a2" stroke-width="2"/><text class="lblg" x="318" y="83" text-anchor="middle" font-size="12">CO₂ released (waste)</text>`+
  `<text class="lblg" x="42" y="86" font-size="15">CYTOSOL</text><text class="lblg" x="42" y="102" font-size="13.5">Glycolysis</text>`+
  /* pool */
  `<rect x="24" y="488" width="952" height="202" rx="22" fill="#e6efe8" stroke="#8fb5a2" stroke-width="2"/>`+
@@ -133,7 +133,7 @@ bg.innerHTML=
  synth(262)+synth(312)+
  `<text class="lbl" x="906" y="256">ATP</text><text class="lbl" x="906" y="269">synthase</text>`+
  /* stage highlights */
- `<rect class="hl" id="hl1" x="34" y="104" width="364" height="326" rx="26"/>`+
+ `<rect class="hl" id="hl1" x="34" y="118" width="364" height="312" rx="26"/>`+
  `<ellipse class="hl" id="hl2" cx="470" cy="262" rx="74" ry="62"/>`+
  `<circle class="hl" id="hl3" cx="615" cy="195" r="80"/>`+
  `<rect class="hl" id="hl4" x="660" y="205" width="282" height="196" rx="24"/>`;
@@ -325,7 +325,7 @@ function story(){
     at(1.4,()=>go(g,[[170,157]],90,()=>{
       burst(170,160,'#ff9f1c');
       const J=join(2,()=>at(0.7,()=>split(g)));
-      [[136,180],[136,144]].forEach((tp,i)=>at(i*0.8,()=>{
+      [[100,186],[100,138]].forEach((tp,i)=>at(i*0.8,()=>{
         const a=binTake('atp');
         go(a,[[100,500],[78,430],[78,215],tp],200,()=>{
           burst(tp[0],tp[1],'#ffd60a');morph(a,'adp');addP(g,i);stat('net',-1);stat('gl_atp',-1);
@@ -339,7 +339,7 @@ function story(){
 function split(g){
   go(g,[[170,255]],80,()=>{
     burst(170,255,'#ff9f1c');mile();stat('gl_glu',1);
-    const gp=[mk('pyr',156,255),mk('pyr',186,255)];vanish(g);
+    const gp=[mk('pyr',142,255),mk('pyr',198,255)];vanish(g);
     at(0.6,()=>[[146,352],[196,352]].forEach((t,j)=>go(gp[j],[[j?204:138,303],t],70,()=>payoff(j,gp[j]))));
   });
 }

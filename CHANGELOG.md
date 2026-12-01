@@ -17,6 +17,7 @@
 - Electron transport chain and light reactions: electrons now travel through Q and cytochrome c (which light up as they pass), sit in separate spots, and the gradient shows many H+ with High and Low labels. H+ no longer overlap ATP synthase. Light reactions now show water splitting, electrons flowing from water to PSII to NADPH, O2 released, and arrows from ATP and NADPH to the Calvin cycle.
 - Calvin cycle: labels sit next to their molecules, CO2 attaches to RuBP to make a 6-carbon molecule that splits into 3PG, G3P is now green, the reduction step shows all 6 G3P (1 leaves, 5 stay), and the 5 G3P visibly turn back into RuBP.
 - Transcription and translation: the mRNA labels appear only after mRNA starts, the polypeptide connects to the tRNA that holds it, and the legend text is larger. Protein destinations: free ribosomes are drawn and labeled, vesicles are labeled and colored by hormone, the Golgi label is no longer covered, and a note explains the glucose that stays in the cell.
+- Cellular respiration: the cytosol label, CO2 box and glycolysis outline no longer touch, the spent ADP sits clear of the first enzyme, and the two pyruvate labels no longer overlap.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
