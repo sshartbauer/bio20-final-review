@@ -293,7 +293,7 @@ function paintStats(){
 const stat=(k,d)=>{S.stat[k]=(S.stat[k]||0)+d;paintStats()};
 const showStats=paintStats;
 const CAPS={
- 1:['Glycolysis: splits 1 glucose into 2 pyruvate and sends e⁻ to ETC','',''],
+ 1:['Glycolysis: splits 1 glucose into 2 pyruvate and sends e⁻ to ETC','It happens in the cytosol. 2 ATP are used and 4 are made, so the net is 2 ATP, and 2 NAD⁺ become 2 NADH',''],
  2:['Pyruvate oxidation: converts 2 pyruvate into 2 acetyl-CoA','The matrix is where pyruvate oxidation and the citric acid cycle occur',''],
  3:['Citric acid cycle (CAC): converts 2 acetyl-CoA into 4 CO₂ and sends e⁻ to ETC','The matrix is where pyruvate oxidation and the citric acid cycle occur',''],
  4:['The inner membrane is where the ETC and ATP synthase are located. The ETC uses e⁻ from carriers to synthesize ATP','NADH and FADH₂ pass e⁻ to the ETC; the energy pumps H⁺ into the intermembrane space; ½ O₂ + 2 e⁻ + 2 H⁺ → H₂O','H⁺ flows down its concentration gradient through ATP synthase into the matrix, driving ADP phosphorylation to ATP (oxidative phosphorylation)'],

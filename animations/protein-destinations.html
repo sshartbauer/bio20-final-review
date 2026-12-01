@@ -85,14 +85,14 @@ var S=[
 {t:"Where proteins are made",c:["Free ribosomes make proteins for the cytosol.","Ribosomes bound to the rough ER make membrane proteins and secreted proteins."],s:{}},
 {t:"Free ribosome",c:["A free ribosome in the cytosol makes a cytosolic protein.","The protein stays in the cytosol."],s:{fr:{o:1},cp:{o:1,d:.5},cpl:{o:1,d:.8}}},
 {t:"Insulin: bound ribosome on the rough ER",c:["A ribosome bound to the rough ER makes insulin.","Insulin is a protein made by beta cells of the pancreas."],s:{cttxt:{txt:"Pancreas \u03B2 cell"},fr:{o:0},cp:{o:0},cpl:{o:0},ins:{x:322,y:238,o:1,d:.3}}},
-{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{ins:{o:0,d:0,od:.3},v1:{x:505,y:238,o:1,d:.3,od:0}}},
+{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi.","Vesicles let proteins move between compartments without crossing a membrane."],s:{ins:{o:0,d:0,od:.3},v1:{x:505,y:238,o:1,d:.3,od:0}}},
 {t:"Golgi",c:["In the Golgi, proteins are glycosylated and sorted."],s:{v1:{x:520,y:238,o:0,d:.8},gly:{o:1,d:.4}}},
-{t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane."],s:{gly:{o:0},v2:{x:722,y:238,o:1,d:.3}}},
+{t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane.","The vesicle fuses with the membrane to release the protein."],s:{gly:{o:0},v2:{x:722,y:238,o:1,d:.3}}},
 {t:"Insulin is secreted",c:["The vesicle fuses with the plasma membrane and insulin is secreted.","Insulin lowers blood glucose.","Insulin causes cellular uptake of glucose from the blood stream."],s:Object.assign({v2:{x:736,y:238,o:0,d:.8},sec:{o:1,d:.9},glu:{o:1,d:1.3},gnote:{o:1,d:2.2}},gmove(GC,1.3))},
 {t:"Glucagon: bound ribosome on the rough ER",c:["A ribosome bound to the rough ER makes glucagon.","Glucagon is a protein made by alpha cells of the pancreas."],s:{cttxt:{txt:"Pancreas \u03B1 cell"},sec:{o:0,d:0},glu:{o:0,d:0},gcg:{x:322,y:238,o:1,d:.3}}},
-{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi."],s:{gcg:{o:0,d:0,od:.3},v3:{x:505,y:238,o:1,d:.3,od:0}}},
+{t:"ER to Golgi",c:["A vesicle carries the protein from the rough ER to the Golgi.","Vesicles let proteins move between compartments without crossing a membrane."],s:{gcg:{o:0,d:0,od:.3},v3:{x:505,y:238,o:1,d:.3,od:0}}},
 {t:"Golgi",c:["In the Golgi, proteins are glycosylated and sorted."],s:{v3:{x:520,y:238,o:0,d:.8},gly:{o:1,d:.4}}},
-{t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane."],s:{gly:{o:0},v4:{x:722,y:238,o:1,d:.3}}},
+{t:"Golgi to plasma membrane",c:["A vesicle carries the protein from the Golgi to the plasma membrane.","The vesicle fuses with the membrane to release the protein."],s:{gly:{o:0},v4:{x:722,y:238,o:1,d:.3}}},
 {t:"Glucagon is secreted",c:["The vesicle fuses with the plasma membrane and glucagon is secreted.","Glucagon raises blood glucose.","Glucagon causes cellular release of glucose into the blood stream."],s:Object.assign({v4:{x:736,y:238,o:0,d:.8},secg:{o:1,d:.9},rg:{o:1,d:1.3},gnote:{o:0}},gmove(GB,1.3))}
 ];
 Scene.run({title:"Protein destinations",steps:S.map(function(s){return {t:s.t,c:s.c,ms:6000,s:s.s}}),init:init,svg:svg});
