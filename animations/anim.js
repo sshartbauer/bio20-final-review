@@ -17,7 +17,7 @@
   start:function(cfg){
     if(sysRed&&!forceOn){var tp=document.querySelector(".top");if(tp){var mb=document.createElement("button");mb.type="button";mb.className="motionbtn";mb.textContent="Motion is off. Tap to turn it on";mb.addEventListener("click",function(){try{sessionStorage.setItem("bio20-anim-motion","on")}catch(e){}location.href=location.pathname+"?motion=on"});tp.appendChild(mb);window.__mb=mb}}
     
-    var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;
+    var S=cfg.steps,cur=0,playing=false,timer=null,wrapping=false;Anim.info={n:S.length,sec:Math.round(S.reduce(function(t,x){return t+(x.ms||5200)},0)/1000)};
     document.title=cfg.title;
     $("ttl").textContent=cfg.title;
     var back=$("back");back.href=cfg.back||"./";try{var rr=JSON.parse(localStorage.getItem("bio20-ret")||"null");if(rr&&rr.h&&Date.now()-rr.t<432e5)back.href=(cfg.back||"./")+rr.h}catch(e){}

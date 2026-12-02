@@ -23,6 +23,8 @@
 - Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key.
 - Flashcards: the page now fits on one screen on a computer, with no scrolling. Shuffle and Read aloud are small icon buttons, the Play through the cards box is one compact row, and a stray Show sidebar button that added extra scrolling is gone.
 - Added anonymous visit counting (Umami, no cookies, no names, no IP addresses, respects Do Not Track). The How to use page explains it.
+- Next up: the How to use and Progress pages now suggest what to study next, based on missed quiz questions, cards marked Review again, low quiz accuracy, and concepts you haven't started. One tap opens the right tab for that concept.
+- Animation buttons in the notes now show the number of steps and about how long the animation takes.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.

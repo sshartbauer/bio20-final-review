@@ -609,6 +609,12 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .autop{margin:6px 0 0}
 .card{min-height:176px}
 #btnShow[hidden]{display:none!important}
+
+.nextup{border-left:6px solid var(--accent);margin:14px 0}
+.nextup .eyebrow{margin:0 0 4px}.nextup h3{margin:0 0 6px}.nextup p{margin:4px 0}
+.nextup .btn{margin-top:8px;min-height:48px}
+.animpill{border-radius:26px;line-height:1.25}
+.animpill .apmeta{display:block;font-weight:400;font-size:.8em;margin-top:2px}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="54e1daaa-be7b-4b9c-959b-c9449193b2ba" data-domains="sshartbauer.github.io" data-do-not-track="true"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1507,6 +1513,39 @@ function saveRet(e){const a=e.target.closest(".animpill");if(!a)return;try{const
 document.addEventListener("mousedown",saveRet);document.addEventListener("auxclick",saveRet);
 document.addEventListener("click",e=>{const a=e.target.closest(".animpill");if(a)saveRet(e);if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();let w=null,fr=false;try{fr=window.top!==window.self}catch(x){fr=true}if(!fr){try{w=window.open(a.href,"_blank")}catch(x){}}if(w){try{w.opener=null}catch(x){}}else{location.href=a.href}});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
+/* ===== next up ===== */
+function nuBase(){const narrowed=P.nuBase&&P.nuLast&&sel.size===1&&sel.has(P.nuLast);if(!narrowed){P.nuBase=null;P.nuLast=null}return narrowed?P.nuBase:[...sel]}
+function nextUp(){
+  const base=new Set(nuBase()),ids=TOPICS.filter(t=>base.has(t.id)).map(t=>t.id),use=ids.length?ids:TOPICS.map(t=>t.id);
+  const st=use.map(id=>{const t=topicById[id],cs=CARDS.filter(c=>c.t===id),qs=QUIZ.filter(q=>q.t===id);
+    const k=cs.filter(c=>P.cards[c.id]==="know").length,a=cs.filter(c=>P.cards[c.id]==="again").length;
+    let r=0,n=0,miss=0;qs.forEach(q=>{const d=P.quiz[q.id];if(d){r+=d.r;n+=d.t;if(d.last===0)miss++}});
+    return {t,cn:cs.length,k,a,n,miss,acc:n?r/n:null}});
+  const pl=(n,w)=>n+" "+w+(n===1?"":"s");
+  let x=st.filter(o=>o.miss).sort((p,q)=>q.miss-p.miss)[0];
+  if(x)return {id:x.t.id,tab:"quiz",missed:1,title:"Retry the quiz questions you missed in "+x.t.name,why:"You missed "+pl(x.miss,"question")+" here. Trying them again is the fastest way to fix them.",btn:"Retry missed questions"};
+  x=st.filter(o=>o.a).sort((p,q)=>q.a-p.a)[0];
+  if(x)return {id:x.t.id,tab:"cards",again:1,title:"Review the flashcards you marked in "+x.t.name,why:"You marked "+pl(x.a,"card")+" as \"Review again.\"",btn:"Review those cards"};
+  x=st.filter(o=>o.n>=3&&o.acc<.7).sort((p,q)=>p.acc-q.acc)[0];
+  if(x)return {id:x.t.id,tab:"notes",title:"Re-read the notes on "+x.t.name,why:"Your quiz accuracy here is "+Math.round(x.acc*100)+"%. Reading the notes again can help before you retry the quiz.",btn:"Open the notes"};
+  x=st.find(o=>!o.k&&!o.a&&!o.n);
+  if(x){const left=st.filter(o=>!o.k&&!o.a&&!o.n).length;return {id:x.t.id,tab:"notes",title:"Start "+x.t.name,why:(left===st.length?"You haven't started "+(st.length===1?"your selected concept":"any of your "+st.length+" selected concepts")+".":left+" of your "+st.length+" selected concepts "+(left===1?"hasn't":"haven't")+" been started.")+" Begin with the notes.",btn:"Start with the notes"}}
+  x=st.filter(o=>o.k<o.cn).sort((p,q)=>(p.k/p.cn)-(q.k/q.cn))[0];
+  if(x)return {id:x.t.id,tab:"cards",title:"Finish the flashcards for "+x.t.name,why:x.k+" of "+x.cn+" cards are marked \"Got it.\"",btn:"Go to flashcards"};
+  return {all:1,tab:"quiz",title:"You've been through everything you selected",why:"Try a mixed quiz or the drills to keep it fresh.",btn:"Take a mixed quiz"};
+}
+function nextUpHTML(){
+  const n=nextUp();
+  return `<section class="panel nextup" aria-labelledby="nuh"><p class="eyebrow">Next up</p><h3 id="nuh">${esc(n.title)}</h3><p>${esc(n.why)}</p><p class="small muted">Based on the cards and quiz answers saved on this device.</p><button type="button" class="btn primary" id="nuGo">${esc(n.btn)}</button></section>`;
+}
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#nuGo"))return;
+  const n=nextUp(),base=nuBase();
+  if(!n.all){P.nuBase=base;P.nuLast=n.id;sel.clear();sel.add(n.id)}else{P.nuBase=null;P.nuLast=null;sel.clear();(base.length?base:TOPICS.map(t=>t.id)).forEach(i=>sel.add(i))}
+  saveSel();renderFilters();deck=null;qstate=null;qOnlyMissed=!!n.missed;cOnlyAgain=!!n.again;
+  go(n.tab);
+});
+
 function renderGuide(){
   P.seen=1;save();
   const go=(t,l)=>`<a href="#${t}" class="golink" data-go="${t}">${l}</a>`;
@@ -1519,6 +1558,7 @@ function renderGuide(){
   <path d="M90 190 C120 105 142 105 162 190 S204 275 224 190 S266 105 286 190 S328 275 348 190" stroke="var(--c1)" stroke-width="3"/><path d="M120 190 C140 140 152 140 166 190 S196 238 208 190" stroke="var(--c4)" stroke-width="1.5" stroke-opacity=".7"/>
   <path d="M398 120 C358 150 428 180 388 210 S428 270 398 300" stroke="var(--c4)" stroke-width="3"/><path d="M420 120 C460 150 390 180 430 210 S390 270 420 300" stroke="var(--c1)" stroke-width="3"/><path d="M404 135H416M396 158H424M392 182H428M398 206H422M404 230H416M398 254H422" stroke="var(--c2)" stroke-width="2"/></g>
   <g fill="var(--c1)"><circle cx="70" cy="250" r="4" opacity=".7"/><circle cx="40" cy="170" r="3" opacity=".5"/><circle cx="250" cy="48" r="4" opacity=".6"/><circle cx="318" cy="290" r="3" opacity=".5"/></g><g fill="var(--c4)"><circle cx="300" cy="60" r="3" opacity=".7"/><circle cx="105" cy="300" r="3" opacity=".5"/><circle cx="440" cy="60" r="4" opacity=".5"/></g></svg></section>
+  ${nextUpHTML()}
   <p class="eyebrow" style="margin-top:8px">Your route</p><h2 class="rt">A study routine that works</h2>
   <div class="route">
   <div class="rcard rk1"><span class="tnum" aria-hidden="true">1</span><h3>Read the notes</h3><p>Yellow boxes are on the exam. Blue boxes come from pictures and are extra.</p>${go("notes","Open Notes")}</div>
@@ -1576,6 +1616,9 @@ $("#btnFilt").onclick=()=>{const h=$("#filters").hidden=!$("#filters").hidden;$(
 function only(id){sel.clear();sel.add(id);saveSel();renderFilters();deck=null;qstate=null}
 
 /* ===== notes ===== */
+/* steps and minutes at normal autoplay speed; regenerate if an animation changes */
+const ANIMINFO={"action-potential":[13,2],"calvin-cycle":[6,1],"cellular-respiration":[5,2],"electron-transport-chain":[9,1],"light-reactions":[8,1],"meiosis":[9,1],"mitosis":[6,1],"na-k-pump":[11,2],"point-mutations":[7,1],"protein-destinations":[12,2],"transcription-translation":[13,2]};
+const animMeta=k=>{const i=ANIMINFO[k];return i?i[0]+" steps, about "+i[1]+" min":""};
 function noteHTML(t){
   let out="",open=false;const anims=[];
   const close=()=>{if(open){out+="</ul>";open=false}};
@@ -1583,7 +1626,7 @@ function noteHTML(t){
     if(typeof n==="string"){if(!open){out+="<ul>";open=true}const m=n.match(/^( *)/)[1].length/2;out+=`<li class="${m?"l"+m:""}">${n.trim()}</li>`}
     else{close();if(n.k)out+=`<div class="keynote">${n.k}</div>`;else if(n.f)out+=`<div class="fignote">${n.f}</div>`;else if(n.html)out+=`<div class="tblw">${n.html}</div>`;else if(n.anim)anims.push(n.anim)}
   });close();
-  if(anims.length){const seen=new Set();out=`<aside class="animbox"><b class="animtitle">Animations<span>(open in new tab)</span></b>`+anims.filter(a=>!seen.has(a[0]+a[1])&&seen.add(a[0]+a[1])).map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${a[1]} (opens in a new tab)">${a[1].replace(/ \(extra\)$/,"")}</a>`).join("")+`</aside>`+out}
+  if(anims.length){const seen=new Set();out=`<aside class="animbox"><b class="animtitle">Animations<span>(open in new tab)</span></b>`+anims.filter(a=>!seen.has(a[0]+a[1])&&seen.add(a[0]+a[1])).map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" aria-label="Watch the animation: ${a[1]}${animMeta(a[0])?", "+animMeta(a[0]):""} (opens in a new tab)">${a[1].replace(/ \(extra\)$/,"")}${animMeta(a[0])?`<small class="apmeta">${animMeta(a[0])}</small>`:""}</a>`).join("")+`</aside>`+out}
   return out;
 }
 let openT=new Set(P.fold||[]);
@@ -1733,7 +1776,7 @@ function renderProgress(){
     const k=cs.filter(c=>P.cards[c.id]==="know").length;let r=0,n=0,miss=0;qs.forEach(q=>{const d=P.quiz[q.id];if(d){r+=d.r;n+=d.t;if(d.last===0)miss++}});
     return {t,k,cn:cs.length,r,n,miss,qn:qs.length}});
   const dr=Object.entries(P.drills).filter(([k,v])=>v.t);
-  $("#main").innerHTML=`<h2>Progress</h2><p class="muted small">Saved in this browser only. Use Export to move it to another device.</p>
+  $("#main").innerHTML=`<h2>Progress</h2><p class="muted small">Saved in this browser only. Use Export to move it to another device.</p>${nextUpHTML()}
   <div class="stat"><div class="box"><b>${cardKnown}/${CARDS.length}</b>cards marked got it</div><div class="box"><b>${cardAgain}</b>cards to review again</div><div class="box"><b>${qt?Math.round(qr/qt*100)+"%":"none yet"}</b>quiz accuracy${qt?` (${qt} answer${qt===1?"":"s"})`:""}</div><div class="box"><b>${qseen}/${QUIZ.length}</b>questions tried</div></div>
   <h3>By concept</h3>${GROUPS.map(g=>`<h3 class="sethead"><span class="gtitle g${g.set}">${g.title}</span></h3><div class="panel">${per.filter(p=>p.t.set===g.set).map(p=>{const pc=p.n?Math.round(p.r/p.n*100):0;return `<div class="prow"><span class="pn">${esc(p.t.name)}</span><span class="pb"><span class="pl">Cards: ${p.k}/${p.cn}</span><span class="bar"><i style="width:${p.cn?p.k/p.cn*100:0}%"></i></span></span><span class="pb"><span class="pl">Quiz: ${p.n?pc+"%":"not tried"}${p.miss?`, ${p.miss} missed`:""}</span><span class="bar q"><i style="width:${pc}%"></i></span></span></div>`}).join("")}</div>`).join("")}
   <h3>Drills</h3><div class="panel">${dr.length?dr.map(([k,v])=>`<div class="prow"><span class="pn">${esc(drillName(k))}</span><span>${v.r} of ${v.t} correct</span><span>${Math.round(v.r/v.t*100)}%</span></div>`).join(""):"<p>No drill results yet.</p>"}</div>
@@ -2380,7 +2423,9 @@ const CHANGELOG=[
   "Calvin cycle: CO\u2082 squares no longer pop back in at the start of the split step; they fade in only as they slide to the molecule. The 6-carbon molecules now visibly break in half before the pieces move over and turn into 3PG.",
   "Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key.",
   "Flashcards: the page now fits on one screen on a computer, with no scrolling. Shuffle and Read aloud are small icon buttons, the Play through the cards box is one compact row, and a stray Show sidebar button that added extra scrolling is gone.",
-  "Added anonymous visit counting (Umami, no cookies, no names, no IP addresses, respects Do Not Track). The How to use page explains it."
+  "Added anonymous visit counting (Umami, no cookies, no names, no IP addresses, respects Do Not Track). The How to use page explains it.",
+  "Next up: the How to use and Progress pages now suggest what to study next, based on missed quiz questions, cards marked Review again, low quiz accuracy, and concepts you haven't started. One tap opens the right tab for that concept.",
+  "Animation buttons in the notes now show the number of steps and about how long the animation takes."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[
