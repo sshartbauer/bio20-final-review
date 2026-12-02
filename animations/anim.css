@@ -98,3 +98,12 @@ details li{margin:0 0 8px}
 .dots button{flex:0 0 28px;width:28px;max-width:none;height:28px;font-size:.7em}
 }
 @media (min-width:760px){.rothint{display:none!important}}
+
+.lookup{flex:0 0 auto;margin:0}
+.lookup select{min-height:44px;max-width:100%;width:100%;border:2px solid var(--line);border-radius:10px;background:#fff;color:#000;font:inherit;padding:6px 10px}
+.stage.hasdefs svg text{cursor:pointer}
+.defsel{filter:drop-shadow(0 0 3px #f59e0b) drop-shadow(0 0 1px #f59e0b)}
+.defbox{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;background:#fffbe6;color:#000;border:2px solid #b45309;border-radius:12px;padding:10px 40px 10px 12px;font-size:1.05em;line-height:1.35;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.defbox[hidden]{display:none}
+.defbox b{margin-right:4px}
+.defx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:2px solid #b45309;border-radius:50%;background:#fff;color:#000;font-size:1.3em;line-height:1;cursor:pointer}
