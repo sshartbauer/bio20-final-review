@@ -22,6 +22,7 @@
 - Calvin cycle: CO₂ squares no longer pop back in at the start of the split step; they fade in only as they slide to the molecule. The 6-carbon molecules now visibly break in half before the pieces move over and turn into 3PG.
 - Keys on the left of diagrams now sit at a fixed spot, two thirds of the way down the diagram, instead of moving with the caption. Long captions scroll inside their box so they never run over the key.
 - Flashcards: the page now fits on one screen on a computer, with no scrolling. Shuffle and Read aloud are small icon buttons, the Play through the cards box is one compact row, and a stray Show sidebar button that added extra scrolling is gone.
+- Added anonymous visit counting (Umami, no cookies, no names, no IP addresses, respects Do Not Track). The How to use page explains it.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
