@@ -325,17 +325,38 @@ function explain(b,c,ok){const D=DG[cur];let t=whyOf(b),tgt=b.sh?[boxOf(b)]:[],a
    else t=`${c} is not here${D.DEF[c]?': '+D.DEF[c]:'.'} This one is ${b.ans}. ${t}`}}
  else if(b.k!=='num')t=`${b.ans}. ${t}`;
  return {t,tgt,alt}}
-const SW={i1n:'i2n',i2n:'i1n'};/* boxes that accept each other's answer (the two glycolysis products) */
-const swp=b=>SW[b.id]&&cur==='mito'?find(SW[b.id]):null;
-const effAns=b=>{const p=swp(b);return p&&ST[cur].S[p.id]===b.ans?p.ans:b.ans};
-function answer(id,c){const S=ST[cur],b=find(id),p=swp(b);let ok=String(c)===b.ans,eb=b;
- if(p){ok=(c===b.ans||c===p.ans)&&S.S[p.id]!==c;if(ok&&c!==b.ans)eb=Object.assign({},p,{id:b.id,sh:b.sh,x:b.x,y:b.y,w:b.w,h:b.h});
-  if(!ok&&(c===b.ans||c===p.ans)){if(!S.first[id]){S.first[id]=-1;if(EMB)parent.postMessage({type:'score',k:cur,ok:false},'*')}(S.T[id]=S.T[id]||new Set()).add(c);S.msg=`<div class="fb bad"><b class="b">Not quite.</b> ${c} is already in the other glycolysis product box. Glycolysis makes ${b.ans} and ${p.ans}, one in each box.</div>`;S.rg={tgt:[],alt:[]};render();return}}
+/* Boxes in the same reaction that can swap: any product of that reaction may go in any of its boxes, and each number circle follows the product in its box. */
+const GRP={mito:[['i1n','i2n'],['i4n','i5n'],['i7n','i8n','i9n','i10n'],['i1q','i2q'],['i4q','i5q'],['i7q','i8q','i9q','i10q']]};
+const members=b=>{const g=(GRP[cur]||[]).find(x=>x.includes(b.id));return g?g.map(find):null};
+const sibId=b=>b.k==='num'?b.id.replace(/q$/,'n'):b.id.replace(/n$/,'q');
+const atSpot=(m,b)=>Object.assign({},m,{oid:m.id,id:b.id,sh:b.sh,x:b.x,y:b.y,w:b.w,h:b.h,cx:b.cx,cy:b.cy,r:b.r});
+const qtyOf=(mem,X)=>{const m=mem.find(m=>m.ans===X);return m?find(sibId(m)).ans:null};
+/* which boxes of the group could b hold given what is already placed; returns candidate list */
+function cands(b,c){const S=ST[cur],mem=members(b);if(!mem)return null;
+ const others=mem.filter(x=>x.id!==b.id),sv=S.S[sibId(b)];
+ let cs=mem.filter(m=>m.ans===c);
+ if(b.k==='num'){
+  if(sv!=null){const m=mem.find(m=>find(sibId(m)).ans===sv);cs=m&&m.ans===c?[m]:[]}
+  else if(others.filter(x=>S.S[x.id]===c).length>=cs.length)cs=[]}
+ else{
+  if(others.some(x=>S.S[x.id]===c))cs=[];
+  else if(sv!=null)cs=cs.filter(m=>find(sibId(m)).ans===sv)}
+ return cs}
+const inGroup=(b,c)=>{const mem=members(b);return !!mem&&mem.some(m=>m.ans===c)};
+function answer(id,c){const S=ST[cur],b=find(id),mem=members(b);let ok=String(c)===b.ans,eb=b;
+ if(mem){const cs=cands(b,c);ok=cs.length>0;if(ok){const m=cs.includes(b)?b:cs[0];if(m!==b)eb=atSpot(m,b)}
+  else if(inGroup(b,c)){if(!S.first[id]){S.first[id]=-1;if(EMB)parent.postMessage({type:'score',k:cur,ok:false},'*')}(S.T[id]=S.T[id]||new Set()).add(c);
+   const why=b.k==='num'?(S.S[sibId(b)]!=null?`${c} is not the amount for ${S.S[sibId(b)]}. Check how many of that product this reaction makes.`:`${c} is already in another circle of this reaction.`):(S.S[sibId(b)]!=null&&!mem.filter(x=>x.id!==b.id).some(x=>S.S[x.id]===c)?`${c} is a product of this reaction, but the number beside this box is the amount for a different product.`:`${c} is already in another box of this reaction.`);
+   S.msg=`<div class="fb bad"><b class="b">Not quite.</b> ${why}</div>`;S.rg={tgt:[],alt:[]};render();return}}
  if(!S.first[id]){S.first[id]=ok?1:-1;if(EMB)parent.postMessage({type:'score',k:cur,ok:ok},'*')}
  const ex=explain(eb,c,ok);
  if(ok){S.S[id]=c;S.msg=`<div class="fb good"><b class="g">Correct.</b> ${ex.t}</div>`;S.rg={tgt:ex.tgt,alt:[]}}
  else{(S.T[id]=S.T[id]||new Set()).add(c);S.msg=`<div class="fb bad"><b class="b">Not quite.</b> ${ex.t}</div>`;S.rg={tgt:ex.tgt,alt:ex.alt}}
  render()}
+/* the answer to show for b right now, given what its group already holds */
+function showAns(b){const S=ST[cur],mem=members(b);if(!mem)return b;
+ const trial=[b].concat(mem.filter(m=>m!==b));
+ for(const m of trial){if(cands(b,m.ans).length)return m===b?b:atSpot(m,b)}return b}
 function choose(id){const S=ST[cur];S.sel=id;S.msg='';S.rg={tgt:[],alt:[]};render();const i=$('#ans');if(i)i.focus()}
 function nextBlank(){const S=ST[cur],L=all(),i0=S.sel?L.findIndex(b=>b.id===S.sel):-1;
  for(let n=1;n<=L.length;n++){const b=L[(i0+n)%L.length];if(S.S[b.id]==null){choose(b.id);return}}
@@ -396,7 +417,7 @@ const spc=m=>/^(e⁻)$/.test(m)?'e':/^H⁺$/.test(m)?'h':/^(NADPH|NADH|FADH₂)$
 function fmtH(arr,withSrc){let h='',li=[];const used=new Set();const fl=()=>{h+=bl(li);li=[]};
  arr.forEach(x=>{if(x.startsWith('eq:')){fl();h+=`<div class="eq">${esc(x.slice(3)).replace(SPR,m=>{const k=spc(m);used.add(k);return `<span class="sp-${k}">${m}</span>`})}</div>`}else if(x.startsWith('src:')){fl();if(withSrc)h+=`<div class="srcl">Pink outline: ${esc(x.slice(4))}</div>`}else li.push(x)});fl();
  return h}
-const whyOf=b=>{const g=DG[cur].GM&&DG[cur].GM[b.id];return b.k==='num'&&g&&g.h?fmtH(g.h,false):b.why};
+const whyOf=b=>{const g=DG[cur].GM&&DG[cur].GM[b.oid||b.id];return b.k==='num'&&g&&g.h?fmtH(g.h,false):b.why};
 const goto=i=>{const S=ST[cur];S.step=Math.max(0,Math.min(DG[cur].guide.length-1,i));S.seen.add(S.step);render()};
 function vis(id){const S=ST[cur],D=DG[cur],i=D.gi[id];if(i==null)return false;if(S.seen.has(i))return true;return ((D.GM[D.guide[S.step]]||{}).s||[]).includes(id)}
 function legend(){const sv=x=>`<svg width="42" height="26" viewBox="0 0 42 26" aria-hidden="true">${x}</svg>`;
@@ -419,7 +440,7 @@ function render(){const S=ST[cur],D=DG[cur],L=all(),G=gmode(),done=L.filter(b=>S
  else{
   $$('[data-v]').forEach(x=>x.onclick=()=>answer(S.sel,x.dataset.v));
   const c=$('#chk'),inp=$('#ans');if(c){const go=()=>{const n=parseFloat(inp.value);if(isNaN(n)){S.msg='<div class="fb bad">Enter a number.</div>';render();return}answer(S.sel,String(n))};c.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
-  const sh=$('#shw');if(sh)sh.onclick=()=>{const b0=find(S.sel),p=swp(b0),b=p&&effAns(b0)===p.ans?Object.assign({},p,{id:b0.id,sh:b0.sh,x:b0.x,y:b0.y,w:b0.w,h:b0.h}):b0;if(!S.first[b.id])S.first[b.id]=-1;S.S[b.id]=b.ans;const ex=explain(b,b.ans,true);const t=b.k==='num'?whyOf(b):`${b.ans}. ${b.why}`;S.msg=`<div class="fb good"><b class="g">Answer: ${esc(b.ans)}.</b> ${t}</div>`;S.rg={tgt:ex.tgt,alt:[]};render()};
+  const sh=$('#shw');if(sh)sh.onclick=()=>{const b0=find(S.sel),b=showAns(b0);if(!S.first[b.id])S.first[b.id]=-1;S.S[b.id]=b.ans;const ex=explain(b,b.ans,true);const t=b.k==='num'?whyOf(b):`${b.ans}. ${b.why}`;S.msg=`<div class="fb good"><b class="g">Answer: ${esc(b.ans)}.</b> ${t}</div>`;S.rg={tgt:ex.tgt,alt:[]};render()};
   const nx=$('#nxt');if(nx)nx.onclick=nextBlank}
  const hps=new Set(G?((D.GM[D.guide[S.step]]||{}).hp||[]):[]);$('#help').innerHTML=D.help.map((x,i)=>`<li${hps.has(i)?' class="hl"':''}>${esc(x)}</li>`).join('');
  $('#lay').innerHTML=D.text.map(x=>`<li>${esc(x)}</li>`).join('')+`<li>Blanks in reading order: ${D.B.map(b=>esc(b.d)).join('; ')}.</li>`}
