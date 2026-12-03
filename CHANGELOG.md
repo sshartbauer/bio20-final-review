@@ -27,6 +27,7 @@
 - Animation buttons in the notes now show the number of steps and about how long the animation takes.
 - Animations: tap a label in the picture, or use the new Look up a part menu, to see a one-sentence definition of that part. The animation pauses while the definition shows. Added for all 11 animations.
 - Protein destinations: you can now click the organelles themselves (nucleus, rough ER, smooth ER, Golgi, plasma membrane, cytosol) as well as their labels to see the description.
+- Diagrams tab, cellular respiration: the two glycolysis products (ATP and NADH) can go in either box. Each one is accepted in either spot, as long as the other box gets the other one.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
