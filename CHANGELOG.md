@@ -30,6 +30,7 @@
 - Diagrams tab, cellular respiration: the products of each reaction can go in any of that reaction's boxes (glycolysis, pyruvate oxidation, citric acid cycle). A number circle has to match the product in the box beside it.
 - Guide page: a Jump straight in strip with big Flashcards, Quiz, Diagrams and Notes buttons and a list of all 11 animations, so you can start in one tap. A Hide button removes it. On phones the decorative picture at the top is hidden so the buttons are in view.
 - Anonymous usage counts (no names, no text you type): which feature was used (flashcards, quiz, drills, diagrams, animations, guided mode), once per visit, so the site can be improved.
+- Quiz: the thylakoid H⁺ question now says it is about the light reactions of photosynthesis, so it no longer depends on the topic label, and its explanation says where the H⁺ comes from and what the gradient does.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
