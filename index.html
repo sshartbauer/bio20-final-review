@@ -615,6 +615,15 @@ button.hbtn{border:0;margin:0;font-family:inherit;font-size:.78em;font-weight:80
 .nextup .btn{margin-top:8px;min-height:48px}
 .animpill{border-radius:26px;line-height:1.25}
 .animpill .apmeta{display:block;font-weight:400;font-size:.8em;margin-top:2px}
+
+.jump{border:2px solid var(--c1);border-radius:16px;background:var(--surface);padding:12px 14px;margin:14px 0}
+.jumph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.jumpb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.jumpb .btn.big{justify-content:center;text-align:center;min-height:52px;padding:10px 8px;font-size:1.05em;text-decoration:none;display:inline-flex;align-items:center}
+.jumpa{margin-top:10px}.jumpa summary{cursor:pointer;font-weight:700;padding:10px 4px;min-height:44px;display:flex;align-items:center}
+.jumpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:6px}
+@media (max-width:600px){.jumpb{grid-template-columns:1fr 1fr}.jumpl{grid-template-columns:1fr}}
+@media (max-width:600px){.hero svg{display:none}.hero{padding:16px}}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="54e1daaa-be7b-4b9c-959b-c9449193b2ba" data-domains="sshartbauer.github.io" data-do-not-track="true"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -1395,7 +1404,7 @@ let P={seen:0,cards:{},quiz:{},drills:{},sel:null,set:{theme:"auto",size:"m",spa
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){P=Object.assign(P,s);P.set=Object.assign({theme:"auto",size:"m",space:"roomy",motion:"auto",scores:"show",rate:"1"},s.set||{})}}catch(e){}
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},200)}
 function recQuiz(id,ok){const d=P.quiz[id]||(P.quiz[id]={r:0,t:0});d.t++;if(ok)d.r++;d.last=ok?1:0;save()}
-function recDrill(id,ok,n){n=n||1;const d=P.drills[id]||(P.drills[id]={r:0,t:0});d.t+=n;if(ok)d.r+=ok===true?n:ok;save()}
+function recDrill(id,ok,n){n=n||1;try{track("drill_used",{drill:String(id).replace(/[0-9]+$/,"")})}catch(x){}const d=P.drills[id]||(P.drills[id]={r:0,t:0});d.t+=n;if(ok)d.r+=ok===true?n:ok;save()}
 const sel=new Set(P.sel||TOPICS.map(t=>t.id));
 function saveSel(){P.sel=[...sel];save()}
 
@@ -1511,6 +1520,17 @@ function render(){if(G&&(G.step<0||G.step>2))return renderGuidedPage();({guide:r
 
 function saveRet(e){const a=e.target.closest(".animpill");if(!a)return;try{const d=a.closest("details.topic");localStorage.setItem("bio20-ret",JSON.stringify({h:location.hash,id:d?d.id:"",y:Math.round(scrollY),t:Date.now()}))}catch(x){}}
 document.addEventListener("mousedown",saveRet);document.addEventListener("auxclick",saveRet);
+/* anonymous usage events (Umami): no names, no text, only which feature was used. Each event is sent once per visit, except animations. */
+const sentEv=new Set();
+function track(n,d,every){try{const k=n+(d?JSON.stringify(d):"");if(!every&&sentEv.has(k))return;sentEv.add(k);if(window.umami&&umami.track)d?umami.track(n,d):umami.track(n)}catch(x){}}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  const a=t.closest(".animpill");if(a){track("animation_opened",{name:(a.getAttribute("href")||"").replace(/^.*\//,"").replace(".html","")},true);return}
+  const j=t.closest("[data-jump]");if(j){track("start_here_click",{to:j.dataset.jump});return}
+  if(t.closest("#card"))track("flashcards_used");
+  else if(t.closest(".opt"))track("quiz_used");
+  else if(t.closest("#gStart"))track("guided_mode_started");
+  else if(t.closest(".chip"))track("diagram_blank_tried")},true);
+
 document.addEventListener("click",e=>{const a=e.target.closest(".animpill");if(a)saveRet(e);if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();let w=null,fr=false;try{fr=window.top!==window.self}catch(x){fr=true}if(!fr){try{w=window.open(a.href,"_blank")}catch(x){}}if(w){try{w.opener=null}catch(x){}}else{location.href=a.href}});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
 /* ===== next up ===== */
@@ -1538,6 +1558,7 @@ function nextUpHTML(){
   const n=nextUp();
   return `<section class="panel nextup" aria-labelledby="nuh"><p class="eyebrow">Next up</p><h3 id="nuh">${esc(n.title)}</h3><p>${esc(n.why)}</p><p class="small muted">Based on the cards and quiz answers saved on this device.</p><button type="button" class="btn primary" id="nuGo">${esc(n.btn)}</button></section>`;
 }
+document.addEventListener("click",e=>{if(e.target.closest("#jumpX")){P.jumpX=1;save();renderGuide();return}});
 document.addEventListener("click",e=>{
   if(!e.target.closest("#nuGo"))return;
   const n=nextUp(),base=nuBase();
@@ -1546,6 +1567,11 @@ document.addEventListener("click",e=>{
   go(n.tab);
 });
 
+const ANIMLIST=[["cellular-respiration","Cellular respiration"],["electron-transport-chain","Electron transport chain and ATP synthase"],["light-reactions","Light reactions"],["calvin-cycle","Calvin cycle"],["transcription-translation","Transcription and translation"],["protein-destinations","Protein destinations"],["point-mutations","Point mutations"],["na-k-pump","Na+/K+ pump"],["action-potential","Action potential"],["mitosis","Mitosis (extra)"],["meiosis","Meiosis (extra)"]];
+function jumpHTML(){if(P.jumpX)return"";
+  return `<section class="jump" aria-label="Jump straight in"><div class="jumph"><b>Jump straight in</b><button type="button" class="btn sm" id="jumpX" aria-label="Hide this section">Hide</button></div>
+  <div class="jumpb"><a href="#cards" class="btn big" data-go="cards" data-jump="cards">Flashcards</a><a href="#quiz" class="btn big" data-go="quiz" data-jump="quiz">Quiz</a><a href="#diagrams" class="btn big" data-go="diagrams" data-jump="diagrams">Diagrams</a><a href="#notes" class="btn big" data-go="notes" data-jump="notes">Notes</a></div>
+  <details class="jumpa"><summary data-jump="animations">Watch an animation</summary><div class="jumpl">${ANIMLIST.map(a=>`<a class="animpill" href="animations/${a[0]}.html" target="_blank" rel="noopener" data-jump="anim-${a[0]}" aria-label="Watch the animation: ${a[1]}${animMeta(a[0])?", "+animMeta(a[0]):""} (opens in a new tab)">${a[1]}${animMeta(a[0])?`<small class="apmeta">${animMeta(a[0])}</small>`:""}</a>`).join("")}</div></details></section>`}
 function renderGuide(){
   P.seen=1;save();
   const go=(t,l)=>`<a href="#${t}" class="golink" data-go="${t}">${l}</a>`;
@@ -1558,7 +1584,7 @@ function renderGuide(){
   <path d="M90 190 C120 105 142 105 162 190 S204 275 224 190 S266 105 286 190 S328 275 348 190" stroke="var(--c1)" stroke-width="3"/><path d="M120 190 C140 140 152 140 166 190 S196 238 208 190" stroke="var(--c4)" stroke-width="1.5" stroke-opacity=".7"/>
   <path d="M398 120 C358 150 428 180 388 210 S428 270 398 300" stroke="var(--c4)" stroke-width="3"/><path d="M420 120 C460 150 390 180 430 210 S390 270 420 300" stroke="var(--c1)" stroke-width="3"/><path d="M404 135H416M396 158H424M392 182H428M398 206H422M404 230H416M398 254H422" stroke="var(--c2)" stroke-width="2"/></g>
   <g fill="var(--c1)"><circle cx="70" cy="250" r="4" opacity=".7"/><circle cx="40" cy="170" r="3" opacity=".5"/><circle cx="250" cy="48" r="4" opacity=".6"/><circle cx="318" cy="290" r="3" opacity=".5"/></g><g fill="var(--c4)"><circle cx="300" cy="60" r="3" opacity=".7"/><circle cx="105" cy="300" r="3" opacity=".5"/><circle cx="440" cy="60" r="4" opacity=".5"/></g></svg></section>
-  ${nextUpHTML()}
+  ${jumpHTML()}${nextUpHTML()}
   <p class="eyebrow" style="margin-top:8px">Your route</p><h2 class="rt">A study routine that works</h2>
   <div class="route">
   <div class="rcard rk1"><span class="tnum" aria-hidden="true">1</span><h3>Read the notes</h3><p>Yellow boxes are on the exam. Blue boxes come from pictures and are extra.</p>${go("notes","Open Notes")}</div>
@@ -1763,7 +1789,7 @@ function renderDiagrams(){
 addEventListener("message",e=>{
   const d=e.data;if(!d||typeof d!=="object")return;const f=$("#dframe");if(!f||e.source!==f.contentWindow)return;
   if(d.type==="h"&&f.clientWidth<=960)f.style.height=Math.max(480,Math.ceil(d.h)+8)+"px";
-  if(d.type==="score")recDrill("diag-"+d.k,d.ok);
+  if(d.type==="score"){recDrill("diag-"+d.k,d.ok);track("diagram_answered")}
   if(d.type==="ready")try{f.contentWindow.postMessage({type:"theme",theme:themeNow()},"*")}catch(x){}
 });
 
@@ -2428,7 +2454,9 @@ const CHANGELOG=[
   "Animation buttons in the notes now show the number of steps and about how long the animation takes.",
   "Animations: tap a label in the picture, or use the new Look up a part menu, to see a one-sentence definition of that part. The animation pauses while the definition shows. Added for all 11 animations.",
   "Protein destinations: you can now click the organelles themselves (nucleus, rough ER, smooth ER, Golgi, plasma membrane, cytosol) as well as their labels to see the description.",
-  "Diagrams tab, cellular respiration: the products of each reaction can go in any of that reaction's boxes (glycolysis, pyruvate oxidation, citric acid cycle). A number circle has to match the product in the box beside it."
+  "Diagrams tab, cellular respiration: the products of each reaction can go in any of that reaction's boxes (glycolysis, pyruvate oxidation, citric acid cycle). A number circle has to match the product in the box beside it.",
+  "Guide page: a Jump straight in strip with big Flashcards, Quiz, Diagrams and Notes buttons and a list of all 11 animations, so you can start in one tap. A Hide button removes it. On phones the decorative picture at the top is hidden so the buttons are in view.",
+  "Anonymous usage counts (no names, no text you type): which feature was used (flashcards, quiz, drills, diagrams, animations, guided mode), once per visit, so the site can be improved."
  ]},
 
  {v:"1.7",date:"2026-11-28",items:[

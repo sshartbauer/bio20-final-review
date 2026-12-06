@@ -28,6 +28,8 @@
 - Animations: tap a label in the picture, or use the new Look up a part menu, to see a one-sentence definition of that part. The animation pauses while the definition shows. Added for all 11 animations.
 - Protein destinations: you can now click the organelles themselves (nucleus, rough ER, smooth ER, Golgi, plasma membrane, cytosol) as well as their labels to see the description.
 - Diagrams tab, cellular respiration: the products of each reaction can go in any of that reaction's boxes (glycolysis, pyruvate oxidation, citric acid cycle). A number circle has to match the product in the box beside it.
+- Guide page: a Jump straight in strip with big Flashcards, Quiz, Diagrams and Notes buttons and a list of all 11 animations, so you can start in one tap. A Hide button removes it. On phones the decorative picture at the top is hidden so the buttons are in view.
+- Anonymous usage counts (no names, no text you type): which feature was used (flashcards, quiz, drills, diagrams, animations, guided mode), once per visit, so the site can be improved.
 
 ## 1.7 (2026-11-28)
 - More space between the left edge and the text on the How to use page boxes (Guided mode, Choose what to study, and the rest). The text columns are not wider.
